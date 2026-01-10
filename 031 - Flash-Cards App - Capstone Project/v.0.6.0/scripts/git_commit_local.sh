@@ -3,9 +3,10 @@
 # --- Configuration ---
 SOURCE_DIR="/home/oem/Dokumente/_Python/100_Days/031/v.0.6.0"
 TARGET_REPO="/home/oem/Dokumente/Git/100_Days_of_Python_Code/031 - Flash-Cards App - Capstone Project"
+TARGET_DIR="${TARGET_REPO}/v.0.6.0"
 STATUS_FILE="${SOURCE_DIR}/materials/status_reports.md"
 
-echo "--- Starting Intelligent Local Commit ---"
+echo "--- Starting Intelligent Local Commit (Target: v.0.6.0) ---"
 
 # 1. Extract the last entry from status_reports.md
 # We look for the last occurrence of '---' and take everything after it.
@@ -25,8 +26,9 @@ echo "-----------------------------------"
 echo "$COMMIT_MSG"
 echo "-----------------------------------"
 
-# 2. Sync files to the Target Repository
-echo "Syncing files..."
+# 2. Sync files to the Target Subdirectory
+echo "Syncing files to $TARGET_DIR..."
+mkdir -p "$TARGET_DIR"
 rsync -av --delete \
     --exclude=".venv" \
     --exclude="__pycache__" \
@@ -39,10 +41,10 @@ rsync -av --delete \
     --exclude="bin" \
     --exclude=".env" \
     --exclude=".git" \
-    "$SOURCE_DIR/" "$TARGET_REPO/"
+    "$SOURCE_DIR/" "$TARGET_DIR/"
 
 # 3. Git Operations in the Target Repo
-echo "Performing Git Commit..."
+echo "Performing Git Commit in $TARGET_REPO..."
 cd "$TARGET_REPO" || { echo "Error: Could not enter target repo"; exit 1; }
 
 git add .
