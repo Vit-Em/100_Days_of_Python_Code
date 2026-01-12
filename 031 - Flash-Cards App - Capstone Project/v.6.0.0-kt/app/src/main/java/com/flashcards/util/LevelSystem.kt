@@ -1,137 +1,62 @@
 package com.flashcards.util
 
-object LevelSystem {
-    fun getLevelTitle(level: Int): String {
-        return when (level) {
-            in 0..9 -> "Tier 1: The Awakening"
-            in 10..19 -> "Tier 2: The Survivalist"
-            in 20..29 -> "Tier 3: The Student"
-            in 30..39 -> "Tier 4: The Conversationalist"
-            in 40..49 -> "Tier 5: The Professional"
-            in 50..59 -> "Tier 6: The Artist"
-            in 60..69 -> "Tier 7: The Native Shadow"
-            in 70..79 -> "Tier 8: The Academic"
-            in 80..89 -> "Tier 9: The Sage"
-            in 90..99 -> "Tier 10: The Legend"
-            100 -> "The Final Level"
-            else -> "Unknown"
+import android.content.Context
+import org.json.JSONObject
+import java.io.IOException
+
+class LevelSystem(context: Context) {
+
+    private var tiers = listOf<JSONObject>()
+
+    init {
+        loadAchievements(context)
+    }
+
+    private fun loadAchievements(context: Context) {
+        try {
+            val assetPath = "achievements.json"
+            val jsonString = context.assets.open(assetPath).bufferedReader().use { it.readText() }
+            val root = JSONObject(jsonString)
+            val array = root.optJSONArray("language_learning_progression")
+            val list = mutableListOf<JSONObject>()
+            if (array != null) {
+                for (i in 0 until array.length()) {
+                    list.add(array.getJSONObject(i))
+                }
+            }
+            tiers = list
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
-    fun getLevelName(level: Int): String {
-        return when (level) {
-            0 -> "Tabula Rasa"
-            1 -> "The Silent Observer"
-            2 -> "Babbler"
-            3 -> "Sound Mimic"
-            4 -> "Parrot"
-            5 -> "Word Spotter"
-            6 -> "Syllable Shaper"
-            7 -> "Listener"
-            8 -> "Repeater"
-            9 -> "Vocab Novice"
-            
-            10 -> "Tourist"
-            11 -> "Backpacker"
-            12 -> "Sign Reader"
-            13 -> "Menu Decipherer"
-            14 -> "Direction Asker"
-            15 -> "Greeter"
-            16 -> "Basic Buyer"
-            17 -> "Pocket Phrasebook"
-            18 -> "Slow Speaker"
-            19 -> "Sentence Builder"
-            
-            20 -> "Language Pupil"
-            21 -> "Note Taker"
-            22 -> "Flashcard Flipper"
-            23 -> "Grammar Grasper"
-            24 -> "Verb Conjugator"
-            25 -> "Tense Traveler"
-            26 -> "Homework Hero"
-            27 -> "Quiz Master"
-            28 -> "Exam Passer"
-            29 -> "Diligent Scholar"
-            
-            30 -> "Chatterbox"
-            31 -> "Small Talker"
-            32 -> "Ice Breaker"
-            33 -> "Storyteller"
-            34 -> "Joke Teller"
-            35 -> "Slang Slinger"
-            36 -> "Casual Debater"
-            37 -> "Social Butterfly"
-            38 -> "Fluent Friend"
-            39 -> "Party Polyglot"
-            
-            40 -> "Interpreter"
-            41 -> "Translator"
-            42 -> "Negotiator"
-            43 -> "Diplomat"
-            44 -> "Envoy"
-            45 -> "Correspondent"
-            46 -> "Journalist"
-            47 -> "Technical Writer"
-            48 -> "Contract Reader"
-            49 -> "Business Voice"
-            
-            50 -> "Poet"
-            51 -> "Bard"
-            52 -> "Lyricist"
-            53 -> "Novelist"
-            54 -> "Playwright"
-            55 -> "Dramatist"
-            56 -> "Actor"
-            57 -> "Orator"
-            58 -> "Rhetorician"
-            59 -> "Wordsmith"
-            
-            60 -> "Local"
-            61 -> "Native Impostor"
-            62 -> "Accent Master"
-            63 -> "Dialect Detective"
-            64 -> "Cultural Insider"
-            65 -> "Idiom Expert"
-            66 -> "Pun Master"
-            67 -> "Sarcasm Detector"
-            68 -> "Subtext Reader"
-            69 -> "Mind Reader"
-            
-            70 -> "Analyst"
-            71 -> "Critic"
-            72 -> "Editor"
-            73 -> "Proofreader"
-            74 -> "Publisher"
-            75 -> "Researcher"
-            76 -> "Theorist"
-            77 -> "Philosopher"
-            78 -> "Historian"
-            79 -> "Archivist"
-            
-            80 -> "Tutor"
-            81 -> "Teacher"
-            82 -> "Instructor"
-            83 -> "Mentor"
-            84 -> "Guide"
-            85 -> "Guru"
-            86 -> "Elder"
-            87 -> "Oracle"
-            88 -> "Seer"
-            89 -> "Prophet"
-            
-            90 -> "Lexicographer"
-            91 -> "Etymologist"
-            92 -> "Phonologist"
-            93 -> "Semanticist"
-            94 -> "Syntactician"
-            95 -> "Grammarian"
-            96 -> "Morphologist"
-            97 -> "Polyglot"
-            98 -> "Hyperpolyglot"
-            99 -> "Architect of Words"
-            
-            100 -> "Professor of Linguistics"
-            else -> "Unknown"
+    fun calculateLevel(knownCount: Int): Int {
+        return (knownCount / 10).coerceAtMost(100)
+    }
+
+    fun getLevelTitle(level: Int): String {
+        for (tier in tiers) {
+            val levelsArray = tier.optJSONArray("levels") ?: continue
+            for (i in 0 until levelsArray.length()) {
+                val levelObj = levelsArray.getJSONObject(i)
+                if (levelObj.optInt("level") == level) {
+                    return levelObj.optString("title", "")
+                }
+            }
         }
+        return "Novice"
+    }
+
+    fun getTierTitle(level: Int): String {
+        for (tier in tiers) {
+            val levelsArray = tier.optJSONArray("levels") ?: continue
+            for (i in 0 until levelsArray.length()) {
+                val levelObj = levelsArray.getJSONObject(i)
+                if (levelObj.optInt("level") == level) {
+                    return tier.optString("tier", "")
+                }
+            }
+        }
+        return ""
     }
 }

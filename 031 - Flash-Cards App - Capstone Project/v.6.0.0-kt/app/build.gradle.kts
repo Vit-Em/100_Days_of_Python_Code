@@ -1,8 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    // compose plugin is optional here if not strictly using it yet, but good to keep
-    // alias(libs.plugins.kotlin.compose) 
 }
 
 android {
@@ -20,7 +18,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true // Enable for production
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -44,27 +42,28 @@ android {
 
 dependencies {
     // Core Android & Compose
-	
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.material3)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.material.icons.extended)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.tooling.preview)
 
-    // Cloud Drip-Feed: OkHttp for HTTP Range headers
-    implementation(libs.okhttp)
-
-    // Settings Persistence: DataStore (replacing user_settings.json)
+    // Settings Persistence: DataStore
     implementation(libs.datastore.preferences)
 
     // Async Logic: Coroutines
     implementation(libs.kotlinx.coroutines.android)
+
+    // Splash Screen
+    implementation(libs.androidx.core.splashscreen)
+
+    // Material Components for XML themes
+    implementation(libs.google.android.material)
 
     // Testing
     testImplementation(libs.junit)

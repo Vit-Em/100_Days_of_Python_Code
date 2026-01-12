@@ -4,8 +4,7 @@
 SOURCE_DIR="/home/oem/Dokumente/_Python/100_Days/031/v.6.0.0-kt"
 TARGET_REPO="/home/oem/Dokumente/Git/100_Days_of_Python_Code/031 - Flash-Cards App - Capstone Project"
 TARGET_DIR="${TARGET_REPO}/v.6.0.0-kt"
-# We don't have status_reports.md yet, using a default message
-COMMIT_MSG="v.6.0.0-kt: Native Kotlin port commit - UI refined, Drip-Feed robustified, Levels implemented"
+COMMIT_MSG="v.6.0.0-kt: Core UI finalized, assets robustified, cloud logic removed, and localization centralized"
 
 echo "--- Starting Intelligent Local Commit (Target: v.6.0.0-kt) ---"
 

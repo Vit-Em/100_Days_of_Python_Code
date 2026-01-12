@@ -2,7 +2,8 @@ package com.flashcards.ui
 
 import androidx.compose.ui.graphics.Color
 
-val MainColorLight = Color(0xFFB0DFCB)
-val MainColorDark = Color(0xFF8FBCA8)
-val DarkBackground = Color(0xFF212121)
-val DarkSurface = Color(0xFF333333)
+// Light color for front side
+val MainColorLight = Color(0xFFB0DFCB) // RGB: (176, 223, 203)
+
+// Dark color for back side
+val MainColorDark = Color(0xFF8FBCA8) // RGB: (143, 188, 168)

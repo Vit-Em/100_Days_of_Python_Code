@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="white">#FFFFFF</color>
-    <color name="main_light">#B0DFCB</color>
+    <color name="splash_background">#FFFFFF</color>
 </resources>
