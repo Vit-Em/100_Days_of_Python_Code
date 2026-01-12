@@ -4,7 +4,7 @@
 SOURCE_DIR="/home/oem/Dokumente/_Python/100_Days/031/v.6.0.0-kt"
 TARGET_REPO="/home/oem/Dokumente/Git/100_Days_of_Python_Code/031 - Flash-Cards App - Capstone Project"
 TARGET_DIR="${TARGET_REPO}/v.6.0.0-kt"
-COMMIT_MSG="v.6.0.0-kt: Finalized color scheme (Light/Dark), restored dual-color cards, and implemented achievement badge icon"
+COMMIT_MSG="v.6.0.0-kt: Implemented localization support for achievements (EN/DE/RU) and finalized UI layout"
 
 echo "--- Starting Intelligent Local Commit (Target: v.6.0.0-kt) ---"
 

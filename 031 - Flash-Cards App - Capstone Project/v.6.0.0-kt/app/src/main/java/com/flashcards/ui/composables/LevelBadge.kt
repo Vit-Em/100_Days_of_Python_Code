@@ -17,44 +17,36 @@ import com.flashcards.util.LevelSystem
 
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.WorkspacePremium
 
 @Composable
 fun levelBadge(knownCount: Int, levelSystem: LevelSystem, language: String) {
     val level = levelSystem.calculateLevel(knownCount)
-    val levelTitle = levelSystem.getLevelTitle(level)
-    val tierTitle = levelSystem.getTierTitle(level)
+    val levelTitle = levelSystem.getLevelTitle(level, language)
+    val tierTitle = levelSystem.getTierTitle(level, language)
     val pointsToNext = levelSystem.calculatePointsToNextLevel(knownCount)
     
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Badge Icon instead of circle
+        // Round placeholder for badge - filled with dark color
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(120.dp)
+                .background(Constants.COLOR_BACK, CircleShape)
         ) {
-            Icon(
-                imageVector = Icons.Filled.WorkspacePremium,
-                contentDescription = "Badge",
-                modifier = Modifier.fillMaxSize(),
-                tint = Constants.COLOR_FRONT
-            )
             Text(
                 text = "$level",
-                fontSize = 32.sp, // Reduced slightly to fit inside icon
+                fontSize = 48.sp,
                 color = Color.Black,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(top = 10.dp) // Adjust based on icon shape
+                fontWeight = FontWeight.Bold
             )
         }
         
-        // Combined text below: Tier \n Level \n Points
+        // Combined text below: Tier (Bold) \n Level (Normal) \n Points (Normal)
         val pointsText = if (level == 100) "Max Level" else "$pointsToNext pts to next level"
         
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 8.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 12.dp)) {
             if (tierTitle.isNotEmpty()) {
                 Text(
                     text = tierTitle,
@@ -65,11 +57,18 @@ fun levelBadge(knownCount: Int, levelSystem: LevelSystem, language: String) {
                 )
             }
             Text(
-                text = "$levelTitle\n$pointsText",
+                text = levelTitle,
                 fontSize = 16.sp,
                 color = Color.Black,
-                textAlign = TextAlign.Center,
-                lineHeight = 22.sp
+                fontWeight = FontWeight.Normal,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = pointsText,
+                fontSize = 16.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Normal,
+                textAlign = TextAlign.Center
             )
         }
     }
