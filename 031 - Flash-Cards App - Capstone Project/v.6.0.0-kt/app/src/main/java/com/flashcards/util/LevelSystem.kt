@@ -34,6 +34,13 @@ class LevelSystem(context: Context) {
         return (knownCount / 10).coerceAtMost(100)
     }
 
+    fun calculatePointsToNextLevel(knownCount: Int): Int {
+        val currentLevel = calculateLevel(knownCount)
+        if (currentLevel >= 100) return 0
+        val nextLevelPoints = (currentLevel + 1) * 10
+        return nextLevelPoints - knownCount
+    }
+
     fun getLevelTitle(level: Int): String {
         for (tier in tiers) {
             val levelsArray = tier.optJSONArray("levels") ?: continue

@@ -15,29 +15,48 @@ import androidx.compose.ui.unit.sp
 import com.flashcards.util.Constants
 import com.flashcards.util.LevelSystem
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.text.font.FontWeight
+
 @Composable
 fun levelBadge(knownCount: Int, levelSystem: LevelSystem, language: String) {
     val level = levelSystem.calculateLevel(knownCount)
     val levelTitle = levelSystem.getLevelTitle(level)
     val tierTitle = levelSystem.getTierTitle(level)
+    val pointsToNext = levelSystem.calculatePointsToNextLevel(knownCount)
     
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        if (tierTitle.isNotEmpty()) {
-            Text(tierTitle, fontSize = 10.sp, color = Color.Black.copy(alpha = 0.7f))
-        }
-        
+        // Round placeholder for badge
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(64.dp)
-                .background(Constants.COLOR_BACK, CircleShape)
+                .size(120.dp)
+                .background(Constants.COLOR_FRONT, CircleShape)
         ) {
             Text(
                 text = "$level",
-                fontSize = 24.sp,
-                color = Color.Black
+                fontSize = 48.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold
             )
         }
-        Text(levelTitle, fontSize = 14.sp, color = Color.Black, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        
+        // Combined text below: Tier \n Level \n Points
+        val pointsText = if (level == 100) "Max Level" else "$pointsToNext pts to next level"
+        val combinedText = buildString {
+            if (tierTitle.isNotEmpty()) append("$tierTitle\n")
+            append("$levelTitle\n")
+            append(pointsText)
+        }
+        
+        Text(
+            text = combinedText,
+            fontSize = 18.sp,
+            color = Color.Black, // Black text on white background
+            textAlign = TextAlign.Center,
+            lineHeight = 26.sp,
+            modifier = Modifier.padding(top = 16.dp)
+        )
     }
 }

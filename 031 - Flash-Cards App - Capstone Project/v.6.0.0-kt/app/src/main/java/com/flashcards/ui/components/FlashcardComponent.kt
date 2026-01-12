@@ -67,7 +67,7 @@ fun flashcardComponent(
             .graphicsLayer {
                 translationX = offsetX
             },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.BottomCenter
     ) {
         Card(
             modifier = Modifier
@@ -79,7 +79,7 @@ fun flashcardComponent(
                 }
                 .clickable { onFlip() },
             colors = CardDefaults.cardColors(
-                containerColor = if (rotation <= 90f || rotation >= 270f) MainColorLight else MainColorDark
+                containerColor = androidx.compose.ui.graphics.Color.White
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
         ) {

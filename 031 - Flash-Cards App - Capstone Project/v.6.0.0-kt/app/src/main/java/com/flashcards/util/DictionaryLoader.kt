@@ -1,6 +1,7 @@
 package com.flashcards.util
 
 import android.content.Context
+import android.util.Log
 import com.flashcards.data.model.Flashcard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -13,10 +14,14 @@ import java.io.IOException
 class DictionaryLoader(private val context: Context) {
 
     suspend fun loadDictionary(assetPath: String, sourceId: String): List<Flashcard> = withContext(Dispatchers.IO) {
+        Log.d("DictionaryLoader", "Loading dictionary from: $assetPath")
         try {
             context.assets.open(assetPath).bufferedReader().useLines { lines ->
                 val linesIterator = lines.iterator()
-                if (!linesIterator.hasNext()) return@useLines emptyList()
+                if (!linesIterator.hasNext()) {
+                    Log.w("DictionaryLoader", "Empty file: $assetPath")
+                    return@useLines emptyList()
+                }
 
                 val headers = linesIterator.next().split(",").map { it.trim() }
                 val flashcards = mutableListOf<Flashcard>()
@@ -31,10 +36,11 @@ class DictionaryLoader(private val context: Context) {
                         }
                     }
                 }
+                Log.d("DictionaryLoader", "Loaded ${flashcards.size} cards from $assetPath")
                 flashcards
             }
         } catch (e: IOException) {
-            e.printStackTrace()
+            Log.e("DictionaryLoader", "Error loading dictionary: $assetPath", e)
             emptyList()
         }
     }
