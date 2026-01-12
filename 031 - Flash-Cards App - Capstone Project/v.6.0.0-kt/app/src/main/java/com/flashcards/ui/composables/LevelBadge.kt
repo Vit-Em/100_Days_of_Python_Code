@@ -18,6 +18,9 @@ import com.flashcards.util.LevelSystem
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.WorkspacePremium
 
 @Composable
 fun levelBadge(knownCount: Int, levelSystem: LevelSystem, language: String) {
@@ -27,36 +30,47 @@ fun levelBadge(knownCount: Int, levelSystem: LevelSystem, language: String) {
     val pointsToNext = levelSystem.calculatePointsToNextLevel(knownCount)
     
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Round placeholder for badge
+        // Badge Icon instead of circle
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(120.dp)
-                .background(Constants.COLOR_FRONT, CircleShape)
         ) {
+            Icon(
+                imageVector = Icons.Filled.WorkspacePremium,
+                contentDescription = "Badge",
+                modifier = Modifier.fillMaxSize(),
+                tint = Constants.COLOR_FRONT
+            )
             Text(
                 text = "$level",
-                fontSize = 48.sp,
+                fontSize = 32.sp, // Reduced slightly to fit inside icon
                 color = Color.Black,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 10.dp) // Adjust based on icon shape
             )
         }
         
         // Combined text below: Tier \n Level \n Points
         val pointsText = if (level == 100) "Max Level" else "$pointsToNext pts to next level"
-        val combinedText = buildString {
-            if (tierTitle.isNotEmpty()) append("$tierTitle\n")
-            append("$levelTitle\n")
-            append(pointsText)
-        }
         
-        Text(
-            text = combinedText,
-            fontSize = 18.sp,
-            color = Color.Black, // Black text on white background
-            textAlign = TextAlign.Center,
-            lineHeight = 26.sp,
-            modifier = Modifier.padding(top = 16.dp)
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 8.dp)) {
+            if (tierTitle.isNotEmpty()) {
+                Text(
+                    text = tierTitle,
+                    fontSize = 18.sp,
+                    color = Color.Black,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+            }
+            Text(
+                text = "$levelTitle\n$pointsText",
+                fontSize = 16.sp,
+                color = Color.Black,
+                textAlign = TextAlign.Center,
+                lineHeight = 22.sp
+            )
+        }
     }
 }

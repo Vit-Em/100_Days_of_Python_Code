@@ -79,7 +79,7 @@ fun flashcardComponent(
                 }
                 .clickable { onFlip() },
             colors = CardDefaults.cardColors(
-                containerColor = androidx.compose.ui.graphics.Color.White
+                containerColor = if (rotation <= 90f || rotation >= 270f) MainColorLight else MainColorDark
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
         ) {
@@ -92,6 +92,7 @@ fun flashcardComponent(
                     Text(
                         text = if (showForeignFirst) card.word else card.def,
                         fontSize = 34.sp,
+                        color = androidx.compose.ui.graphics.Color.Black,
                         modifier = Modifier.padding(16.dp)
                     )
                 } else {
@@ -99,6 +100,7 @@ fun flashcardComponent(
                     Text(
                         text = if (showForeignFirst) card.def else card.word,
                         fontSize = 24.sp,
+                        color = androidx.compose.ui.graphics.Color.Black,
                         modifier = Modifier
                             .graphicsLayer { rotationY = 180f }
                             .padding(16.dp)
