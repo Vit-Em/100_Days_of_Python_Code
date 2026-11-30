@@ -161,7 +161,6 @@ fun appScaffold(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color.White)
                         .padding(top = 16.dp, bottom = 32.dp),
                     contentAlignment = Alignment.TopCenter,
                 ) {

@@ -51,7 +51,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val isReady by viewModel.isReady.collectAsState()
-            flashcardsMobileTheme {
+            val prefs by viewModel.userPreferences.collectAsState()
+            flashcardsMobileTheme(darkTheme = prefs.theme == "Dark") {
                 if (isReady) flashcardApp(viewModel, levelSystem)
             }
         }
