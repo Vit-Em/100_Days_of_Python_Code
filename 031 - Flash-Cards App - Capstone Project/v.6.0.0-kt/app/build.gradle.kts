@@ -24,6 +24,13 @@ android {
                 "proguard-rules.pro"
             )
         }
+        // Release-speed build for testing on a phone without the Play signing key.
+        create("staging") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            versionNameSuffix = "-staging"
+            matchingFallbacks += "release"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
