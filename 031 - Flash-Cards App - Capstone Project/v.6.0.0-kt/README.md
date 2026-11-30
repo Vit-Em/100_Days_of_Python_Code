@@ -1,4 +1,4 @@
-# Flash Cards (v.6.0.0-kt) — native Android
+# Flash Cards (v.6.0.0) — native Android
 
 Vocabulary trainer for Russian speakers learning **German** and **English** (British and American).
 Native Kotlin / Jetpack Compose port of the Python/KivyMD app (v.0.5.0 – v.1.0.0 in the parent folder).
@@ -31,7 +31,7 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
 
 ## Build
 
-Requirements: Android Studio (AGP 8.13), JDK 17, Android SDK 34 (target) / 24 (min).
+Requirements: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (target) / 24 (min).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # unit tests
@@ -78,6 +78,7 @@ for the progress chart.
 
 ## Project files
 
+- `project_brief.md`: platform, data, features and status at a glance
 - `CLAUDE.md`: working rules and decisions for this project
 - `materials/`: design assets, notes, Play Store documents (`materials/play_store/`)
 - `scripts/git_commit_local.sh`: syncs this project into the repo folder and commits
