@@ -1,17 +1,21 @@
 #!/bin/bash
+# Usage: scripts/git_commit_local.sh "commit message"
+set -euo pipefail
+command -v rsync >/dev/null || { echo "Error: rsync missing (sudo apt install rsync)"; exit 1; }
 
 # --- Configuration ---
-SOURCE_DIR="/home/oem/Dokumente/_Python/100_Days/031/v.6.0.0-kt"
-TARGET_REPO="/home/oem/Dokumente/Git/100_Days_of_Python_Code/031 - Flash-Cards App - Capstone Project"
+SOURCE_DIR="/home/oem/Data/Projects/100_Days/031/v.6.0.0-kt"
+TARGET_REPO="/home/oem/Archive/Git/100_Days_of_Python_Code/031 - Flash-Cards App - Capstone Project"
 TARGET_DIR="${TARGET_REPO}/v.6.0.0-kt"
-COMMIT_MSG="v.6.0.0-kt: Implemented localization support for achievements (EN/DE/RU) and finalized UI layout"
+COMMIT_MSG="${1:?Usage: $0 \"commit message\"}"
 
 echo "--- Starting Intelligent Local Commit (Target: v.6.0.0-kt) ---"
 
 # 1. Sync files to the Target Subdirectory
 echo "Syncing files to $TARGET_DIR..."
 mkdir -p "$TARGET_DIR"
-rsync -av --delete \
+# source_code_py lives unzipped in the repo, zipped here; exclusion keeps --delete off it.
+rsync -a --delete \
     --exclude=".gradle" \
     --exclude=".idea" \
     --exclude="build" \
@@ -19,22 +23,23 @@ rsync -av --delete \
     --exclude="local.properties" \
     --exclude="_archive.keep.ignore" \
     --exclude=".git" \
+    --exclude="materials/source_code_py" \
+    --exclude="materials/source_code_py.zip" \
     "$SOURCE_DIR/" "$TARGET_DIR/"
 
 # 2. Git Operations in the Target Repo
 echo "Performing Git Operations in $TARGET_REPO..."
 cd "$TARGET_REPO" || { echo "Error: Could not enter target repo"; exit 1; }
 
-# Check if branch exists, if not create it
 if ! git show-ref --verify --quiet refs/heads/v.6.0.0-kt; then
     echo "Creating new branch v.6.0.0-kt..."
     git checkout -b v.6.0.0-kt
 else
-    echo "Switching to branch v.6.0.0-kt..."
     git checkout v.6.0.0-kt
 fi
 
-git add .
+# Only stage this project folder; the parent repo has unrelated changes.
+git add -A -- v.6.0.0-kt
 git commit -m "$COMMIT_MSG"
 
 echo "--- Local Commit Complete ---"

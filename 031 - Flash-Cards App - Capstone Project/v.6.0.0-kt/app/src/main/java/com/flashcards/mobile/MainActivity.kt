@@ -14,7 +14,6 @@ import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,8 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flashcards.data.repository.SettingsRepository
-import com.flashcards.ui.components.edgeSwipeWrapper
-import com.flashcards.ui.components.helpSwipeWrapper
 import com.flashcards.ui.composables.appScaffold
 import com.flashcards.ui.composables.settingsDrawerContent
 import com.flashcards.ui.composables.splashScreen
@@ -91,50 +88,39 @@ fun flashcardApp(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     var isHelpMode by remember { mutableStateOf(false) }
-    val context = LocalContext.current as? ComponentActivity ?: return
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         ModalNavigationDrawer(
             drawerState = drawerState,
-            gesturesEnabled = true,
+            gesturesEnabled = true, // Re-enable native gestures
             drawerContent = {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     ModalDrawerSheet(
                         drawerContainerColor = MaterialTheme.colorScheme.surface,
-                        modifier = Modifier.width(300.dp),
+                        modifier = Modifier.width(300.dp)
                     ) {
-                        helpSwipeWrapper(
+                        settingsDrawerContent(
+                            viewModel = viewModel,
                             isHelpMode = isHelpMode,
-                            onOpenHelp = { isHelpMode = true },
-                        ) {
-                            settingsDrawerContent(
-                                viewModel = viewModel,
-                                isHelpMode = isHelpMode,
-                                onClose = {
-                                    if (isHelpMode) {
-                                        isHelpMode = false
-                                    } else {
-                                        scope.launch { drawerState.close() }
-                                    }
-                                },
-                                onSwitchMode = { isHelpMode = it },
-                            )
-                        }
+                            onClose = {
+                                if (isHelpMode) {
+                                    isHelpMode = false
+                                } else {
+                                    scope.launch { drawerState.close() }
+                                }
+                            },
+                            onSwitchMode = { isHelpMode = it },
+                        )
                     }
                 }
             },
         ) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                edgeSwipeWrapper(
-                    onCloseApp = { context.finish() },
-                    onOpenSettings = { scope.launch { drawerState.open() } },
-                ) {
-                    appScaffold(
-                        viewModel = viewModel,
-                        levelSystem = levelSystem,
-                        onOpenDrawer = { scope.launch { drawerState.open() } },
-                    )
-                }
+                appScaffold(
+                    viewModel = viewModel,
+                    levelSystem = levelSystem,
+                    onOpenDrawer = { scope.launch { drawerState.open() } }
+                )
             }
         }
     }
