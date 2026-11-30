@@ -37,11 +37,7 @@ import com.flashcards.util.Constants
 import com.flashcards.util.LevelSystem
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.LocalView
-import com.flashcards.mobile.loadImageFromAssets
-import com.flashcards.ui.composables.flagIcon
-import com.flashcards.ui.composables.getDynamicTitle
-import com.flashcards.ui.composables.infoBar
-import com.flashcards.ui.composables.levelBadge
+import com.flashcards.mobile.R
 
 import androidx.compose.foundation.layout.offset
 
@@ -91,20 +87,24 @@ fun appScaffold(
                         modifier = Modifier.padding(start = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
+                        val loc = viewModel.localizationManager
                         flagIcon(
-                            bitmap = com.flashcards.mobile.loadImageFromAssets(context, Constants.ICON_GER),
+                            icon = R.drawable.ic_direction_de_ru,
+                            contentDescription = loc.getString("dict_de"),
                             active = activeSources.contains("German"),
                             onClick = { viewModel.toggleDictionary("German", Constants.ASSET_DEU) },
                             size = 27.dp,
                         )
                         flagIcon(
-                            bitmap = com.flashcards.mobile.loadImageFromAssets(context, Constants.ICON_ENG),
+                            icon = R.drawable.ic_direction_gb_ru,
+                            contentDescription = loc.getString("dict_gb"),
                             active = activeSources.contains("British"),
                             onClick = { viewModel.toggleDictionary("British", Constants.ASSET_OXFORD) },
                             size = 27.dp,
                         )
                         flagIcon(
-                            bitmap = com.flashcards.mobile.loadImageFromAssets(context, Constants.ICON_USA),
+                            icon = R.drawable.ic_direction_us_ru,
+                            contentDescription = loc.getString("dict_us"),
                             active = activeSources.contains("American"),
                             onClick = { viewModel.toggleDictionary("American", Constants.ASSET_ANC) },
                             size = 27.dp,
@@ -165,7 +165,12 @@ fun appScaffold(
                         .padding(top = 16.dp, bottom = 32.dp),
                     contentAlignment = Alignment.TopCenter,
                 ) {
-                    levelBadge(userPreferences.totalKnownCount, levelSystem, userPreferences.language)
+                    levelBadge(
+                        userPreferences.totalKnownCount,
+                        levelSystem,
+                        viewModel.localizationManager,
+                        userPreferences.language,
+                    )
                 }
             } else {
                 Text(

@@ -8,12 +8,6 @@ object Constants {
     const val ASSET_OXFORD = "Oxford_en.csv"
     const val ASSET_ANC = "ANC_en.csv"
 
-    // --- ICONS ---
-    const val ICON_START_SCREEN = "flashCards_app_icon_start_screen.png"
-    const val ICON_GER = "ger_rus_icon.png"
-    const val ICON_ENG = "eng_rus_icon.png"
-    const val ICON_USA = "usa_rus_icon.png"
-
     // --- COLORS ---
     val COLOR_FRONT = Color(0xFFB0DFCB)
     val COLOR_BACK = Color(0xFF8FBCA8)

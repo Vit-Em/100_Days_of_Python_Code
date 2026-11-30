@@ -42,6 +42,10 @@ class FlashcardViewModel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    /** False until saved settings are loaded; the splash screen stays up until then. */
+    private val _isReady = MutableStateFlow(false)
+    val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
+
     private val _userPreferences = MutableStateFlow(UserPreferences())
     val userPreferences: StateFlow<UserPreferences> = _userPreferences.asStateFlow()
 
@@ -57,11 +61,11 @@ class FlashcardViewModel(
     init {
         viewModelScope.launch {
             settingsRepository.userPreferencesFlow.collect { prefs ->
+                // Language first: UI reading strings recomposes on the prefs change below.
+                localizationManager.loadLanguage(prefs.language)
                 _userPreferences.value = prefs
                 _activeSources.value = prefs.activeDictionaries
-
-                // Always update language to ensure localization is in sync
-                localizationManager.loadLanguage(prefs.language)
+                _isReady.value = true
                 
                 manageAutoFlip(prefs.autoFlip, prefs.flipRate)
 

@@ -6,6 +6,10 @@ import java.io.IOException
 
 class LevelSystem(context: Context) {
 
+    companion object {
+        const val MAX_LEVEL = 100
+    }
+
     private var tiers = listOf<JSONObject>()
 
     init {
@@ -31,12 +35,12 @@ class LevelSystem(context: Context) {
     }
 
     fun calculateLevel(knownCount: Int): Int {
-        return (knownCount / 10).coerceAtMost(100)
+        return (knownCount / 10).coerceAtMost(MAX_LEVEL)
     }
 
     fun calculatePointsToNextLevel(knownCount: Int): Int {
         val currentLevel = calculateLevel(knownCount)
-        if (currentLevel >= 100) return 0
+        if (currentLevel >= MAX_LEVEL) return 0
         val nextLevelPoints = (currentLevel + 1) * 10
         return nextLevelPoints - knownCount
     }

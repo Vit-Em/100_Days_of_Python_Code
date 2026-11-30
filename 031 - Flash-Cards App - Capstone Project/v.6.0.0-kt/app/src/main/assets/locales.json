@@ -21,7 +21,12 @@
     "auto_flip": "Auto Card Flip",
     "flip_rate": "Flipping Rate (1-10)",
     "select_dictionary_prompt": "Select a dictionary to start",
-    "foreign_first_label": "Mother Tongue / Foreign"
+    "foreign_first_label": "Mother Tongue / Foreign",
+    "level_max": "Max level",
+    "points_to_next": "%d pts to next level",
+    "dict_de": "German – Russian",
+    "dict_gb": "British English – Russian",
+    "dict_us": "American English – Russian"
   },
   "de": {
     "app_title": "Lernkarten",
@@ -45,7 +50,12 @@
     "auto_flip": "Auto-Kartenumdrehen",
     "flip_rate": "Umdrehrate (1-10)",
     "select_dictionary_prompt": "Wählen Sie ein Wörterbuch aus",
-    "foreign_first_label": "Muttersprache / Fremdsprache"
+    "foreign_first_label": "Muttersprache / Fremdsprache",
+    "level_max": "Höchste Stufe",
+    "points_to_next": "Noch %d Punkte bis zur nächsten Stufe",
+    "dict_de": "Deutsch – Russisch",
+    "dict_gb": "Britisches Englisch – Russisch",
+    "dict_us": "Amerikanisches Englisch – Russisch"
   },
   "ru": {
     "app_title": "Флэш-карточки",
@@ -69,6 +79,11 @@
     "auto_flip": "Автопереворот",
     "flip_rate": "Частота (1-10)",
     "select_dictionary_prompt": "Выберите словарь для начала",
-    "foreign_first_label": "Родной язык / Иностранный"
+    "foreign_first_label": "Родной язык / Иностранный",
+    "level_max": "Максимальный уровень",
+    "points_to_next": "До следующего уровня: %d",
+    "dict_de": "Немецкий – русский",
+    "dict_gb": "Британский английский – русский",
+    "dict_us": "Американский английский – русский"
   }
 }

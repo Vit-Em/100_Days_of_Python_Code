@@ -1,7 +1,6 @@
 #!/bin/bash
 # Usage: scripts/git_commit_local.sh "commit message"
 set -euo pipefail
-command -v rsync >/dev/null || { echo "Error: rsync missing (sudo apt install rsync)"; exit 1; }
 
 # --- Configuration ---
 SOURCE_DIR="/home/oem/Data/Projects/100_Days/031/v.6.0.0-kt"
@@ -15,17 +14,31 @@ echo "--- Starting Intelligent Local Commit (Target: v.6.0.0-kt) ---"
 echo "Syncing files to $TARGET_DIR..."
 mkdir -p "$TARGET_DIR"
 # source_code_py lives unzipped in the repo, zipped here; exclusion keeps --delete off it.
-rsync -a --delete \
-    --exclude=".gradle" \
-    --exclude=".idea" \
-    --exclude="build" \
-    --exclude="app/build" \
-    --exclude="local.properties" \
-    --exclude="_archive.keep.ignore" \
-    --exclude=".git" \
-    --exclude="materials/source_code_py" \
-    --exclude="materials/source_code_py.zip" \
-    "$SOURCE_DIR/" "$TARGET_DIR/"
+if command -v rsync >/dev/null; then
+    rsync -a --delete \
+        --exclude=".gradle" \
+        --exclude=".idea" \
+        --exclude="build" \
+        --exclude="app/build" \
+        --exclude="local.properties" \
+        --exclude="_archive.keep.ignore" \
+        --exclude=".git" \
+        --exclude="materials/source_code_py" \
+        --exclude="materials/source_code_py.zip" \
+        "$SOURCE_DIR/" "$TARGET_DIR/"
+else
+    # No rsync (e.g. inside the Android Studio Flatpak): remove git-tracked files that
+    # no longer exist in the source (recoverable from history), then copy everything over.
+    (cd "$TARGET_DIR" && git ls-files -z . | while IFS= read -r -d '' f; do
+        case "$f" in materials/source_code_py/*) continue ;; esac
+        [ -e "$SOURCE_DIR/$f" ] || rm -f -- "$f"
+    done)
+    tar -C "$SOURCE_DIR" \
+        --exclude=./.gradle --exclude=./.idea --exclude=./build --exclude=./app/build \
+        --exclude=./local.properties --exclude=./_archive.keep.ignore --exclude=./.git \
+        --exclude=./materials/source_code_py.zip \
+        -cf - . | tar -C "$TARGET_DIR" -xf -
+fi
 
 # 2. Git Operations in the Target Repo
 echo "Performing Git Operations in $TARGET_REPO..."
