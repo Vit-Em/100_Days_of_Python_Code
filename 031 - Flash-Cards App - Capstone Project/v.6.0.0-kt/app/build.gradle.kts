@@ -75,14 +75,14 @@ androidComponents {
 
 android {
     namespace = "com.flashcards.mobile"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.flashcards.mobile"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0-kt"
+        targetSdk = 36
+        versionCode = 600 // raise with every Play upload
+        versionName = "6.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

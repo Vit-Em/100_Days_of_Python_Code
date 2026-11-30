@@ -1,7 +1,11 @@
 package com.flashcards.mobile
 
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
@@ -55,6 +59,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { !viewModel.isReady.value }
         super.onCreate(savedInstanceState)
+        // Edge-to-edge (mandatory from target SDK 35). Every screen has the green header under the status
+        // bar (dark icons) and a dark footer strip under the navigation bar (light icons), in Day and Night mode.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
+        // Footer colour reaches the screen bottom; no system scrim over it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.isNavigationBarContrastEnforced = false
 
         val levelSystem = LevelSystem(applicationContext)
 

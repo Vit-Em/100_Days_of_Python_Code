@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">FlashCardsMobile</string>
+    <!-- Launcher name; follows the phone language (values-de, values-ru). -->
+    <string name="app_name">Flash Cards</string>
 </resources>

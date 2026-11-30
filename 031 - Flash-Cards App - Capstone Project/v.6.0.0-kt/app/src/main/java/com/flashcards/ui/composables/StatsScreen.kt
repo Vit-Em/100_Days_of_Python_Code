@@ -8,6 +8,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -65,6 +70,8 @@ private enum class Score(val key: String, val value: (ProgressStore.DayScore) ->
     MASTERED("score_mastered", { it.mastered }),
 }
 
+private val FooterStripColor = Color(0xFF212121)
+
 /** Range chips: days shown (0 = all days since the first learning day). */
 private val RANGES = listOf(7 to "range_7", 30 to "range_30", 0 to "range_all")
 
@@ -111,6 +118,7 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Constants.COLOR_FRONT)
+                    .statusBarsPadding() // green header continues behind the status bar
                     .height(64.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -122,6 +130,7 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
 
             Column(
                 modifier = Modifier
+                    .weight(1f)
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -191,6 +200,13 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
                     Text("${days[i].substring(8, 10)}.${days[i].substring(5, 7)}: $parts", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
+            // Same dark strip as the main footer behind the navigation bar (its icons are light on every screen).
+            Spacer(
+                Modifier
+                    .fillMaxWidth()
+                    .background(FooterStripColor)
+                    .windowInsetsBottomHeight(WindowInsets.navigationBars),
+            )
         }
     }
 }

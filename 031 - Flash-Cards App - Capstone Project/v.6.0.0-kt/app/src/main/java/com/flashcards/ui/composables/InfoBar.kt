@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -65,6 +66,7 @@ fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
     Surface(modifier = Modifier.fillMaxWidth(), color = FooterColor) {
         Row(
             modifier = Modifier
+                .navigationBarsPadding() // dark footer continues behind the navigation bar
                 .height(64.dp)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
