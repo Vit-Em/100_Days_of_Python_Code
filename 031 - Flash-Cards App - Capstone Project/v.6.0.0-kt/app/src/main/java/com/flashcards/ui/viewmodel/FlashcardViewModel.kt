@@ -58,48 +58,44 @@ class FlashcardViewModel(
 
     private var autoFlipJob: Job? = null
 
+    /** Dictionaries already loaded or loading; guards against loading the same one twice. */
+    private val requestedSources = mutableSetOf<String>()
+
     init {
         viewModelScope.launch {
             settingsRepository.userPreferencesFlow.collect { prefs ->
+                val old = _userPreferences.value
                 // Language first: UI reading strings recomposes on the prefs change below.
                 localizationManager.loadLanguage(prefs.language)
                 _userPreferences.value = prefs
                 _activeSources.value = prefs.activeDictionaries
-                _isReady.value = true
-                
-                manageAutoFlip(prefs.autoFlip, prefs.flipRate)
 
-                // Load active dictionaries if not already loaded
-                prefs.activeDictionaries.forEach { name ->
-                    if (_vocabulary.none { it.sourceId == name }) {
-                        val assetPath = when(name) {
-                            "British" -> Constants.ASSET_OXFORD
-                            "American" -> Constants.ASSET_ANC
-                            "German" -> Constants.ASSET_DEU
-                            else -> null
-                        }
-                        assetPath?.let { loadDictionaryFromAsset(name, it) }
-                    }
+                // Only restart the timer when its own settings change (not on every counter update).
+                if (!_isReady.value || old.autoFlip != prefs.autoFlip || old.flipRate != prefs.flipRate) {
+                    manageAutoFlip(prefs.autoFlip, prefs.flipRate)
                 }
+                _isReady.value = true
+
+                prefs.activeDictionaries.forEach(::loadDictionary)
             }
         }
     }
 
-    fun toggleDictionary(name: String, assetPath: String) {
+    fun toggleDictionary(name: String) {
         val current = _activeSources.value.toMutableSet()
-        if (current.contains(name)) {
-            current.remove(name)
-        } else {
+        if (!current.remove(name)) {
             current.add(name)
-            if (_vocabulary.none { it.sourceId == name }) {
-                loadDictionaryFromAsset(name, assetPath)
-            }
+            loadDictionary(name)
         }
         _activeSources.value = current
+        // Card from a just-disabled dictionary must not stay on screen.
+        if (_currentCard.value?.sourceId !in current) nextCard(_userPreferences.value.weightedRandom)
         viewModelScope.launch { settingsRepository.updateActiveDictionaries(current) }
     }
 
-    private fun loadDictionaryFromAsset(dictName: String, assetPath: String) {
+    private fun loadDictionary(dictName: String) {
+        val assetPath = Constants.DICTIONARIES[dictName] ?: return
+        if (!requestedSources.add(dictName)) return
         viewModelScope.launch {
             _isLoading.value = true
             val dictionary = dictionaryLoader.loadDictionary(assetPath, dictName)
@@ -193,9 +189,7 @@ class FlashcardViewModel(
         )
 
         if (isKnown) {
-            viewModelScope.launch {
-                settingsRepository.updateTotalKnownCount(_userPreferences.value.totalKnownCount + 1)
-            }
+            viewModelScope.launch { settingsRepository.incrementTotalKnownCount() }
         }
     }
 

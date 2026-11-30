@@ -3,7 +3,7 @@ package com.flashcards.ui.components
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,21 +47,20 @@ fun flashcardComponent(
         modifier = Modifier
             .fillMaxSize()
             .pointerInput(Unit) {
-                detectDragGestures(
+                val threshold = 100.dp.toPx()
+                detectHorizontalDragGestures(
                     onDragEnd = {
-                        if (offsetX > 300) {
-                            onSwipe(true) // Known
-                        } else if (offsetX < -300) {
-                            onSwipe(false) // Unknown
-                        } else {
-                            onSkip() // Skip
-                        }
+                        when {
+                            offsetX > threshold -> onSwipe(true) // Known
+                            offsetX < -threshold -> onSwipe(false) // Unknown
+                        } // shorter drags just snap back
                         offsetX = 0f
                     },
-                    onDrag = { change, dragAmount ->
+                    onDragCancel = { offsetX = 0f },
+                    onHorizontalDrag = { change, dragAmount ->
                         change.consume()
-                        offsetX += dragAmount.x
-                    }
+                        offsetX += dragAmount
+                    },
                 )
             }
             .graphicsLayer {
@@ -77,7 +76,8 @@ fun flashcardComponent(
                     rotationY = rotation
                     cameraDistance = 12f * density
                 }
-                .clickable { onFlip() },
+                // Help text: tap flips, second tap skips without scoring.
+                .clickable { if (card.isFlipped) onSkip() else onFlip() },
             colors = CardDefaults.cardColors(
                 containerColor = if (rotation <= 90f || rotation >= 270f) MainColorLight else MainColorDark
             ),

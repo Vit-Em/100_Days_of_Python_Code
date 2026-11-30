@@ -92,21 +92,21 @@ fun appScaffold(
                             icon = R.drawable.ic_direction_de_ru,
                             contentDescription = loc.getString("dict_de"),
                             active = activeSources.contains("German"),
-                            onClick = { viewModel.toggleDictionary("German", Constants.ASSET_DEU) },
+                            onClick = { viewModel.toggleDictionary("German") },
                             size = 27.dp,
                         )
                         flagIcon(
                             icon = R.drawable.ic_direction_gb_ru,
                             contentDescription = loc.getString("dict_gb"),
                             active = activeSources.contains("British"),
-                            onClick = { viewModel.toggleDictionary("British", Constants.ASSET_OXFORD) },
+                            onClick = { viewModel.toggleDictionary("British") },
                             size = 27.dp,
                         )
                         flagIcon(
                             icon = R.drawable.ic_direction_us_ru,
                             contentDescription = loc.getString("dict_us"),
                             active = activeSources.contains("American"),
-                            onClick = { viewModel.toggleDictionary("American", Constants.ASSET_ANC) },
+                            onClick = { viewModel.toggleDictionary("American") },
                             size = 27.dp,
                         )
                     }

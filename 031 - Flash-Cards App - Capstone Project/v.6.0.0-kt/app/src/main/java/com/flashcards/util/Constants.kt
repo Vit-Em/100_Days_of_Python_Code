@@ -8,6 +8,13 @@ object Constants {
     const val ASSET_OXFORD = "Oxford_en.csv"
     const val ASSET_ANC = "ANC_en.csv"
 
+    /** Dictionary id (stored in settings) -> asset file. */
+    val DICTIONARIES = mapOf(
+        "German" to ASSET_DEU,
+        "British" to ASSET_OXFORD,
+        "American" to ASSET_ANC,
+    )
+
     // --- COLORS ---
     val COLOR_FRONT = Color(0xFFB0DFCB)
     val COLOR_BACK = Color(0xFF8FBCA8)
