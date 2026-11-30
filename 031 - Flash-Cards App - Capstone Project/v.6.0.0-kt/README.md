@@ -35,6 +35,26 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
 - **UI in English, Deutsch, Русский** (switchable in the app; the launcher name follows the phone language),
   **Day / Night mode**, auto card flip, *Save learning progress* switch.
 
+### Score levels
+
+Every *Known* answer is **1 point**; every **10 points** raise the level by one. There are **101 levels (0–100)**
+in **10 tiers of 10 levels** plus the final level; level 100 is reached at **1,000 points**. Each level has its own
+badge. Names as shown in the app (`app/src/main/assets/achievements.json`):
+
+| Tier | Levels | Level names |
+|---|---|---|
+| Tier 1: The Awakening | 0–9 | 0 Tabula Rasa (The Blank Slate), 1 The Silent Observer, 2 Babbler, 3 Sound Mimic, 4 Parrot, 5 Word Spotter, 6 Syllable Shaper, 7 Listener, 8 Repeater, 9 Vocab Novice |
+| Tier 2: The Survivalist | 10–19 | 10 Tourist, 11 Backpacker, 12 Sign Reader, 13 Menu Decipherer, 14 Direction Asker, 15 Greeter, 16 Basic Buyer, 17 Pocket Phrasebook, 18 Slow Speaker, 19 Sentence Builder |
+| Tier 3: The Student | 20–29 | 20 Language Pupil, 21 Note Taker, 22 Flashcard Flipper, 23 Grammar Grasper, 24 Verb Conjugator, 25 Tense Traveler, 26 Homework Hero, 27 Quiz Master, 28 Exam Passer, 29 Diligent Scholar |
+| Tier 4: The Conversationalist | 30–39 | 30 Chatterbox, 31 Small Talker, 32 Ice Breaker, 33 Storyteller, 34 Joke Teller, 35 Slang Slinger, 36 Casual Debater, 37 Social Butterfly, 38 Fluent Friend, 39 Party Polyglot |
+| Tier 5: The Professional | 40–49 | 40 Interpreter, 41 Translator, 42 Negotiator, 43 Diplomat, 44 Envoy, 45 Correspondent, 46 Journalist, 47 Technical Writer, 48 Contract Reader, 49 Business Voice |
+| Tier 6: The Artist | 50–59 | 50 Poet, 51 Bard, 52 Lyricist, 53 Novelist, 54 Playwright, 55 Dramatist, 56 Actor, 57 Orator, 58 Rhetorician, 59 Wordsmith |
+| Tier 7: The Native Shadow | 60–69 | 60 Local, 61 Native Impostor, 62 Accent Master, 63 Dialect Detective, 64 Cultural Insider, 65 Idiom Expert, 66 Pun Master, 67 Sarcasm Detector, 68 Subtext Reader, 69 Mind Reader |
+| Tier 8: The Academic | 70–79 | 70 Analyst, 71 Critic, 72 Editor, 73 Proofreader, 74 Publisher, 75 Researcher, 76 Theorist, 77 Philosopher, 78 Historian, 79 Archivist |
+| Tier 9: The Sage | 80–89 | 80 Tutor, 81 Teacher, 82 Instructor, 83 Mentor, 84 Guide, 85 Guru, 86 Elder, 87 Oracle, 88 Seer, 89 Prophet |
+| Tier 10: The Legend | 90–99 | 90 Lexicographer (Dictionary Writer), 91 Etymologist (Origin Hunter), 92 Phonologist (Sound Master), 93 Semanticist (Meaning Master), 94 Syntactician (Structure Master), 95 Grammarian, 96 Morphologist, 97 Polyglot, 98 Hyperpolyglot, 99 Architect of Words |
+| The Final Level | 100 | 100 Professor of Linguistics |
+
 ### Build
 
 Requirements: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (target) / 24 (min).
@@ -130,6 +150,26 @@ Funktioniert komplett offline: keine Internetberechtigung, keine Konten, keine W
 - **Screenshots teilen** mit Freunden über das Android-Teilen-Menü.
 - **Oberfläche auf English, Deutsch, Русский** (in der App umschaltbar; der App-Name folgt der Gerätesprache),
   **Tag-/Nachtmodus**, automatisches Umdrehen, Schalter *Lernfortschritt speichern*.
+
+### Punktestufen
+
+Jede *Gewusst*-Antwort bringt **1 Punkt**; alle **10 Punkte** steigt die Stufe um eins. Es gibt **101 Stufen (0–100)**
+in **10 Rängen zu je 10 Stufen** plus die letzte Stufe; Stufe 100 ist bei **1.000 Punkten** erreicht. Jede Stufe hat
+ihr eigenes Abzeichen. Namen wie in der App (`app/src/main/assets/achievements.json`):
+
+| Rang | Stufen | Namen der Stufen |
+|---|---|---|
+| Stufe 1: Das Erwachen | 0–9 | 0 Tabula Rasa (Das unbeschriebene Blatt), 1 Der stille Beobachter, 2 Plapperer, 3 Laut-Imitator, 4 Papagei, 5 Wort-Entdecker, 6 Silbenformer, 7 Zuhörer, 8 Nachsprecher, 9 Vokabel-Neuling |
+| Stufe 2: Der Überlebenskünstler | 10–19 | 10 Tourist, 11 Rucksackreisender, 12 Schilderleser, 13 Speisekarten-Entzifferer, 14 Wegweiser-Frager, 15 Begrüßer, 16 Einfacher Käufer, 17 Taschen-Sprachführer, 18 Langsamsprecher, 19 Satzbauer |
+| Stufe 3: Der Schüler | 20–29 | 20 Sprachschüler, 21 Notizenschreiber, 22 Karteikarten-Profi, 23 Grammatik-Versteher, 24 Verb-Konjugator, 25 Zeitformen-Reisender, 26 Hausaufgaben-Held, 27 Quiz-Meister, 28 Prüfungs-Bezwinger, 29 Fleissiger Gelehrter |
+| Stufe 4: Der Unterhalter | 30–39 | 30 Plaudertasche, 31 Small-Talk-Experte, 32 Eisbrecher, 33 Geschichtenerzähler, 34 Witzereißer, 35 Slang-Spezialist, 36 Freizeit-Debattierer, 37 Gesellschaftslöwe, 38 Fließender Freund, 39 Party-Polyglott |
+| Stufe 5: Der Profi | 40–49 | 40 Dolmetscher, 41 Übersetzer, 42 Unterhändler, 43 Diplomat, 44 Gesandter, 45 Korrespondent, 46 Journalist, 47 Technischer Redakteur, 48 Vertragsleser, 49 Stimme der Geschäftswelt |
+| Stufe 6: Der Künstler | 50–59 | 50 Dichter, 51 Barde, 52 Liedtexter, 53 Romanautor, 54 Dramatiker, 55 Dramaturg, 56 Schauspieler, 57 Redner, 58 Rhetoriker, 59 Wortakrobat |
+| Stufe 7: Der einheimische Schatten | 60–69 | 60 Einheimischer, 61 Muttersprachler-Imitator, 62 Akzent-Meister, 63 Dialekt-Detektiv, 64 Kultur-Insider, 65 Redewendungs-Experte, 66 Wortspiel-Meister, 67 Sarkasmus-Detektor, 68 Subtext-Leser, 69 Gedankenleser |
+| Stufe 8: Der Akademiker | 70–79 | 70 Analyst, 71 Kritiker, 72 Redakteur, 73 Korrektor, 74 Herausgeber, 75 Forscher, 76 Theoretiker, 77 Philosoph, 78 Historiker, 79 Archivar |
+| Stufe 9: Der Weise | 80–89 | 80 Nachhilfelehrer, 81 Lehrer, 82 Dozent, 83 Mentor, 84 Wegweiser, 85 Guru, 86 Ältester, 87 Orakel, 88 Seher, 89 Prophet |
+| Stufe 10: Die Legende | 90–99 | 90 Lexikograf, 91 Etymologe, 92 Phonologe, 93 Semantiker, 94 Syntaktiker, 95 Grammatiker, 96 Morphologe, 97 Polyglott, 98 Hyperpolyglott, 99 Wortarchitekt |
+| Die letzte Stufe | 100 | 100 Professor der Linguistik |
 
 ### Build
 
@@ -227,6 +267,26 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 - **Скриншоты** можно отправить друзьям через меню Android «Поделиться».
 - **Интерфейс на English, Deutsch, Русский** (переключается в приложении; название на экране телефона следует
   языку системы), **дневной / ночной режим**, автопереворот карточек, переключатель *Сохранять прогресс*.
+
+### Уровни
+
+Каждый ответ *Знакомо* — **1 очко**; каждые **10 очков** повышают уровень на один. Всего **101 уровень (0–100)**:
+**10 ступеней по 10 уровней** и финальный уровень; уровень 100 достигается при **1 000 очков**. У каждого уровня свой
+значок. Названия как в приложении (`app/src/main/assets/achievements.json`):
+
+| Ступень | Уровни | Названия уровней |
+|---|---|---|
+| Уровень 1: Пробуждение | 0–9 | 0 Tabula Rasa (Чистый лист), 1 Молчаливый наблюдатель, 2 Лепетун, 3 Звуковой подражатель, 4 Попугай, 5 Охотник за словами, 6 Мастер слогов, 7 Слушатель, 8 Повторитель, 9 Новичок в лексике |
+| Уровень 2: Выживальщик | 10–19 | 10 Турист, 11 Бэкпэкер, 12 Читатель вывесок, 13 Дешифратор меню, 14 Опрашиватель дороги, 15 Приветствователь, 16 Покупатель, 17 Карманный разговорник, 18 Медленно говорящий, 19 Строитель предложений |
+| Уровень 3: Студент | 20–29 | 20 Изучающий язык, 21 Конспектор, 22 Мастер карточек, 23 Знаток грамматики, 24 Мастер спряжений, 25 Путешественник по временам, 26 Герой домашки, 27 Мастер викторин, 28 Успешный экзаменатор, 29 Прилежный ученый |
+| Уровень 4: Собеседник | 30–39 | 30 Болтун, 31 Мастер смол-тока, 32 Ледокол, 33 Рассказчик, 34 Шутник, 35 Любитель сленга, 36 Любитель дискуссий, 37 Душа компании, 38 Компанейский полиглот, 39 Полиглот вечеринок |
+| Уровень 5: Профессионал | 40–49 | 40 Переводчик (устный), 41 Переводчик (письменный), 42 Переговорщик, 43 Дипломат, 44 Посланник, 45 Корреспондент, 46 Журналист, 47 Технический писатель, 48 Читатель контрактов, 49 Голос бизнеса |
+| Уровень 6: Художник | 50–59 | 50 Поэт, 51 Бард, 52 Лирик, 53 Романист, 54 Драматург, 55 Драматист, 56 Актер, 57 Оратор, 58 Ритор, 59 Мастер слова |
+| Уровень 7: Тень носителя | 60–69 | 60 Местный, 61 Подражатель носителя, 62 Мастер акцента, 63 Детектив диалектов, 64 Культурный инсайдер, 65 Знаток идиом, 66 Мастер каламбуров, 67 Детектор сарказма, 68 Читатель подтекста, 69 Читатель мыслей |
+| Уровень 8: Академик | 70–79 | 70 Аналитик, 71 Критик, 72 Редактор, 73 Корректор, 74 Издатель, 75 Исследователь, 76 Теоретик, 77 Философ, 78 Историк, 79 Архивариус |
+| Уровень 9: Мудрец | 80–89 | 80 Репетитор, 81 Учитель, 82 Наставник, 83 Ментор, 84 Проводник, 85 Гуру, 86 Старейшина, 87 Оракул, 88 Провидец, 89 Пророк |
+| Уровень 10: Легенда | 90–99 | 90 Лексикограф, 91 Этимолог, 92 Фонолог, 93 Семантик, 94 Синтаксист, 95 Грамматик, 96 Морфолог, 97 Полиглот, 98 Гиперполиглот, 99 Архитектор слов |
+| Финальный уровень | 100 | 100 Профессор лингвистики |
 
 ### Сборка
 
