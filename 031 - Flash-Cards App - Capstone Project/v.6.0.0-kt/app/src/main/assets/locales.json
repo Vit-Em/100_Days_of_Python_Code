@@ -31,7 +31,20 @@
     "settings": "Settings",
     "share_screenshot": "Share screenshot",
     "share_title": "Send screenshot to…",
-    "save_progress": "Save learning progress"
+    "save_progress": "Save learning progress",
+    "progress_title": "Progress",
+    "back": "Back",
+    "show_progress": "Show progress",
+    "total_score": "Total score",
+    "score_known": "Known answers",
+    "score_mastered": "Mastered words",
+    "range_7": "7 days",
+    "range_30": "30 days",
+    "range_all": "All",
+    "today": "Today",
+    "period": "Period",
+    "correct": "correct",
+    "no_data": "No learning data for this selection yet"
   },
   "de": {
     "app_title": "Flashkarten",
@@ -65,7 +78,20 @@
     "settings": "Einstellungen",
     "share_screenshot": "Screenshot teilen",
     "share_title": "Screenshot senden an…",
-    "save_progress": "Lernfortschritt speichern"
+    "save_progress": "Lernfortschritt speichern",
+    "progress_title": "Fortschritt",
+    "back": "Zurück",
+    "show_progress": "Fortschritt anzeigen",
+    "total_score": "Gesamtpunktzahl",
+    "score_known": "Gewusste Antworten",
+    "score_mastered": "Gelernte Wörter",
+    "range_7": "7 Tage",
+    "range_30": "30 Tage",
+    "range_all": "Alle",
+    "today": "Heute",
+    "period": "Zeitraum",
+    "correct": "richtig",
+    "no_data": "Noch keine Lerndaten für diese Auswahl"
   },
   "ru": {
     "app_title": "Флэш-Карточки",
@@ -99,6 +125,19 @@
     "settings": "Настройки",
     "share_screenshot": "Поделиться скриншотом",
     "share_title": "Отправить скриншот…",
-    "save_progress": "Сохранять прогресс"
+    "save_progress": "Сохранять прогресс",
+    "progress_title": "Прогресс",
+    "back": "Назад",
+    "show_progress": "Показать прогресс",
+    "total_score": "Общий счёт",
+    "score_known": "Знакомые ответы",
+    "score_mastered": "Выученные слова",
+    "range_7": "7 дней",
+    "range_30": "30 дней",
+    "range_all": "Все",
+    "today": "Сегодня",
+    "period": "Период",
+    "correct": "верно",
+    "no_data": "Пока нет данных для этого выбора"
   }
 }

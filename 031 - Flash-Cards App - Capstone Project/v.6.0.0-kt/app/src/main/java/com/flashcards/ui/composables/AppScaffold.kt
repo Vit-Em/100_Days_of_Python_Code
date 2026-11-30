@@ -48,10 +48,11 @@ fun appScaffold(
     viewModel: FlashcardViewModel,
     levelSystem: LevelSystem,
     onOpenDrawer: () -> Unit,
+    onOpenStats: () -> Unit,
 ) {
     Scaffold(
         topBar = { topBar(viewModel, onOpenDrawer) },
-        bottomBar = { infoBar(viewModel) },
+        bottomBar = { infoBar(viewModel, onOpenStats) },
     ) { innerPadding ->
         Column(
             modifier = Modifier

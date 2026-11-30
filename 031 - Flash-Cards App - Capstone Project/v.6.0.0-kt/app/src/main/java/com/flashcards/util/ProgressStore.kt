@@ -8,14 +8,28 @@ import java.io.File
  * Stored on the phone in the app's private files as lines:
  *   P<TAB>dict<TAB>part
  *   W<TAB>dict<TAB>index<TAB>weight<TAB>seen
+ *   D<TAB>yyyy-MM-dd<TAB>dict<TAB>known<TAB>unknown<TAB>mastered   (daily log for the progress chart)
  * Mutated on the main thread only; [serialize] makes the snapshot that is written in the background.
  */
 class ProgressStore(private val file: File) {
 
     class WordState(var weight: Double, var seen: Int)
 
+    class DayScore(var known: Int = 0, var unknown: Int = 0, var mastered: Int = 0)
+
     private val parts = HashMap<String, Int>()
     private val words = HashMap<String, HashMap<Int, WordState>>()
+    private val days = java.util.TreeMap<String, HashMap<String, DayScore>>() // sorted by date
+
+    fun recordDay(date: String, dict: String, known: Boolean, mastered: Boolean) {
+        val score = days.getOrPut(date) { HashMap() }.getOrPut(dict) { DayScore() }
+        if (known) score.known++ else score.unknown++
+        if (mastered) score.mastered++
+    }
+
+    fun day(date: String, dict: String): DayScore? = days[date]?.get(dict)
+
+    fun firstDay(): String? = if (days.isEmpty()) null else days.firstKey()
 
     fun part(dict: String): Int = parts[dict] ?: 0
 
@@ -42,12 +56,19 @@ class ProgressStore(private val file: File) {
                     .append(s.weight).append('\t').append(s.seen).append('\n')
             }
         }
+        days.forEach { (date, map) ->
+            map.forEach { (dict, s) ->
+                append("D\t").append(date).append('\t').append(dict).append('\t')
+                    .append(s.known).append('\t').append(s.unknown).append('\t').append(s.mastered).append('\n')
+            }
+        }
     }
 
     /** Replaces the in-memory index with [text]; malformed lines are skipped. */
     fun parse(text: String) {
         parts.clear()
         words.clear()
+        days.clear()
         text.lineSequence().forEach { line ->
             val f = line.split('\t')
             when {
@@ -57,6 +78,12 @@ class ProgressStore(private val file: File) {
                     val weight = f[3].toDoubleOrNull() ?: return@forEach
                     val seen = f[4].toIntOrNull() ?: return@forEach
                     words.getOrPut(f[1]) { HashMap() }[index] = WordState(weight, seen)
+                }
+                f.size == 6 && f[0] == "D" -> {
+                    val known = f[3].toIntOrNull() ?: return@forEach
+                    val unknown = f[4].toIntOrNull() ?: return@forEach
+                    val mastered = f[5].toIntOrNull() ?: return@forEach
+                    days.getOrPut(f[1]) { HashMap() }[f[2]] = DayScore(known, unknown, mastered)
                 }
             }
         }

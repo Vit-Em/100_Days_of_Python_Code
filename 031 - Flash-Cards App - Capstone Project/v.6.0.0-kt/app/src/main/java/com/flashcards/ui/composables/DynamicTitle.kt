@@ -2,8 +2,8 @@ package com.flashcards.ui.composables
 
 import com.flashcards.util.LocalizationManager
 
-/** Country codes for the title (January notes item 2; GER as written in the notes). */
-private val TITLE_CODES = listOf("German" to "GER", "British" to "GBR", "American" to "USA")
+/** Dictionary id -> country code for the title and the progress chart (January notes item 2; GER as in the notes). */
+internal val TITLE_CODES = listOf("German" to "GER", "British" to "GBR", "American" to "USA")
 
 /**
  * "Flash Cards GER/RUS" (EN), "Flashkarten GER/RUS" (DE), "Флэш-Карточки RUS/GER" (RU):

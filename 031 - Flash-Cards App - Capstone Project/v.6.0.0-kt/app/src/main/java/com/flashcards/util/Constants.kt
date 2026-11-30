@@ -27,4 +27,7 @@ object Constants {
     const val WEIGHT_DECREASE_FACTOR = 0.8
     const val WEIGHT_INCREASE_FACTOR = 1.2
     const val REACTION_TIME_THRESHOLD_SEC = 60
+
+    /** A word counts as "mastered" when its weight drops to this (~3 net "known" answers: 0.8^3 = 0.512). */
+    const val MASTERED_WEIGHT = 0.52
 }

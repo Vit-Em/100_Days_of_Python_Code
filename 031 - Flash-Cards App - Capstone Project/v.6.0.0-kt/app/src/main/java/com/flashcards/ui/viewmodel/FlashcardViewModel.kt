@@ -11,6 +11,7 @@ import com.flashcards.util.DeckWindow
 import com.flashcards.util.DictionaryLoader
 import com.flashcards.util.LocalizationManager
 import com.flashcards.util.ProgressStore
+import com.flashcards.util.dayKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -196,9 +197,12 @@ class FlashcardViewModel(
             if (delta < Constants.REACTION_TIME_THRESHOLD_SEC) reactionTimes.add(delta)
         }
 
+        val before = card.weight
         val factor = if (isKnown) Constants.WEIGHT_DECREASE_FACTOR else Constants.WEIGHT_INCREASE_FACTOR
         card.weight = (card.weight * factor).coerceIn(Constants.WEIGHT_MIN, Constants.WEIGHT_MAX)
         progress.record(card.sourceId, card.index, card.weight)
+        val mastered = before > Constants.MASTERED_WEIGHT && card.weight <= Constants.MASTERED_WEIGHT
+        progress.recordDay(dayKey(), card.sourceId, isKnown, mastered)
 
         val s = _stats.value
         _stats.value = s.copy(
@@ -236,4 +240,9 @@ class FlashcardViewModel(
     fun toggleFlip() {
         _isFlipped.value = !_isFlipped.value
     }
+
+    // Progress chart: read-only access to the daily log (main thread, like all ProgressStore access).
+    fun dayScore(date: String, dict: String): ProgressStore.DayScore? = progress.day(date, dict)
+
+    fun firstLearningDay(): String? = progress.firstDay()
 }

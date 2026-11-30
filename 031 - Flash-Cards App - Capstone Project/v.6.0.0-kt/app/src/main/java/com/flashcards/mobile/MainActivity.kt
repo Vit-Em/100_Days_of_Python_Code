@@ -4,6 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +30,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.flashcards.data.repository.SettingsRepository
 import com.flashcards.ui.composables.appScaffold
 import com.flashcards.ui.composables.settingsDrawerContent
+import com.flashcards.ui.composables.statsScreen
 import com.flashcards.ui.flashcardsMobileTheme
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.ui.viewmodel.FlashcardViewModelFactory
@@ -71,41 +76,54 @@ fun flashcardApp(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     var isHelpMode by rememberSaveable { mutableStateOf(false) }
+    var showStats by rememberSaveable { mutableStateOf(false) }
 
-    // RTL wrapper makes the drawer slide in from the right edge (January notes item 4).
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        ModalNavigationDrawer(
-            drawerState = drawerState,
-            gesturesEnabled = true,
-            drawerContent = {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                    ModalDrawerSheet(
-                        drawerContainerColor = MaterialTheme.colorScheme.surface,
-                        modifier = Modifier.width(300.dp),
-                    ) {
-                        settingsDrawerContent(
-                            viewModel = viewModel,
-                            isHelpMode = isHelpMode,
-                            onClose = {
-                                if (isHelpMode) {
-                                    isHelpMode = false
-                                } else {
-                                    scope.launch { drawerState.close() }
-                                }
-                            },
-                            onSwitchMode = { isHelpMode = it },
-                        )
+    Box {
+        // RTL wrapper makes the drawer slide in from the right edge (January notes item 4).
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            ModalNavigationDrawer(
+                drawerState = drawerState,
+                gesturesEnabled = true,
+                drawerContent = {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        ModalDrawerSheet(
+                            drawerContainerColor = MaterialTheme.colorScheme.surface,
+                            modifier = Modifier.width(300.dp),
+                        ) {
+                            settingsDrawerContent(
+                                viewModel = viewModel,
+                                isHelpMode = isHelpMode,
+                                onClose = {
+                                    if (isHelpMode) {
+                                        isHelpMode = false
+                                    } else {
+                                        scope.launch { drawerState.close() }
+                                    }
+                                },
+                                onSwitchMode = { isHelpMode = it },
+                            )
+                        }
                     }
+                },
+            ) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    appScaffold(
+                        viewModel = viewModel,
+                        levelSystem = levelSystem,
+                        onOpenDrawer = { scope.launch { drawerState.open() } },
+                        onOpenStats = { showStats = true },
+                    )
                 }
-            },
-        ) {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                appScaffold(
-                    viewModel = viewModel,
-                    levelSystem = levelSystem,
-                    onOpenDrawer = { scope.launch { drawerState.open() } },
-                )
             }
+        }
+
+        // Progress chart slides up from the footer; Back or the arrow closes it.
+        AnimatedVisibility(
+            visible = showStats,
+            enter = slideInVertically { it },
+            exit = slideOutVertically { it },
+        ) {
+            statsScreen(viewModel, levelSystem, onClose = { showStats = false })
         }
     }
 }

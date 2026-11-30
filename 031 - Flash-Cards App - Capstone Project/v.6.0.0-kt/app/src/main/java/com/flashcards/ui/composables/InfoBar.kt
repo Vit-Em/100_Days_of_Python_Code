@@ -6,10 +6,11 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,7 +56,7 @@ import java.util.Locale
 private val FooterColor = Color(0xFF212121)
 
 @Composable
-fun infoBar(viewModel: FlashcardViewModel) {
+fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
     val loc = viewModel.localizationManager
     val view = LocalView.current
     val context = LocalContext.current
@@ -81,15 +83,28 @@ fun infoBar(viewModel: FlashcardViewModel) {
                 Icon(Icons.Filled.Share, contentDescription = loc.getString("share_screenshot"), tint = Color.White)
             }
 
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+            // Tapping the stats opens the progress chart.
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(onClickLabel = loc.getString("show_progress"), role = Role.Button, onClick = onOpenStats),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                clockLine(viewModel.sessionStartTime, loc)
-                statsLines(viewModel, loc)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    clockLine(viewModel.sessionStartTime, loc)
+                    statsLines(viewModel, loc)
+                }
+                Icon(
+                    Icons.Filled.KeyboardArrowUp,
+                    contentDescription = null, // the row itself is announced as "Show progress"
+                    tint = Color.White,
+                    modifier = Modifier.width(44.dp),
+                )
             }
-            Spacer(modifier = Modifier.width(44.dp)) // balances the share button
         }
     }
 }
