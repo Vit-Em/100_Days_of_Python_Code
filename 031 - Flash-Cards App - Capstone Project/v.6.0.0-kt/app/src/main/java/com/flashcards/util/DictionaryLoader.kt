@@ -8,55 +8,30 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 
 /**
- * Loads dictionaries directly from the app's assets.
+ * Loads dictionary parts (500 words each) from assets: dict/<name>/000.tsv, 001.tsv, ...
+ * The parts are generated at build time by the splitDictionaries Gradle task.
  */
 class DictionaryLoader(private val context: Context) {
 
-    suspend fun loadDictionary(assetPath: String, sourceId: String): List<Flashcard> = withContext(Dispatchers.IO) {
+    suspend fun partCount(dir: String): Int = withContext(Dispatchers.IO) {
+        context.assets.list(dir)?.size ?: 0
+    }
+
+    suspend fun loadPart(dir: String, part: Int, sourceId: String): List<Flashcard> = withContext(Dispatchers.IO) {
         try {
-            context.assets.open(assetPath).bufferedReader().useLines { lines ->
-                parseDictionary(lines, sourceId).also {
-                    Log.d("DictionaryLoader", "Loaded ${it.size} cards from $assetPath")
-                }
+            context.assets.open("$dir/%03d.tsv".format(part)).bufferedReader().useLines {
+                parsePart(it, sourceId, part)
             }
         } catch (e: IOException) {
-            Log.e("DictionaryLoader", "Error loading dictionary: $assetPath", e)
+            Log.e("DictionaryLoader", "Error loading $dir part $part", e)
             emptyList()
         }
     }
 }
 
-/** Parses CSV lines (first line = header) into flashcards; rows with a wrong column count are skipped. */
-fun parseDictionary(lines: Sequence<String>, sourceId: String): List<Flashcard> {
-    val it = lines.iterator()
-    if (!it.hasNext()) return emptyList()
-    val headers = parseCsvLine(it.next())
-    val cards = mutableListOf<Flashcard>()
-    while (it.hasNext()) {
-        val values = parseCsvLine(it.next())
-        if (values.size == headers.size) {
-            Flashcard.fromCsvRow(headers.zip(values).toMap(), sourceId)?.let(cards::add)
-        }
-    }
-    return cards
-}
-
-/** Splits one CSV line; supports "quoted, fields" and "" escapes. Values are trimmed. */
-fun parseCsvLine(line: String): List<String> {
-    val fields = mutableListOf<String>()
-    val sb = StringBuilder()
-    var inQuotes = false
-    var i = 0
-    while (i < line.length) {
-        val c = line[i]
-        when {
-            c == '"' && inQuotes && i + 1 < line.length && line[i + 1] == '"' -> { sb.append('"'); i++ }
-            c == '"' -> inQuotes = !inQuotes
-            c == ',' && !inQuotes -> { fields.add(sb.toString().trim()); sb.clear() }
-            else -> sb.append(c)
-        }
-        i++
-    }
-    fields.add(sb.toString().trim())
-    return fields
-}
+/** Lines "word<TAB>translation" -> cards with their dictionary-wide index. */
+fun parsePart(lines: Sequence<String>, sourceId: String, part: Int): List<Flashcard> =
+    lines.mapIndexedNotNull { i, line ->
+        val tab = line.indexOf('\t')
+        if (tab <= 0) null else Flashcard(line.substring(0, tab), line.substring(tab + 1), sourceId, part * Constants.PART_SIZE + i)
+    }.toList()

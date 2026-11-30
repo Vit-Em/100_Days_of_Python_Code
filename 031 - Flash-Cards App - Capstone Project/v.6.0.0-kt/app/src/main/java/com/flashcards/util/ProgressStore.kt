@@ -1,0 +1,79 @@
+package com.flashcards.util
+
+import java.io.File
+
+/**
+ * The dynamic index of learning progress for all dictionaries ("Save learning progress").
+ * Per dictionary: the current part; per answered word: its weight and how often it was seen.
+ * Stored on the phone in the app's private files as lines:
+ *   P<TAB>dict<TAB>part
+ *   W<TAB>dict<TAB>index<TAB>weight<TAB>seen
+ * Mutated on the main thread only; [serialize] makes the snapshot that is written in the background.
+ */
+class ProgressStore(private val file: File) {
+
+    class WordState(var weight: Double, var seen: Int)
+
+    private val parts = HashMap<String, Int>()
+    private val words = HashMap<String, HashMap<Int, WordState>>()
+
+    fun part(dict: String): Int = parts[dict] ?: 0
+
+    fun setPart(dict: String, part: Int) {
+        parts[dict] = part
+    }
+
+    fun word(dict: String, index: Int): WordState? = words[dict]?.get(index)
+
+    fun record(dict: String, index: Int, weight: Double) {
+        val state = words.getOrPut(dict) { HashMap() }.getOrPut(index) { WordState(weight, 0) }
+        state.weight = weight
+        state.seen++
+    }
+
+    fun answeredInPart(dict: String, part: Int): Int =
+        words[dict]?.keys?.count { it / Constants.PART_SIZE == part } ?: 0
+
+    fun serialize(): String = buildString {
+        parts.forEach { (dict, part) -> append("P\t").append(dict).append('\t').append(part).append('\n') }
+        words.forEach { (dict, map) ->
+            map.forEach { (index, s) ->
+                append("W\t").append(dict).append('\t').append(index).append('\t')
+                    .append(s.weight).append('\t').append(s.seen).append('\n')
+            }
+        }
+    }
+
+    /** Replaces the in-memory index with [text]; malformed lines are skipped. */
+    fun parse(text: String) {
+        parts.clear()
+        words.clear()
+        text.lineSequence().forEach { line ->
+            val f = line.split('\t')
+            when {
+                f.size == 3 && f[0] == "P" -> f[2].toIntOrNull()?.let { parts[f[1]] = it }
+                f.size == 5 && f[0] == "W" -> {
+                    val index = f[2].toIntOrNull() ?: return@forEach
+                    val weight = f[3].toDoubleOrNull() ?: return@forEach
+                    val seen = f[4].toIntOrNull() ?: return@forEach
+                    words.getOrPut(f[1]) { HashMap() }[index] = WordState(weight, seen)
+                }
+            }
+        }
+    }
+
+    /** Blocking file IO: call from a background dispatcher. */
+    fun readFile() {
+        if (file.exists()) parse(file.readText())
+    }
+
+    /** Blocking file IO: atomic write via temp file + rename, so a crash never leaves half a file. */
+    fun writeFile(text: String) {
+        val tmp = File(file.parentFile, file.name + ".tmp")
+        tmp.writeText(text)
+        if (!tmp.renameTo(file)) {
+            file.delete()
+            tmp.renameTo(file)
+        }
+    }
+}

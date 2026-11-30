@@ -3,17 +3,19 @@ package com.flashcards.util
 import androidx.compose.ui.graphics.Color
 
 object Constants {
-    // --- ASSET PATHS ---
-    const val ASSET_DEU = "De_Ru.csv"
-    const val ASSET_OXFORD = "Oxford_en.csv"
-    const val ASSET_ANC = "ANC_en.csv"
-
-    /** Dictionary id (stored in settings) -> asset file. */
+    // --- DICTIONARIES ---
+    /** Dictionary id (stored in settings) -> asset folder with its 500-word parts (built from app/src/dictionaries). */
     val DICTIONARIES = mapOf(
-        "German" to ASSET_DEU,
-        "British" to ASSET_OXFORD,
-        "American" to ASSET_ANC,
+        "German" to "dict/De_Ru",
+        "British" to "dict/Oxford_en",
+        "American" to "dict/ANC_en",
     )
+
+    /** Words per part; keep in sync with SplitDictionariesTask.PART_SIZE in app/build.gradle.kts. */
+    const val PART_SIZE = 500
+
+    /** After this many answered words of the current part, the window moves one part ahead. */
+    const val ADVANCE_AFTER = 301
 
     // --- COLORS ---
     val COLOR_FRONT = Color(0xFFB0DFCB)

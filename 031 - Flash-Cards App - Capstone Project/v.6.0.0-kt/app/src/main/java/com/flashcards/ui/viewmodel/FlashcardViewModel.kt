@@ -1,7 +1,5 @@
 package com.flashcards.ui.viewmodel
 
-import android.content.Context
-import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.flashcards.data.model.Flashcard
@@ -9,40 +7,49 @@ import com.flashcards.data.model.SessionStats
 import com.flashcards.data.repository.SettingsRepository
 import com.flashcards.data.repository.UserPreferences
 import com.flashcards.util.Constants
+import com.flashcards.util.DeckWindow
 import com.flashcards.util.DictionaryLoader
 import com.flashcards.util.LocalizationManager
+import com.flashcards.util.ProgressStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.io.File
-import java.io.FileOutputStream
-import java.text.SimpleDateFormat
-import java.util.*
+import kotlinx.coroutines.withContext
 import kotlin.random.Random
 
 class FlashcardViewModel(
     private val dictionaryLoader: DictionaryLoader,
     private val settingsRepository: SettingsRepository,
-    val localizationManager: LocalizationManager
+    private val progress: ProgressStore,
+    val localizationManager: LocalizationManager,
 ) : ViewModel() {
 
-    private val _vocabulary = mutableListOf<Flashcard>()
-    private val existingWordsSet = mutableSetOf<Pair<String, String>>()
+    /** One sliding window (max 3 parts = 1500 words) per active dictionary. */
+    private val decks = HashMap<String, DeckWindow>()
+    private val activating = mutableSetOf<String>()
+
+    /** Cards that can be drawn; rebuilt only when a window or the active dictionaries change. */
+    private var candidates: List<Flashcard> = emptyList()
 
     private val _currentCard = MutableStateFlow<Flashcard?>(null)
     val currentCard: StateFlow<Flashcard?> = _currentCard.asStateFlow()
 
+    private val _isFlipped = MutableStateFlow(false)
+    val isFlipped: StateFlow<Boolean> = _isFlipped.asStateFlow()
+
     private val _stats = MutableStateFlow(SessionStats())
     val stats: StateFlow<SessionStats> = _stats.asStateFlow()
 
+    private var runningLoads = 0
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    /** False until saved settings are loaded; the splash screen stays up until then. */
+    /** False until saved settings and progress are loaded; the splash screen stays up until then. */
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
 
@@ -54,55 +61,88 @@ class FlashcardViewModel(
 
     private val reactionTimes = mutableListOf<Double>()
     private var cardLoadTime: Long = 0
-    private val sessionStartTime = System.currentTimeMillis()
+    val sessionStartTime = System.currentTimeMillis()
 
     private var autoFlipJob: Job? = null
 
-    /** Dictionaries already loaded or loading; guards against loading the same one twice. */
-    private val requestedSources = mutableSetOf<String>()
+    /** One background writer: progress snapshots are written in the order they were taken. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val progressWriter = Dispatchers.IO.limitedParallelism(1)
 
     init {
         viewModelScope.launch {
             settingsRepository.userPreferencesFlow.collect { prefs ->
                 val old = _userPreferences.value
+                val first = !_isReady.value
+                if (first && prefs.saveProgress) withContext(Dispatchers.IO) { progress.readFile() }
+
                 // Language first: UI reading strings recomposes on the prefs change below.
                 localizationManager.loadLanguage(prefs.language)
                 _userPreferences.value = prefs
                 _activeSources.value = prefs.activeDictionaries
 
                 // Only restart the timer when its own settings change (not on every counter update).
-                if (!_isReady.value || old.autoFlip != prefs.autoFlip || old.flipRate != prefs.flipRate) {
+                if (first || old.autoFlip != prefs.autoFlip || old.flipRate != prefs.flipRate) {
                     manageAutoFlip(prefs.autoFlip, prefs.flipRate)
                 }
+                if (!first && prefs.saveProgress && !old.saveProgress) saveProgress()
                 _isReady.value = true
 
-                prefs.activeDictionaries.forEach(::loadDictionary)
+                prefs.activeDictionaries.forEach(::activate)
             }
         }
     }
 
     fun toggleDictionary(name: String) {
         val current = _activeSources.value.toMutableSet()
-        if (!current.remove(name)) {
-            current.add(name)
-            loadDictionary(name)
-        }
+        if (current.remove(name)) deactivate(name) else current.add(name)
         _activeSources.value = current
-        // Card from a just-disabled dictionary must not stay on screen.
-        if (_currentCard.value?.sourceId !in current) nextCard(_userPreferences.value.weightedRandom)
+        activate(name)
         viewModelScope.launch { settingsRepository.updateActiveDictionaries(current) }
     }
 
-    private fun loadDictionary(dictName: String) {
-        val assetPath = Constants.DICTIONARIES[dictName] ?: return
-        if (!requestedSources.add(dictName)) return
-        viewModelScope.launch {
-            _isLoading.value = true
-            val dictionary = dictionaryLoader.loadDictionary(assetPath, dictName)
-            _vocabulary.addAll(dictionary)
-            if (_currentCard.value == null) nextCard(userPreferences.value.weightedRandom)
-            _isLoading.value = false
+    private fun activate(dict: String) {
+        val dir = Constants.DICTIONARIES[dict] ?: return
+        if (dict !in _activeSources.value || dict in decks || !activating.add(dict)) return
+        withLoading {
+            val deck = DeckWindow(dict, dictionaryLoader.partCount(dir), progress.part(dict))
+            for (part in deck.missingParts()) deck.parts[part] = loadPart(dir, dict, part)
+            activating.remove(dict)
+            if (dict in _activeSources.value) { // may have been switched off meanwhile
+                decks[dict] = deck
+                rebuildCandidates()
+                if (_currentCard.value == null) nextCard()
+            }
         }
+    }
+
+    private fun deactivate(dict: String) {
+        decks.remove(dict) // frees its 1500 words
+        rebuildCandidates()
+        if (_currentCard.value?.sourceId == dict) nextCard()
+    }
+
+    /** Loads one part and applies the saved learning weights from the progress index. */
+    private suspend fun loadPart(dir: String, dict: String, part: Int): List<Flashcard> =
+        dictionaryLoader.loadPart(dir, part, dict).onEach { card ->
+            progress.word(dict, card.index)?.let { card.weight = it.weight }
+        }
+
+    private fun withLoading(block: suspend () -> Unit) {
+        runningLoads++
+        _isLoading.value = true
+        viewModelScope.launch {
+            try {
+                block()
+            } finally {
+                runningLoads--
+                _isLoading.value = runningLoads > 0
+            }
+        }
+    }
+
+    private fun rebuildCandidates() {
+        candidates = decks.values.flatMap { it.candidates() }
     }
 
     private fun manageAutoFlip(enabled: Boolean, rate: Int) {
@@ -111,105 +151,89 @@ class FlashcardViewModel(
             autoFlipJob = viewModelScope.launch {
                 while (true) {
                     delay(rate * 1000L)
-                    if (_currentCard.value?.isFlipped == true) {
-                        nextCard(_userPreferences.value.weightedRandom)
-                    } else {
-                        toggleFlip()
-                    }
+                    if (_isFlipped.value) nextCard() else toggleFlip()
                 }
             }
         }
     }
-    
-    fun getSessionTime(): String {
-        val duration = System.currentTimeMillis() - sessionStartTime
-        val seconds = (duration / 1000) % 60
-        val minutes = (duration / (1000 * 60)) % 60
-        val hours = duration / (1000 * 60 * 60)
-        return String.format("%02d:%02d:%02d", hours, minutes, seconds)
-    }
 
     // Settings Updates
     fun updateAutoFlip(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateAutoFlip(enabled) }
-    fun updateFlipRate(rate: Int) = viewModelScope.launch { settingsRepository.updateFlipRate(rate) }
+    fun updateFlipRate(rate: Int) {
+        if (rate != _userPreferences.value.flipRate) viewModelScope.launch { settingsRepository.updateFlipRate(rate) }
+    }
     fun updateWeightedRandom(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateWeightedRandom(enabled) }
     fun updateTheme(theme: String) = viewModelScope.launch { settingsRepository.updateTheme(theme) }
+    fun updateSaveProgress(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateSaveProgress(enabled) }
     fun updateLanguage(language: String) {
         localizationManager.loadLanguage(language)
         viewModelScope.launch { settingsRepository.updateLanguage(language) }
     }
     fun updateForeignFirst(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateForeignFirst(enabled) }
 
-    fun nextCard(useWeighted: Boolean) {
-        val activeVocab = _vocabulary.filter { _activeSources.value.contains(it.sourceId) }
-        if (activeVocab.isEmpty()) {
+    fun nextCard() {
+        val pool = candidates
+        _isFlipped.value = false
+        if (pool.isEmpty()) {
             _currentCard.value = null
             return
         }
-
-        val next = if (useWeighted) {
-            val totalWeight = activeVocab.sumOf { it.weight }
-            var randomVal = Random.nextDouble() * totalWeight
-            activeVocab.firstOrNull {
-                randomVal -= it.weight
-                randomVal <= 0
-            } ?: activeVocab.random()
+        _currentCard.value = if (_userPreferences.value.weightedRandom) {
+            var r = Random.nextDouble() * pool.sumOf { it.weight }
+            pool.firstOrNull { r -= it.weight; r <= 0 } ?: pool.random()
         } else {
-            activeVocab.random()
+            pool.random()
         }
-        
-        _currentCard.value = next.copy(isFlipped = false)
         cardLoadTime = System.currentTimeMillis()
     }
 
-    fun updateWeight(isKnown: Boolean) {
+    /** Swipe result: scores the shown card itself (no search), records progress, shows the next card. */
+    fun answer(isKnown: Boolean) {
         val card = _currentCard.value ?: return
-        
+
         if (cardLoadTime > 0) {
             val delta = (System.currentTimeMillis() - cardLoadTime) / 1000.0
             if (delta < Constants.REACTION_TIME_THRESHOLD_SEC) reactionTimes.add(delta)
         }
 
-        _vocabulary.find { it.word == card.word && it.sourceId == card.sourceId }?.let {
-            val newWeight = if (isKnown) {
-                it.weight * Constants.WEIGHT_DECREASE_FACTOR
-            } else {
-                it.weight * Constants.WEIGHT_INCREASE_FACTOR
-            }
-            it.weight = newWeight.coerceIn(Constants.WEIGHT_MIN, Constants.WEIGHT_MAX)
-        }
+        val factor = if (isKnown) Constants.WEIGHT_DECREASE_FACTOR else Constants.WEIGHT_INCREASE_FACTOR
+        card.weight = (card.weight * factor).coerceIn(Constants.WEIGHT_MIN, Constants.WEIGHT_MAX)
+        progress.record(card.sourceId, card.index, card.weight)
 
-        val newKnownCount = _stats.value.known + if (isKnown) 1 else 0
-
-        _stats.value = _stats.value.copy(
-            viewed = _stats.value.viewed + 1,
-            known = newKnownCount,
-            unknown = _stats.value.unknown + if (!isKnown) 1 else 0,
-            mrt = if (reactionTimes.isNotEmpty()) reactionTimes.average() else 0.0
+        val s = _stats.value
+        _stats.value = s.copy(
+            viewed = s.viewed + 1,
+            known = s.known + if (isKnown) 1 else 0,
+            unknown = s.unknown + if (isKnown) 0 else 1,
+            mrt = if (reactionTimes.isNotEmpty()) reactionTimes.average() else 0.0,
         )
+        if (isKnown) viewModelScope.launch { settingsRepository.incrementTotalKnownCount() }
 
-        if (isKnown) {
-            viewModelScope.launch { settingsRepository.incrementTotalKnownCount() }
+        decks[card.sourceId]?.let { deck ->
+            if (deck.shouldAdvance(progress.answeredInPart(deck.dict, deck.current))) advance(deck)
         }
+        saveProgress()
+        nextCard()
+    }
+
+    /** Next part becomes current (already preloaded); the following part loads in the background. */
+    private fun advance(deck: DeckWindow) {
+        deck.advance()
+        progress.setPart(deck.dict, deck.current)
+        rebuildCandidates()
+        val dir = Constants.DICTIONARIES[deck.dict] ?: return
+        withLoading {
+            for (part in deck.missingParts()) deck.parts[part] = loadPart(dir, deck.dict, part)
+        }
+    }
+
+    private fun saveProgress() {
+        if (!_userPreferences.value.saveProgress) return
+        val snapshot = progress.serialize() // taken on the main thread, written in the background
+        viewModelScope.launch(progressWriter) { progress.writeFile(snapshot) }
     }
 
     fun toggleFlip() {
-        _currentCard.value = _currentCard.value?.copy(isFlipped = !(_currentCard.value?.isFlipped ?: false))
-    }
-
-    fun takeScreenshot(bitmap: Bitmap, context: Context) {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val screenshotDir = File(context.cacheDir, "screenshots")
-                if (!screenshotDir.exists()) screenshotDir.mkdirs()
-                val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-                val file = File(screenshotDir, "screenshot_$timestamp.png")
-                FileOutputStream(file).use {
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
+        _isFlipped.value = !_isFlipped.value
     }
 }

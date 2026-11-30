@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -22,162 +23,139 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.flashcards.mobile.R
 import com.flashcards.ui.components.flashcardComponent
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.util.Constants
 import com.flashcards.util.LevelSystem
-import androidx.activity.ComponentActivity
-import androidx.compose.ui.platform.LocalView
-import com.flashcards.mobile.R
 
-import androidx.compose.foundation.layout.offset
-
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Screen = independent parts; each one watches only its own data, so e.g. a swipe redraws the
+ * card, the badge points and the stats line, but not the top bar.
+ */
 @Composable
 fun appScaffold(
     viewModel: FlashcardViewModel,
     levelSystem: LevelSystem,
-    onOpenDrawer: () -> Unit
+    onOpenDrawer: () -> Unit,
 ) {
-    val stats by viewModel.stats.collectAsState()
-    val currentCard by viewModel.currentCard.collectAsState()
-    val isLoading by viewModel.isLoading.collectAsState()
-    val activeSources by viewModel.activeSources.collectAsState()
-    val userPreferences by viewModel.userPreferences.collectAsState()
-    
-    val context = LocalContext.current as ComponentActivity
-    val view = LocalView.current
-
     Scaffold(
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    if (isLoading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            strokeWidth = 2.dp,
-                            color = Color.Black,
-                        )
-                    } else {
-                        Text(
-                            text = getDynamicTitle(
-                                viewModel.localizationManager,
-                                activeSources,
-                                userPreferences.foreignFirst,
-                            ),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            color = Color.Black,
-                        )
-                    }
-                },
-                navigationIcon = {
-                    Row(
-                        modifier = Modifier.padding(start = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        val loc = viewModel.localizationManager
-                        flagIcon(
-                            icon = R.drawable.ic_direction_de_ru,
-                            contentDescription = loc.getString("dict_de"),
-                            active = activeSources.contains("German"),
-                            onClick = { viewModel.toggleDictionary("German") },
-                            size = 27.dp,
-                        )
-                        flagIcon(
-                            icon = R.drawable.ic_direction_gb_ru,
-                            contentDescription = loc.getString("dict_gb"),
-                            active = activeSources.contains("British"),
-                            onClick = { viewModel.toggleDictionary("British") },
-                            size = 27.dp,
-                        )
-                        flagIcon(
-                            icon = R.drawable.ic_direction_us_ru,
-                            contentDescription = loc.getString("dict_us"),
-                            active = activeSources.contains("American"),
-                            onClick = { viewModel.toggleDictionary("American") },
-                            size = 27.dp,
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = onOpenDrawer) {
-                        Icon(Icons.Default.MoreVert, contentDescription = "Settings", tint = Color.Black)
-                    }
-                },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Constants.COLOR_FRONT,
-                ),
-            )
-        },
-        bottomBar = {
-            infoBar(stats, view, viewModel) { bitmap ->
-                viewModel.takeScreenshot(bitmap, context)
-            }
-        },
+        topBar = { topBar(viewModel, onOpenDrawer) },
+        bottomBar = { infoBar(viewModel) },
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .offset(y = (-40).dp), // Shift entire block up further
+                .offset(y = (-40).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Top,
         ) {
-            if (currentCard != null) {
-                // Card Area - Takes fixed size or wraps
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(top = 12.dp, bottom = 32.dp), // Shifted up by 20dp (32 - 20 = 12)
-                    contentAlignment = Alignment.Center,
-                ) {
-                    flashcardComponent(
-                        card = currentCard!!,
-                        showForeignFirst = userPreferences.foreignFirst,
-                        onFlip = { viewModel.toggleFlip() },
-                        onSkip = { viewModel.nextCard(userPreferences.weightedRandom) },
-                        onSwipe = { isKnown: Boolean ->
-                            viewModel.updateWeight(isKnown)
-                            viewModel.nextCard(userPreferences.weightedRandom)
-                        },
-                    )
-                }
+            cardArea(
+                viewModel,
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(top = 12.dp, bottom = 32.dp),
+            )
+            badgeArea(viewModel, levelSystem)
+        }
+    }
+}
 
-                // Achievement Badges Area - Now directly below the card
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp, bottom = 32.dp),
-                    contentAlignment = Alignment.TopCenter,
-                ) {
-                    levelBadge(
-                        userPreferences.totalKnownCount,
-                        levelSystem,
-                        viewModel.localizationManager,
-                        userPreferences.language,
-                    )
-                }
+/** Static part: redraws only on language, dictionary or loading changes. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit) {
+    val isLoading by viewModel.isLoading.collectAsState()
+    val activeSources by viewModel.activeSources.collectAsState()
+    val prefs = viewModel.userPreferences.collectAsState()
+    val language by remember { derivedStateOf { prefs.value.language } }
+    val loc = viewModel.localizationManager
+
+    CenterAlignedTopAppBar(
+        title = {
+            if (isLoading) {
+                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = Color.Black)
             } else {
                 Text(
-                    text = viewModel.localizationManager.getString("select_dictionary_prompt"),
-                    fontSize = 18.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    text = getDynamicTitle(loc, activeSources, language),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = Color.Black,
                 )
             }
+        },
+        navigationIcon = {
+            Row(modifier = Modifier.padding(start = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                flagIcon(R.drawable.ic_direction_de_ru, loc.getString("dict_de"), "German" in activeSources, { viewModel.toggleDictionary("German") }, 27.dp)
+                flagIcon(R.drawable.ic_direction_gb_ru, loc.getString("dict_gb"), "British" in activeSources, { viewModel.toggleDictionary("British") }, 27.dp)
+                flagIcon(R.drawable.ic_direction_us_ru, loc.getString("dict_us"), "American" in activeSources, { viewModel.toggleDictionary("American") }, 27.dp)
+            }
+        },
+        actions = {
+            IconButton(onClick = onOpenDrawer) {
+                Icon(Icons.Default.MoreVert, contentDescription = loc.getString("settings"), tint = Color.Black)
+            }
+        },
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Constants.COLOR_FRONT),
+    )
+}
+
+/** Dynamic part: redraws on next card / flip only. */
+@Composable
+private fun cardArea(viewModel: FlashcardViewModel, modifier: Modifier) {
+    val card by viewModel.currentCard.collectAsState()
+    val isFlipped by viewModel.isFlipped.collectAsState()
+    val prefs = viewModel.userPreferences.collectAsState()
+    val foreignFirst by remember { derivedStateOf { prefs.value.foreignFirst } }
+
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        val current = card
+        if (current == null) {
+            Text(
+                text = viewModel.localizationManager.getString("select_dictionary_prompt"),
+                fontSize = 18.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            )
+        } else {
+            flashcardComponent(
+                card = current,
+                isFlipped = isFlipped,
+                showForeignFirst = foreignFirst,
+                onFlip = viewModel::toggleFlip,
+                onSkip = viewModel::nextCard,
+                onSwipe = viewModel::answer,
+            )
         }
+    }
+}
+
+/** Dynamic part: redraws when the known-count (points/level) or the language changes. */
+@Composable
+private fun badgeArea(viewModel: FlashcardViewModel, levelSystem: LevelSystem) {
+    val prefs = viewModel.userPreferences.collectAsState()
+    val knownCount by remember { derivedStateOf { prefs.value.totalKnownCount } }
+    val language by remember { derivedStateOf { prefs.value.language } }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp, bottom = 32.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        levelBadge(knownCount, levelSystem, viewModel.localizationManager, language)
     }
 }

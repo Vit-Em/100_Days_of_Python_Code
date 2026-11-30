@@ -101,6 +101,9 @@ fun settingsDrawerContent(
                     settingItem(loc.getString("foreign_first_label"), userPreferences.foreignFirst) {
                         viewModel.updateForeignFirst(it)
                     }
+                    settingItem(loc.getString("save_progress"), userPreferences.saveProgress) {
+                        viewModel.updateSaveProgress(it)
+                    }
                     settingItem(loc.getString("weighted_selection"), userPreferences.weightedRandom) {
                         viewModel.updateWeightedRandom(it)
                     }

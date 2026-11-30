@@ -3,6 +3,76 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+/**
+ * Splits every dictionary CSV in src/dictionaries (rows sorted by frequency) into parts of
+ * PART_SIZE words: assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
+ * The app loads only 3 parts per dictionary at a time (see DeckWindow).
+ */
+abstract class SplitDictionariesTask : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sourceDir: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun split() {
+        val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
+        sourceDir.get().asFile.listFiles { f -> f.extension == "csv" }!!.sorted().forEach { csv ->
+            val lines = csv.readLines(Charsets.UTF_8)
+            val header = fields(lines.first())
+            val w1 = header.indexOf("Word_1")
+            val w2 = header.indexOf("Word_2")
+            require(w1 >= 0 && w2 >= 0) { "${csv.name}: needs Word_1 and Word_2 columns" }
+            val rows = lines.drop(1).map(::fields)
+                .filter { it.size == header.size && it[w1].isNotBlank() && it[w2].isNotBlank() }
+                .map { "${clean(it[w1])}\t${clean(it[w2])}" }
+            val dir = File(out, "dict/${csv.nameWithoutExtension}").apply { mkdirs() }
+            rows.chunked(PART_SIZE).forEachIndexed { part, chunk ->
+                File(dir, "%03d.tsv".format(part)).writeText(chunk.joinToString("\n"), Charsets.UTF_8)
+            }
+            logger.lifecycle("Dictionary ${csv.name}: ${rows.size} words -> ${(rows.size + PART_SIZE - 1) / PART_SIZE} parts")
+        }
+    }
+
+    /** One CSV line; supports "quoted, fields" and "" escapes. */
+    private fun fields(line: String): List<String> {
+        val result = mutableListOf<String>()
+        val sb = StringBuilder()
+        var inQuotes = false
+        var i = 0
+        while (i < line.length) {
+            val c = line[i]
+            when {
+                c == '"' && inQuotes && i + 1 < line.length && line[i + 1] == '"' -> { sb.append('"'); i++ }
+                c == '"' -> inQuotes = !inQuotes
+                c == ',' && !inQuotes -> { result.add(sb.toString().trim()); sb.clear() }
+                else -> sb.append(c)
+            }
+            i++
+        }
+        result.add(sb.toString().trim())
+        return result
+    }
+
+    private fun clean(s: String) = s.replace('\t', ' ').replace('\n', ' ').trim()
+
+    companion object {
+        const val PART_SIZE = 500 // keep in sync with Constants.PART_SIZE in the app
+    }
+}
+
+val splitDictionaries = tasks.register<SplitDictionariesTask>("splitDictionaries") {
+    sourceDir.set(layout.projectDirectory.dir("src/dictionaries"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(splitDictionaries, SplitDictionariesTask::outputDir)
+    }
+}
+
 android {
     namespace = "com.flashcards.mobile"
     compileSdk = 34

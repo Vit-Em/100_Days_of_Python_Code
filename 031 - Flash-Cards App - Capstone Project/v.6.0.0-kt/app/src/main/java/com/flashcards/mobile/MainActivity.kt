@@ -32,6 +32,8 @@ import com.flashcards.ui.viewmodel.FlashcardViewModelFactory
 import com.flashcards.util.DictionaryLoader
 import com.flashcards.util.LevelSystem
 import com.flashcards.util.LocalizationManager
+import com.flashcards.util.ProgressStore
+import java.io.File
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -39,6 +41,8 @@ class MainActivity : ComponentActivity() {
         FlashcardViewModelFactory(
             DictionaryLoader(applicationContext),
             SettingsRepository(applicationContext),
+            // Progress index lives in the app's private storage on the phone.
+            ProgressStore(File(filesDir, "progress.tsv")),
             LocalizationManager(applicationContext),
         )
     }

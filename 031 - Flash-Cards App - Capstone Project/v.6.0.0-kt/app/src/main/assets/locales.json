@@ -26,10 +26,15 @@
     "points_to_next": "%d pts to next level",
     "dict_de": "German – Russian",
     "dict_gb": "British English – Russian",
-    "dict_us": "American English – Russian"
+    "dict_us": "American English – Russian",
+    "stat_session": "Session",
+    "settings": "Settings",
+    "share_screenshot": "Share screenshot",
+    "share_title": "Send screenshot to…",
+    "save_progress": "Save learning progress"
   },
   "de": {
-    "app_title": "Lernkarten",
+    "app_title": "Flashkarten",
     "dictionaries_section": "Wörterbücher",
     "app_settings_section": "Sitzungssteuerung",
     "environment_section": "Umgebung",
@@ -55,10 +60,15 @@
     "points_to_next": "Noch %d Punkte bis zur nächsten Stufe",
     "dict_de": "Deutsch – Russisch",
     "dict_gb": "Britisches Englisch – Russisch",
-    "dict_us": "Amerikanisches Englisch – Russisch"
+    "dict_us": "Amerikanisches Englisch – Russisch",
+    "stat_session": "Sitzung",
+    "settings": "Einstellungen",
+    "share_screenshot": "Screenshot teilen",
+    "share_title": "Screenshot senden an…",
+    "save_progress": "Lernfortschritt speichern"
   },
   "ru": {
-    "app_title": "Флэш-карточки",
+    "app_title": "Флэш-Карточки",
     "dictionaries_section": "Словари",
     "app_settings_section": "Управление сессией",
     "environment_section": "Окружение",
@@ -84,6 +94,11 @@
     "points_to_next": "До следующего уровня: %d",
     "dict_de": "Немецкий – русский",
     "dict_gb": "Британский английский – русский",
-    "dict_us": "Американский английский – русский"
+    "dict_us": "Американский английский – русский",
+    "stat_session": "Сессия",
+    "settings": "Настройки",
+    "share_screenshot": "Поделиться скриншотом",
+    "share_title": "Отправить скриншот…",
+    "save_progress": "Сохранять прогресс"
   }
 }

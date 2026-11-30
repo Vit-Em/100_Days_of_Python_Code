@@ -5,22 +5,27 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flashcards.data.model.Flashcard
@@ -30,82 +35,79 @@ import com.flashcards.ui.MainColorLight
 @Composable
 fun flashcardComponent(
     card: Flashcard,
+    isFlipped: Boolean,
     showForeignFirst: Boolean,
     onFlip: () -> Unit,
     onSkip: () -> Unit,
-    onSwipe: (Boolean) -> Unit
+    onSwipe: (Boolean) -> Unit,
 ) {
-    var offsetX by remember { mutableStateOf(0f) }
-    
-    val rotation by animateFloatAsState(
-        targetValue = if (card.isFlipped) 180f else 0f,
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    // pointerInput(Unit) lives across recompositions; always call the latest callback.
+    val currentOnSwipe by rememberUpdatedState(onSwipe)
+
+    // Read only in the draw phase (graphicsLayer) -> the flip animates without recomposing.
+    val rotation = animateFloatAsState(
+        targetValue = if (isFlipped) 180f else 0f,
         animationSpec = tween(durationMillis = 400),
-        label = "FlipAnimation"
+        label = "FlipAnimation",
     )
+    // Front/back switches once per flip (at 90°), not on every animation frame.
+    val showBack by remember { derivedStateOf { rotation.value > 90f } }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .pointerInput(Unit) {
-                val threshold = 100.dp.toPx()
+                val distance = 72.dp.toPx()
+                val flingVelocity = 600.dp.toPx() // per second
+                val tracker = VelocityTracker()
                 detectHorizontalDragGestures(
+                    onDragStart = { tracker.resetTracking() },
                     onDragEnd = {
+                        // A long drag OR a quick flick counts; slow short drags snap back.
+                        val velocity = tracker.calculateVelocity().x
                         when {
-                            offsetX > threshold -> onSwipe(true) // Known
-                            offsetX < -threshold -> onSwipe(false) // Unknown
-                        } // shorter drags just snap back
+                            offsetX > distance || velocity > flingVelocity -> currentOnSwipe(true) // Known
+                            offsetX < -distance || velocity < -flingVelocity -> currentOnSwipe(false) // Unknown
+                        }
                         offsetX = 0f
                     },
                     onDragCancel = { offsetX = 0f },
                     onHorizontalDrag = { change, dragAmount ->
                         change.consume()
+                        tracker.addPosition(change.uptimeMillis, change.position)
                         offsetX += dragAmount
                     },
                 )
             }
-            .graphicsLayer {
-                translationX = offsetX
-            },
-        contentAlignment = Alignment.BottomCenter
+            .graphicsLayer { translationX = offsetX },
+        contentAlignment = Alignment.BottomCenter,
     ) {
         Card(
             modifier = Modifier
                 .fillMaxWidth(0.8f)
                 .fillMaxHeight(0.6f)
                 .graphicsLayer {
-                    rotationY = rotation
+                    rotationY = rotation.value
                     cameraDistance = 12f * density
                 }
                 // Help text: tap flips, second tap skips without scoring.
-                .clickable { if (card.isFlipped) onSkip() else onFlip() },
-            colors = CardDefaults.cardColors(
-                containerColor = if (rotation <= 90f || rotation >= 270f) MainColorLight else MainColorDark
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                .clickable { if (isFlipped) onSkip() else onFlip() },
+            colors = CardDefaults.cardColors(containerColor = if (showBack) MainColorDark else MainColorLight),
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                if (rotation <= 90f || rotation >= 270f) {
-                    // Front
-                    Text(
-                        text = if (showForeignFirst) card.word else card.def,
-                        fontSize = 34.sp,
-                        color = androidx.compose.ui.graphics.Color.Black,
-                        modifier = Modifier.padding(16.dp)
-                    )
-                } else {
-                    // Back
-                    Text(
-                        text = if (showForeignFirst) card.def else card.word,
-                        fontSize = 24.sp,
-                        color = androidx.compose.ui.graphics.Color.Black,
-                        modifier = Modifier
-                            .graphicsLayer { rotationY = 180f }
-                            .padding(16.dp)
-                    )
-                }
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                val front = if (showForeignFirst) card.word else card.def
+                val back = if (showForeignFirst) card.def else card.word
+                Text(
+                    text = if (showBack) back else front,
+                    fontSize = if (showBack) 24.sp else 34.sp,
+                    color = Color.Black,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .graphicsLayer { if (showBack) rotationY = 180f } // un-mirror the back side
+                        .padding(16.dp),
+                )
             }
         }
     }

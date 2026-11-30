@@ -2,7 +2,6 @@ package com.flashcards.util
 
 import android.content.Context
 import org.json.JSONObject
-import java.io.IOException
 
 class LevelSystem(context: Context) {
 
@@ -10,25 +9,26 @@ class LevelSystem(context: Context) {
         const val MAX_LEVEL = 100
     }
 
-    private var tiers = listOf<JSONObject>()
+    /** Indexed once at start: level -> its JSON entry and its tier entry (direct lookup, no search). */
+    private val levelEntries = arrayOfNulls<JSONObject>(MAX_LEVEL + 1)
+    private val tierEntries = arrayOfNulls<JSONObject>(MAX_LEVEL + 1)
 
     init {
-        loadAchievements(context)
-    }
-
-    private fun loadAchievements(context: Context) {
         try {
-            val assetPath = "achievements.json"
-            val jsonString = context.assets.open(assetPath).bufferedReader().use { it.readText() }
-            val root = JSONObject(jsonString)
-            val array = root.optJSONArray("language_learning_progression")
-            val list = mutableListOf<JSONObject>()
-            if (array != null) {
-                for (i in 0 until array.length()) {
-                    list.add(array.getJSONObject(i))
+            val json = context.assets.open("achievements.json").bufferedReader().use { it.readText() }
+            val tiers = JSONObject(json).optJSONArray("language_learning_progression")
+            for (t in 0 until (tiers?.length() ?: 0)) {
+                val tier = tiers!!.getJSONObject(t)
+                val levels = tier.optJSONArray("levels") ?: continue
+                for (i in 0 until levels.length()) {
+                    val entry = levels.getJSONObject(i)
+                    val level = entry.optInt("level", -1)
+                    if (level in 0..MAX_LEVEL) {
+                        levelEntries[level] = entry
+                        tierEntries[level] = tier
+                    }
                 }
             }
-            tiers = list
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -45,31 +45,13 @@ class LevelSystem(context: Context) {
         return nextLevelPoints - knownCount
     }
 
-    fun getLevelTitle(level: Int, language: String): String {
-        for (tier in tiers) {
-            val levelsArray = tier.optJSONArray("levels") ?: continue
-            for (i in 0 until levelsArray.length()) {
-                val levelObj = levelsArray.getJSONObject(i)
-                if (levelObj.optInt("level") == level) {
-                    val key = if (language == "en") "title" else "title_$language"
-                    return levelObj.optString(key, levelObj.optString("title", ""))
-                }
-            }
-        }
-        return "Novice"
-    }
+    fun getLevelTitle(level: Int, language: String): String =
+        levelEntries.getOrNull(level)?.localized("title", language) ?: "Novice"
 
-    fun getTierTitle(level: Int, language: String): String {
-        for (tier in tiers) {
-            val levelsArray = tier.optJSONArray("levels") ?: continue
-            for (i in 0 until levelsArray.length()) {
-                val levelObj = levelsArray.getJSONObject(i)
-                if (levelObj.optInt("level") == level) {
-                    val key = if (language == "en") "tier" else "tier_$language"
-                    return tier.optString(key, tier.optString("tier", ""))
-                }
-            }
-        }
-        return ""
-    }
+    fun getTierTitle(level: Int, language: String): String =
+        tierEntries.getOrNull(level)?.localized("tier", language) ?: ""
+
+    /** "title" for EN, "title_de"/"title_ru" otherwise, falling back to English. */
+    private fun JSONObject.localized(key: String, language: String): String =
+        optString(if (language == "en") key else "${key}_$language", optString(key, ""))
 }

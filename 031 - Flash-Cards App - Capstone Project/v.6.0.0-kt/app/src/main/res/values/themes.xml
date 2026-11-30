@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="Theme.FlashCardsMobile" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:statusBarColor">#212121</item>
         <item name="android:windowLightStatusBar">false</item>
+        <!-- The app has its own Day/Night switch; stop MIUI/system "force dark" from inverting it
+             (it turned the black drawer text white on a white drawer). -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">

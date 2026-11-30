@@ -1,13 +1,18 @@
 package com.flashcards.util
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.json.JSONObject
 import java.io.IOException
 
 class LocalizationManager(private val context: Context) {
 
     private var rootJson = JSONObject()
-    private var currentLanguage = "en" // Default language
+
+    /** Compose state: every UI part that shows a string redraws by itself when the language changes. */
+    private var currentLanguage by mutableStateOf("en")
 
     init {
         loadAllLocales()
@@ -28,10 +33,9 @@ class LocalizationManager(private val context: Context) {
     }
 
     fun getString(key: String): String {
+        // Missing in this language -> English -> the key itself.
         val langObject = rootJson.optJSONObject(currentLanguage)
-        // Fallback to "en" if the requested language object is missing
-        val validLangObject = langObject ?: rootJson.optJSONObject("en")
-        
-        return validLangObject?.optString(key, key) ?: key
+        if (langObject != null && langObject.has(key)) return langObject.getString(key)
+        return rootJson.optJSONObject("en")?.optString(key, key) ?: key
     }
 }
