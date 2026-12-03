@@ -5,8 +5,8 @@ plugins {
 }
 
 /**
- * Splits every dictionary CSV in src/dictionaries (rows sorted by frequency) into parts of
- * PART_SIZE words: assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
+ * Splits every dictionary CSV in src/dictionaries (rows sorted by weight, lowest first) into parts of
+ * PART_SIZE words, most frequent first (the CSV order reversed): assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
  * The app loads only 3 parts per dictionary at a time (see DeckWindow).
  */
 abstract class SplitDictionariesTask : DefaultTask() {
@@ -29,6 +29,7 @@ abstract class SplitDictionariesTask : DefaultTask() {
             val rows = lines.drop(1).map(::fields)
                 .filter { it.size == header.size && it[w1].isNotBlank() && it[w2].isNotBlank() }
                 .map { "${clean(it[w1])}\t${clean(it[w2])}" }
+                .asReversed() // the CSVs list the highest weight last; learning starts with it
             val dir = File(out, "dict/${csv.nameWithoutExtension}").apply { mkdirs() }
             rows.chunked(PART_SIZE).forEachIndexed { part, chunk ->
                 File(dir, "%03d.tsv".format(part)).writeText(chunk.joinToString("\n"), Charsets.UTF_8)

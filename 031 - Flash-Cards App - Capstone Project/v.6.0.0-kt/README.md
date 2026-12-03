@@ -64,8 +64,11 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 ```
 
 - **Yearly, for at least 3–5 years:** add the new year's five columns (`…_<year>`) to the right, in the same three files.
-- **Never change existing columns** (cleaned state of 2026-12-03, after the noise removal): no re-sorting, editing or deleting of rows.
-- **The tables are independent:** a row only places them side by side. Each is ranked by its own year's weight.
+- **Never change existing columns** (cleaned state of 2026-12-03, after the noise removal): no editing or deleting of entries, and no order other than the one below.
+- **Sort order (very important):** every table is sorted by its own weight, lowest at the top, highest at the
+  bottom; blank cells stay at the bottom. `scripts/sort_tables.py` does this; run it after adding a table. The build
+  reverses the rows, so the app still starts with the most frequent words.
+- **The tables are independent:** a row only places them side by side.
 - **No noise in flash cards:** a new table holds only real words with a part of speech and a translation. No
   one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.
 - **Noise check for every new table:** the translation must contain Russian letters (cards are for learning, the
@@ -92,7 +95,7 @@ APKs are written to `app/build/outputs/apk/<buildType>/`.
 ### How it works
 
 ```
-app/src/dictionaries/*.csv          source dictionaries (Weight, Word_1, Part_1, Word_2, Part_2), sorted by frequency
+app/src/dictionaries/*.csv          source dictionaries (Weight, Word_1, Part_1, Word_2, Part_2), lowest weight first
         │  Gradle task splitDictionaries (app/build.gradle.kts)
         ▼
 assets dict/<name>/000.tsv …        500-word parts, "word<TAB>translation", generated at build time
@@ -208,7 +211,7 @@ Die APKs liegen in `app/build/outputs/apk/<buildType>/`.
 ### Funktionsweise
 
 ```
-app/src/dictionaries/*.csv          Quell-Wörterbücher (Weight, Word_1, Part_1, Word_2, Part_2), nach Häufigkeit sortiert
+app/src/dictionaries/*.csv          Quell-Wörterbücher (Weight, Word_1, Part_1, Word_2, Part_2), niedrigstes Gewicht zuerst
         │  Gradle-Task splitDictionaries (app/build.gradle.kts)
         ▼
 assets dict/<name>/000.tsv …        Teile à 500 Wörter, "Wort<TAB>Übersetzung", beim Build erzeugt
@@ -325,7 +328,7 @@ APK-файлы сохраняются в `app/build/outputs/apk/<buildType>/`.
 ### Как это устроено
 
 ```
-app/src/dictionaries/*.csv          исходные словари (Weight, Word_1, Part_1, Word_2, Part_2), по частоте
+app/src/dictionaries/*.csv          исходные словари (Weight, Word_1, Part_1, Word_2, Part_2), по возрастанию веса
         │  Gradle-задача splitDictionaries (app/build.gradle.kts)
         ▼
 assets dict/<name>/000.tsv …        части по 500 слов, "слово<TAB>перевод", создаются при сборке
