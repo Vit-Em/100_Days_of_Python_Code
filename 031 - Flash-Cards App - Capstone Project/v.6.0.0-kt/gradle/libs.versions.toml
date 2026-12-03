@@ -1,6 +1,6 @@
 [versions]
-androidGradlePlugin = "8.13.2"
-kotlin = "1.9.24"
+androidGradlePlugin = "9.5.3"
+kotlin = "2.2.10"
 
 coreKtx = "1.13.1"
 lifecycleRuntimeKtx = "2.8.1"
@@ -49,3 +49,4 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
