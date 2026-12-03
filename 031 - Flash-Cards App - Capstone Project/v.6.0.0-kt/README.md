@@ -70,7 +70,7 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 - **Chunks (500 entries):** numbered from the top of the file: `000` = rarest words, highest number = most popular
   (may be partly filled). The app starts at the highest number, moves down and keeps 3 chunks (max 1,500 words) per
   dictionary in memory, which keeps it fast.
-- **Snapshot:** `chunks/<dictionary>/NNN.tsv` holds the current chunks for reference and updates. The build does not
+- **Snapshot:** `dictionaries/chunks/<dictionary>/NNN.tsv` holds the current chunks for reference and updates. The build does not
   read it; it generates its own chunks from the CSVs, so refresh the snapshot after changing a dictionary.
 - **Hot updates with more popular words:** append them at the bottom (highest weights). They fill the last chunk and
   open new numbers; older chunks and saved progress stay valid. Inserting rows elsewhere shifts the numbering.
