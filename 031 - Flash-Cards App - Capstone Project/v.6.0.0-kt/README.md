@@ -19,9 +19,9 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
 
   | Dictionary | Words | Packs of 500 |
   |---|---:|---:|
-  | German → Russian | 4,486 | 9 |
-  | British English → Russian | 5,131 | 11 |
-  | American English → Russian | 150,041 | 301 |
+  | German → Russian | 4,460 | 9 |
+  | British English → Russian | 5,129 | 11 |
+  | American English → Russian | 145,835 | 292 |
 
 - **Packs instead of whole dictionaries:** words come in packs of 500, most frequent first. After 301 answered
   words the next pack opens; unknown words of the previous pack keep coming back. At most 1,500 words per
@@ -54,6 +54,24 @@ badge. Names as shown in the app (`app/src/main/assets/achievements.json`):
 | Tier 9: The Sage | 80–89 | 80 Tutor, 81 Teacher, 82 Instructor, 83 Mentor, 84 Guide, 85 Guru, 86 Elder, 87 Oracle, 88 Seer, 89 Prophet |
 | Tier 10: The Legend | 90–99 | 90 Lexicographer (Dictionary Writer), 91 Etymologist (Origin Hunter), 92 Phonologist (Sound Master), 93 Semanticist (Meaning Master), 94 Syntactician (Structure Master), 95 Grammarian, 96 Morphologist, 97 Polyglot, 98 Hyperpolyglot, 99 Architect of Words |
 | The Final Level | 100 | 100 Professor of Linguistics |
+
+### Dictionary data and yearly updates (for developers)
+
+Each of the three files in `app/src/dictionaries/` (mirrored in `dictionaries/`) holds parallel tables:
+
+```
+Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_2025,Part_2_2025 | (2026) | …
+```
+
+- **Yearly, for at least 3–5 years:** add the new year's five columns (`…_<year>`) to the right, in the same three files.
+- **Never change existing columns** (cleaned state of 2026-12-03): no re-sorting, editing or deleting of rows.
+- **The tables are independent:** a row only places them side by side. Each is ranked by its own year's weight.
+- **No noise in flash cards:** a new table holds only real words with a part of speech and a translation. No
+  one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.
+- **The app reads only the first table** (`Word_1`, `Word_2`).
+- **Tool:** `scripts/build_2025_group.py` made the 2025 table. It is written for 2025 only: adapt it before the
+  next year, so that it keeps the earlier tables untouched. New translations need review
+  (`materials/new_words_2025_*.csv`).
 
 ### Build
 
@@ -135,9 +153,9 @@ Funktioniert komplett offline: keine Internetberechtigung, keine Konten, keine W
 
   | Wörterbuch | Wörter | Pakete à 500 |
   |---|---:|---:|
-  | Deutsch → Russisch | 4.486 | 9 |
-  | Britisches Englisch → Russisch | 5.131 | 11 |
-  | Amerikanisches Englisch → Russisch | 150.041 | 301 |
+  | Deutsch → Russisch | 4.460 | 9 |
+  | Britisches Englisch → Russisch | 5.129 | 11 |
+  | Amerikanisches Englisch → Russisch | 145.835 | 292 |
 
 - **Pakete statt ganzer Wörterbücher:** Die Wörter kommen in Paketen zu 500, die häufigsten zuerst. Nach 301
   beantworteten Wörtern öffnet sich das nächste Paket; unbekannte Wörter des vorigen Pakets kommen weiterhin vor.
@@ -252,9 +270,9 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 
   | Словарь | Слов | Пакетов по 500 |
   |---|---:|---:|
-  | Немецкий → русский | 4 486 | 9 |
-  | Британский английский → русский | 5 131 | 11 |
-  | Американский английский → русский | 150 041 | 301 |
+  | Немецкий → русский | 4 460 | 9 |
+  | Британский английский → русский | 5 129 | 11 |
+  | Американский английский → русский | 145 835 | 292 |
 
 - **Пакеты вместо целых словарей:** слова идут пакетами по 500, самые частые — первыми. После 301 отвеченного
   слова открывается следующий пакет; незнакомые слова предыдущего пакета продолжают повторяться. В памяти —
