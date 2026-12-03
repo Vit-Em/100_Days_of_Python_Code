@@ -11,6 +11,9 @@ class DeckWindow(val dict: String, val partCount: Int, start: Int) {
     var current = start.coerceIn(0, (partCount - 1).coerceAtLeast(0))
         private set
 
+    /** Different cards of the current part answered so far; counted once per part, then incremented. */
+    var answered = 0
+
     /** Loaded parts by part number; only [wantedParts] are kept. */
     val parts = HashMap<Int, List<Flashcard>>()
 
@@ -22,12 +25,21 @@ class DeckWindow(val dict: String, val partCount: Int, start: Int) {
     fun candidates(): List<Flashcard> =
         parts[current].orEmpty() + parts[current - 1].orEmpty().filter { it.weight >= 1.0 }
 
-    fun shouldAdvance(answeredInCurrent: Int) =
-        answeredInCurrent >= Constants.ADVANCE_AFTER && current + 1 < partCount
+    fun recount(isAnswered: (Flashcard) -> Boolean) {
+        answered = parts[current].orEmpty().count(isAnswered)
+    }
+
+    /** Call for a card answered for the first time. */
+    fun countFirstAnswer(card: Flashcard) {
+        if (card.index / Constants.PART_SIZE == current) answered++
+    }
+
+    fun shouldAdvance() = answered >= Constants.ADVANCE_AFTER && current + 1 < partCount
 
     /** Moves one part ahead and drops the part that left the window. */
     fun advance() {
         current++
+        answered = 0
         parts.keys.retainAll(wantedParts().toSet())
     }
 }

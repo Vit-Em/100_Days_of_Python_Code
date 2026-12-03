@@ -3,7 +3,7 @@ package com.flashcards.util
 import android.content.Context
 import org.json.JSONObject
 
-class LevelSystem(context: Context) {
+class LevelSystem(private val context: Context) {
 
     companion object {
         const val MAX_LEVEL = 100
@@ -13,7 +13,8 @@ class LevelSystem(context: Context) {
     private val levelEntries = arrayOfNulls<JSONObject>(MAX_LEVEL + 1)
     private val tierEntries = arrayOfNulls<JSONObject>(MAX_LEVEL + 1)
 
-    init {
+    /** Blocking asset IO: call once from a background dispatcher before the UI shows. */
+    fun load() {
         try {
             val json = context.assets.open("achievements.json").bufferedReader().use { it.readText() }
             val tiers = JSONObject(json).optJSONArray("language_learning_progression")

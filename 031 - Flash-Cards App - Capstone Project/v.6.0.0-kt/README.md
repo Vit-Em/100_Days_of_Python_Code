@@ -76,9 +76,9 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
   dictionary in memory, which keeps it fast.
 - **Build:** the task `splitDictionaries` reads the chunks from the highest number down, shows identical cards of
   different years once, marks words with several cards with `*` and cuts packs of 500 cards.
-- **Any change to the chunks** gives a new dictionary version: on the next start the app drops saved pack and word
-  positions (they would point at other words). Total score, level and the progress chart stay.
-  shortcut: positions are not migrated; key progress by word before shipping dictionary updates to users.
+- **Parts of speech** are stored once per dictionary (`dict/<name>.pos`); pack lines hold their numbers.
+- **Updates keep users' progress:** learning weights are saved by word + translation, not by position.
+  shortcut: the saved pack number is positional; after a big update a user may resume a few packs off.
 - **The tables are independent:** a row only places them side by side.
 - **No noise in flash cards:** a new table holds only real words with a part of speech and a translation. No
   one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.

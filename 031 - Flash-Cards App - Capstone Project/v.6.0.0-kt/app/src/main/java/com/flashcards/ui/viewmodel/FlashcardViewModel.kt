@@ -9,6 +9,7 @@ import com.flashcards.data.repository.UserPreferences
 import com.flashcards.util.Constants
 import com.flashcards.util.DeckWindow
 import com.flashcards.util.DictionaryLoader
+import com.flashcards.util.LevelSystem
 import com.flashcards.util.LocalizationManager
 import com.flashcards.util.ProgressStore
 import com.flashcards.util.dayKey
@@ -28,6 +29,7 @@ class FlashcardViewModel(
     private val settingsRepository: SettingsRepository,
     private val progress: ProgressStore,
     val localizationManager: LocalizationManager,
+    val levelSystem: LevelSystem,
 ) : ViewModel() {
 
     /** One sliding window (max 3 parts = 1500 words) per active dictionary. */
@@ -65,6 +67,8 @@ class FlashcardViewModel(
     val sessionStartTime = System.currentTimeMillis()
 
     private var autoFlipJob: Job? = null
+    private var saveJob: Job? = null
+    private var unsaved = false
 
     /** One background writer: progress snapshots are written in the order they were taken. */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -76,8 +80,11 @@ class FlashcardViewModel(
                 val old = _userPreferences.value
                 val first = !_isReady.value
                 if (first) {
-                    if (prefs.saveProgress) withContext(Dispatchers.IO) { progress.readFile() }
-                    progress.useDictionaries(dictionaryLoader.version())
+                    withContext(Dispatchers.IO) { // behind the splash screen
+                        localizationManager.load()
+                        levelSystem.load()
+                        if (prefs.saveProgress) progress.readFile()
+                    }
                 }
 
                 // Language first: UI reading strings recomposes on the prefs change below.
@@ -111,6 +118,7 @@ class FlashcardViewModel(
         withLoading {
             val deck = DeckWindow(dict, dictionaryLoader.partCount(dir), progress.part(dict))
             for (part in deck.missingParts()) deck.parts[part] = loadPart(dir, dict, part)
+            recount(deck)
             activating.remove(dict)
             if (dict in _activeSources.value) { // may have been switched off meanwhile
                 decks[dict] = deck
@@ -129,8 +137,10 @@ class FlashcardViewModel(
     /** Loads one part and applies the saved learning weights from the progress index. */
     private suspend fun loadPart(dir: String, dict: String, part: Int): List<Flashcard> =
         dictionaryLoader.loadPart(dir, part, dict).onEach { card ->
-            progress.word(dict, card.index)?.let { card.weight = it.weight }
+            progress.word(dict, card.key)?.let { card.weight = it.weight }
         }
+
+    private fun recount(deck: DeckWindow) = deck.recount { progress.word(deck.dict, it.key) != null }
 
     private fun withLoading(block: suspend () -> Unit) {
         runningLoads++
@@ -203,7 +213,7 @@ class FlashcardViewModel(
         val before = card.weight
         val factor = if (isKnown) Constants.WEIGHT_DECREASE_FACTOR else Constants.WEIGHT_INCREASE_FACTOR
         card.weight = (card.weight * factor).coerceIn(Constants.WEIGHT_MIN, Constants.WEIGHT_MAX)
-        progress.record(card.sourceId, card.index, card.weight)
+        val firstAnswer = progress.record(card.sourceId, card.key, card.weight)
         val mastered = before > Constants.MASTERED_WEIGHT && card.weight <= Constants.MASTERED_WEIGHT
         progress.recordDay(dayKey(), card.sourceId, isKnown, mastered)
 
@@ -217,25 +227,44 @@ class FlashcardViewModel(
         if (isKnown) viewModelScope.launch { settingsRepository.incrementTotalKnownCount() }
 
         decks[card.sourceId]?.let { deck ->
-            if (deck.shouldAdvance(progress.answeredInPart(deck.dict, deck.current))) advance(deck)
+            if (firstAnswer) deck.countFirstAnswer(card)
+            if (deck.shouldAdvance()) advance(deck)
         }
-        saveProgress()
+        saveSoon()
         nextCard()
     }
 
     /** Next part becomes current (already preloaded); the following part loads in the background. */
     private fun advance(deck: DeckWindow) {
         deck.advance()
+        recount(deck)
         progress.setPart(deck.dict, deck.current)
         rebuildCandidates()
         val dir = Constants.DICTIONARIES[deck.dict] ?: return
         withLoading {
             for (part in deck.missingParts()) deck.parts[part] = loadPart(dir, deck.dict, part)
+            recount(deck) // in case the new current part was still loading
         }
+    }
+
+    /** Serializing the whole index on every swipe would slow down as it grows: at most every 2 s. */
+    private fun saveSoon() {
+        unsaved = true
+        if (saveJob?.isActive == true) return
+        saveJob = viewModelScope.launch {
+            delay(2000)
+            flushProgress()
+        }
+    }
+
+    /** Also called when the app leaves the screen. */
+    fun flushProgress() {
+        if (unsaved) saveProgress()
     }
 
     private fun saveProgress() {
         if (!_userPreferences.value.saveProgress) return
+        unsaved = false
         val snapshot = progress.serialize() // taken on the main thread, written in the background
         viewModelScope.launch(progressWriter) { progress.writeFile(snapshot) }
     }

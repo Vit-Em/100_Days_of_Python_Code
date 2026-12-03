@@ -14,11 +14,8 @@ class LocalizationManager(private val context: Context) {
     /** Compose state: every UI part that shows a string redraws by itself when the language changes. */
     private var currentLanguage by mutableStateOf("en")
 
-    init {
-        loadAllLocales()
-    }
-
-    private fun loadAllLocales() {
+    /** Blocking asset IO: call once from a background dispatcher before the UI shows. */
+    fun load() {
         try {
             val jsonString = context.assets.open("locales.json").bufferedReader().use { it.readText() }
             rootJson = JSONObject(jsonString)

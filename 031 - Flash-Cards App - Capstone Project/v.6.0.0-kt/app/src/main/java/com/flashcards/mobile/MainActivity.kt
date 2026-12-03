@@ -53,7 +53,13 @@ class MainActivity : ComponentActivity() {
             // Progress index lives in the app's private storage on the phone.
             ProgressStore(File(filesDir, "progress.tsv")),
             LocalizationManager(applicationContext),
+            LevelSystem(applicationContext),
         )
+    }
+
+    override fun onStop() {
+        super.onStop()
+        viewModel.flushProgress()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,13 +74,11 @@ class MainActivity : ComponentActivity() {
         // Footer colour reaches the screen bottom; no system scrim over it.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.isNavigationBarContrastEnforced = false
 
-        val levelSystem = LevelSystem(applicationContext)
-
         setContent {
             val isReady by viewModel.isReady.collectAsState()
             val prefs by viewModel.userPreferences.collectAsState()
             flashcardsMobileTheme(darkTheme = prefs.theme == "Dark") {
-                if (isReady) flashcardApp(viewModel, levelSystem)
+                if (isReady) flashcardApp(viewModel, viewModel.levelSystem)
             }
         }
     }

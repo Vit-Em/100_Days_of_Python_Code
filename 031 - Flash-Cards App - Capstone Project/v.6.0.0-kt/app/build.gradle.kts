@@ -1,5 +1,3 @@
-import java.security.MessageDigest
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -10,7 +8,8 @@ plugins {
  * Builds the app's card packs from the source chunks src/dictionaries/chunks/<name>/NNN.tsv.
  * Source lines: no header, tab separated, 5 columns per year (Weight, Word_1, Part_1, Word_2, Part_2);
  * 000 holds the rarest words, the highest number the most popular ones.
- * Output: assets dict/<name>/000.tsv (most popular) ... with PART_SIZE lines "word<TAB>part<TAB>translation<TAB>part".
+ * Output: assets dict/<name>/000.tsv (most popular) ... with PART_SIZE lines "word<TAB>n<TAB>translation<TAB>n",
+ * and dict/<name>.pos: every part of speech once; n is its line number there.
  * Identical cards of different years appear once; a word with several different cards gets a '*'.
  * The weight only defines the source order, so equal weights never merge different words.
  */
@@ -25,7 +24,6 @@ abstract class SplitDictionariesTask : DefaultTask() {
     @TaskAction
     fun split() {
         val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
-        val version = MessageDigest.getInstance("SHA-256")
         val dirs = sourceDir.get().asFile.listFiles { f -> f.isDirectory }.orEmpty().sorted()
         require(dirs.isNotEmpty()) { "No dictionary chunks in ${sourceDir.get().asFile}" }
         dirs.forEach { source ->
@@ -40,20 +38,19 @@ abstract class SplitDictionariesTask : DefaultTask() {
             }
             require(cards.isNotEmpty()) { "${source.name}: no cards" }
             val perWord = cards.groupingBy { it[0] }.eachCount()
+            val speechParts = LinkedHashMap<String, Int>()
+            fun number(text: String) = speechParts.getOrPut(text) { speechParts.size }
             val lines = cards.map { (word, part, translation, translationPart) ->
                 val mark = if (perWord.getValue(word) > 1) "*" else ""
-                "$word$mark\t$part\t$translation\t$translationPart"
+                "$word$mark\t${number(part)}\t$translation\t${number(translationPart)}"
             }
             val dir = File(out, "dict/${source.name}").apply { mkdirs() }
             lines.chunked(PART_SIZE).forEachIndexed { part, pack ->
-                val text = pack.joinToString("\n")
-                version.update(text.toByteArray())
-                File(dir, "%03d.tsv".format(part)).writeText(text, Charsets.UTF_8)
+                File(dir, "%03d.tsv".format(part)).writeText(pack.joinToString("\n"), Charsets.UTF_8)
             }
+            File(out, "dict/${source.name}.pos").writeText(speechParts.keys.joinToString("\n"), Charsets.UTF_8)
             logger.lifecycle("Dictionary ${source.name}: ${lines.size} cards -> ${(lines.size + PART_SIZE - 1) / PART_SIZE} packs, ${lines.count { "*\t" in it }} marked *")
         }
-        // Changes whenever the dictionaries change; the app then drops word positions saved for the old ones.
-        File(out, "dict/version.txt").writeText(version.digest().joinToString("") { "%02x".format(it) })
     }
 
     companion object {
@@ -87,6 +84,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
