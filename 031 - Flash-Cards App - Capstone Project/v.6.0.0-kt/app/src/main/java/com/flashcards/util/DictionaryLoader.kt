@@ -2,6 +2,7 @@ package com.flashcards.util
 
 import android.content.Context
 import android.util.Log
+import com.flashcards.data.model.Entry
 import com.flashcards.data.model.Flashcard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -29,13 +30,18 @@ class DictionaryLoader(private val context: Context) {
     }
 }
 
-/**
- * Table rows (tab separated: Weight, Word_1, Part_1, Word_2, Part_2, further tables) -> cards with their
- * dictionary-wide index. Only Word_1 and Word_2 are kept in memory.
- */
+/** Columns of one table; every further table (year) repeats them to the right. */
+private const val TABLE_WIDTH = 5
+
+/** Table rows (tab separated, all columns of all tables) -> cards with their dictionary-wide index. */
 fun parsePart(lines: Sequence<String>, sourceId: String, part: Int): List<Flashcard> =
     lines.mapIndexedNotNull { i, line ->
-        val f = line.split('\t', limit = 5)
-        if (f.size < 4 || f[1].isEmpty() || f[3].isEmpty()) null
-        else Flashcard(f[1], f[3], sourceId, part * Constants.PART_SIZE + i)
+        val tables = line.split('\t').chunked(TABLE_WIDTH).map(::parseEntry)
+        tables.firstOrNull()?.let { main ->
+            Flashcard(main.word, main.translation, sourceId, part * Constants.PART_SIZE + i, tables = tables)
+        }
     }.toList()
+
+private fun parseEntry(f: List<String>): Entry? =
+    if (f.size < TABLE_WIDTH || f[1].isEmpty() || f[3].isEmpty()) null
+    else Entry(f[0].toDoubleOrNull(), f[1], f[2], f[3], f[4])

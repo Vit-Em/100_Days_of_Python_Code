@@ -81,7 +81,8 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
   one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.
 - **Noise check for every new table:** the translation must contain Russian letters (cards are for learning, the
   entries are not used for calculations). `scripts/remove_noise.py` applies this rule, table by table.
-- **The app reads only the first table** (`Word_1`, `Word_2`).
+- **The app loads everything:** every column of every table (`Flashcard.tables`). Cards currently show the word and
+  translation of the first table.
 - **Tool:** `scripts/build_2025_group.py` made the 2025 table. It is written for 2025 only: adapt it before the
   next year, so that it keeps the earlier tables untouched. New translations need review
   (`materials/new_words_2025_*.csv`).

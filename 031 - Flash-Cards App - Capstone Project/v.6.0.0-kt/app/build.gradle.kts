@@ -7,7 +7,7 @@ plugins {
 /**
  * Splits every dictionary CSV in src/dictionaries into numbered chunks of PART_SIZE words:
  * assets dict/<csv name>/000.tsv, 001.tsv, ... Each chunk is a slice of the table without the header row:
- * every column of every table, tab separated. The app reads Word_1 and Word_2 (columns 2 and 4).
+ * every column of every table, tab separated. The app reads all of them (see parsePart).
  *
  * Note for developers: the CSVs are sorted by weight, lowest first, and chunks are numbered from the top of the file.
  * So 000 holds the rarest words, the highest number the most popular ones (it may hold fewer than PART_SIZE).

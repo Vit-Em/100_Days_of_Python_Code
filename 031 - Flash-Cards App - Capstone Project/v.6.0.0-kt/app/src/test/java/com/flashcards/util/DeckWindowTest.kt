@@ -1,5 +1,6 @@
 package com.flashcards.util
 
+import com.flashcards.data.model.Entry
 import com.flashcards.data.model.Flashcard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,6 +20,9 @@ class DeckWindowTest {
         assertEquals(listOf("Ich", "ist"), cards.map { it.word })
         assertEquals(listOf(1000, 1002), cards.map { it.index }) // line numbers keep the index stable
         assertEquals("я", cards[0].def)
+        assertEquals(Entry(1.0, "Ich", "p", "я", "p"), cards[0].tables[0])
+        assertEquals(Entry(9.0, "die", "p", "та", "p"), cards[0].tables[1])
+        assertNull(cards[1].tables[1]) // blank cells of a shorter table
     }
 
     @Test
