@@ -21,7 +21,7 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
   |---|---:|---:|
   | German → Russian | 4,460 | 9 |
   | British English → Russian | 5,129 | 11 |
-  | American English → Russian | 145,835 | 292 |
+  | American English → Russian | 144,219 | 289 |
 
 - **Packs instead of whole dictionaries:** words come in packs of 500, most frequent first. After 301 answered
   words the next pack opens; unknown words of the previous pack keep coming back. At most 1,500 words per
@@ -64,10 +64,12 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 ```
 
 - **Yearly, for at least 3–5 years:** add the new year's five columns (`…_<year>`) to the right, in the same three files.
-- **Never change existing columns** (cleaned state of 2026-12-03): no re-sorting, editing or deleting of rows.
+- **Never change existing columns** (cleaned state of 2026-12-03, after the noise removal): no re-sorting, editing or deleting of rows.
 - **The tables are independent:** a row only places them side by side. Each is ranked by its own year's weight.
 - **No noise in flash cards:** a new table holds only real words with a part of speech and a translation. No
   one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.
+- **Noise check for every new table:** the translation must contain Russian letters (cards are for learning, the
+  entries are not used for calculations). `scripts/remove_noise.py` applies this rule, table by table.
 - **The app reads only the first table** (`Word_1`, `Word_2`).
 - **Tool:** `scripts/build_2025_group.py` made the 2025 table. It is written for 2025 only: adapt it before the
   next year, so that it keeps the earlier tables untouched. New translations need review
@@ -155,7 +157,7 @@ Funktioniert komplett offline: keine Internetberechtigung, keine Konten, keine W
   |---|---:|---:|
   | Deutsch → Russisch | 4.460 | 9 |
   | Britisches Englisch → Russisch | 5.129 | 11 |
-  | Amerikanisches Englisch → Russisch | 145.835 | 292 |
+  | Amerikanisches Englisch → Russisch | 144.219 | 289 |
 
 - **Pakete statt ganzer Wörterbücher:** Die Wörter kommen in Paketen zu 500, die häufigsten zuerst. Nach 301
   beantworteten Wörtern öffnet sich das nächste Paket; unbekannte Wörter des vorigen Pakets kommen weiterhin vor.
@@ -272,7 +274,7 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
   |---|---:|---:|
   | Немецкий → русский | 4 460 | 9 |
   | Британский английский → русский | 5 129 | 11 |
-  | Американский английский → русский | 145 835 | 292 |
+  | Американский английский → русский | 144 219 | 289 |
 
 - **Пакеты вместо целых словарей:** слова идут пакетами по 500, самые частые — первыми. После 301 отвеченного
   слова открывается следующий пакет; незнакомые слова предыдущего пакета продолжают повторяться. В памяти —
