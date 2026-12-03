@@ -17,9 +17,9 @@ screen shows daily learning by language. UI in English, German and Russian, Day 
 ## 3. Data
 | | Words | Packs (500) |
 |---|---:|---:|
-| German → Russian | 4,486 | 9 |
-| British English → Russian | 5,131 | 11 |
-| American English → Russian | 150,041 | 301 |
+| German → Russian | 4,460 | 9 |
+| British English → Russian | 5,129 | 11 |
+| American English → Russian | 145,835 | 292 |
 
 - Sources `app/src/dictionaries/*.csv` (sorted by frequency); the Gradle task `splitDictionaries` builds
   500-word parts (`assets dict/<name>/NNN.tsv`).
