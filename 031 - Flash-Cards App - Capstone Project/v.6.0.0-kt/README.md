@@ -17,11 +17,14 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
   (quick flicks count too).
 - **Three dictionaries,** switchable in any combination with the flag icons:
 
-  | Dictionary | Words | Packs of 500 |
+  | Dictionary | Cards | Packs of 500 |
   |---|---:|---:|
-  | German → Russian | 4,460 | 9 |
-  | British English → Russian | 5,129 | 11 |
-  | American English → Russian | 144,219 | 289 |
+  | German → Russian | 6,835 | 14 |
+  | British English → Russian | 7,241 | 15 |
+  | American English → Russian | 144,571 | 290 |
+
+- **Part of speech** under the word on both sides. A `*` after a word means the dictionary has it on several
+  cards, with a different translation or part of speech.
 
 - **Packs instead of whole dictionaries:** words come in packs of 500, most frequent first. After 301 answered
   words the next pack opens; unknown words of the previous pack keep coming back. At most 1,500 words per
@@ -57,32 +60,31 @@ badge. Names as shown in the app (`app/src/main/assets/achievements.json`):
 
 ### Dictionary data and yearly updates (for developers)
 
-Each of the three files in `app/src/dictionaries/` (mirrored in `dictionaries/`) holds parallel tables:
+The app is built from the chunks in `app/src/dictionaries/chunks/<dictionary>/NNN.tsv` (no header, tab separated).
+Each line holds parallel tables:
 
 ```
 Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_2025,Part_2_2025 | (2026) | …
 ```
 
-- **Yearly, for at least 3–5 years:** add the new year's five columns (`…_<year>`) to the right, in the same three files.
+- **Yearly, for at least 3–5 years:** add the new year's five columns (`…_<year>`) to the right.
 - **Never change existing columns** (cleaned state of 2026-12-03, after the noise removal): no editing or deleting of entries, and no order other than the one below.
 - **Sort order (very important):** every table is sorted by its own weight, lowest at the top, highest at the
   bottom; blank cells stay at the bottom. `scripts/sort_tables.py` does this; run it after adding a table.
 - **Chunks (500 entries):** numbered from the top of the file: `000` = rarest words, highest number = most popular
   (may be partly filled). The app starts at the highest number, moves down and keeps 3 chunks (max 1,500 words) per
   dictionary in memory, which keeps it fast.
-- **Snapshot:** `dictionaries/chunks/<dictionary>/NNN.tsv` holds the current chunks (slices of the table without the header, all columns,
-  tab separated) for reference and updates. The build does not
-  read it; it generates its own chunks from the CSVs, so refresh the snapshot after changing a dictionary.
-- **Hot updates with more popular words:** append them at the bottom (highest weights). They fill the last chunk and
-  open new numbers; older chunks and saved progress stay valid. Inserting rows elsewhere shifts the numbering.
-  Not handled yet: a user who has already moved down does not automatically get chunks added above.
+- **Build:** the task `splitDictionaries` reads the chunks from the highest number down, shows identical cards of
+  different years once, marks words with several cards with `*` and cuts packs of 500 cards.
+- **Any change to the chunks** gives a new dictionary version: on the next start the app drops saved pack and word
+  positions (they would point at other words). Total score, level and the progress chart stay.
+  shortcut: positions are not migrated; key progress by word before shipping dictionary updates to users.
 - **The tables are independent:** a row only places them side by side.
 - **No noise in flash cards:** a new table holds only real words with a part of speech and a translation. No
   one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.
 - **Noise check for every new table:** the translation must contain Russian letters (cards are for learning, the
   entries are not used for calculations). `scripts/remove_noise.py` applies this rule, table by table.
-- **The app loads everything:** every column of every table (`Flashcard.tables`). Cards currently show the word and
-  translation of the first table.
+- **The cards show** the word and translation of every table, each with its part of speech.
 - **Tool:** `scripts/build_2025_group.py` made the 2025 table. It is written for 2025 only: adapt it before the
   next year, so that it keeps the earlier tables untouched. New translations need review
   (`materials/new_words_2025_*.csv`).
@@ -90,7 +92,7 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 ### Build
 
 Requirements: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (target) / 24 (min).
-Version 6.0.0, versionCode 600 (raise it with every Play upload).
+Version 6.0.0, versionCode 601 (raise it with every Play upload).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # unit tests
@@ -104,10 +106,10 @@ APKs are written to `app/build/outputs/apk/<buildType>/`.
 ### How it works
 
 ```
-app/src/dictionaries/*.csv          source dictionaries (Weight, Word_1, Part_1, Word_2, Part_2), lowest weight first
+app/src/dictionaries/chunks/        source dictionaries (Weight, Word_1, Part_1, Word_2, Part_2), lowest weight first
         │  Gradle task splitDictionaries (app/build.gradle.kts)
         ▼
-assets dict/<name>/000.tsv …        500-row table slices (all columns), generated at build time
+assets dict/<name>/000.tsv …        500-card packs, most popular first: word, part, translation, part
         │  DictionaryLoader
         ▼
 DeckWindow                          previous | current | next part per active dictionary
@@ -133,7 +135,7 @@ ProgressStore (files/progress.tsv)  current pack, weight per answered word, dail
 
 ### Tests
 
-9 unit tests in `app/src/test/java/com/flashcards/util/`: dictionary parts, sliding window, progress index,
+10 unit tests in `app/src/test/java/com/flashcards/util/`: dictionary parts, sliding window, progress index,
 date ranges for the progress chart.
 
 ### Project files
@@ -165,11 +167,14 @@ Funktioniert komplett offline: keine Internetberechtigung, keine Konten, keine W
   nach links = *Unbekannt* (auch ein kurzer, schneller Wisch zählt).
 - **Drei Wörterbücher,** mit den Flaggen-Symbolen in jeder Kombination schaltbar:
 
-  | Wörterbuch | Wörter | Pakete à 500 |
+  | Wörterbuch | Karten | Pakete à 500 |
   |---|---:|---:|
-  | Deutsch → Russisch | 4.460 | 9 |
-  | Britisches Englisch → Russisch | 5.129 | 11 |
-  | Amerikanisches Englisch → Russisch | 144.219 | 289 |
+  | Deutsch → Russisch | 6.835 | 14 |
+  | Britisches Englisch → Russisch | 7.241 | 15 |
+  | Amerikanisches Englisch → Russisch | 144.571 | 290 |
+
+- **Wortart** unter dem Wort, auf beiden Seiten. Ein `*` hinter einem Wort bedeutet: Das Wörterbuch führt es auf
+  mehreren Karten, mit anderer Übersetzung oder Wortart.
 
 - **Pakete statt ganzer Wörterbücher:** Die Wörter kommen in Paketen zu 500, die häufigsten zuerst. Nach 301
   beantworteten Wörtern öffnet sich das nächste Paket; unbekannte Wörter des vorigen Pakets kommen weiterhin vor.
@@ -206,7 +211,7 @@ ihr eigenes Abzeichen. Namen wie in der App (`app/src/main/assets/achievements.j
 ### Build
 
 Voraussetzungen: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (Ziel) / 24 (Minimum).
-Version 6.0.0, versionCode 600 (bei jedem Play-Upload erhöhen).
+Version 6.0.0, versionCode 601 (bei jedem Play-Upload erhöhen).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # Unit-Tests
@@ -220,10 +225,10 @@ Die APKs liegen in `app/build/outputs/apk/<buildType>/`.
 ### Funktionsweise
 
 ```
-app/src/dictionaries/*.csv          Quell-Wörterbücher (Weight, Word_1, Part_1, Word_2, Part_2), niedrigstes Gewicht zuerst
+app/src/dictionaries/chunks/        Quell-Wörterbücher (Weight, Word_1, Part_1, Word_2, Part_2), niedrigstes Gewicht zuerst
         │  Gradle-Task splitDictionaries (app/build.gradle.kts)
         ▼
-assets dict/<name>/000.tsv …        Tabellenteile à 500 Zeilen (alle Spalten), beim Build erzeugt
+assets dict/<name>/000.tsv …        Pakete à 500 Karten, häufigste zuerst: Wort, Wortart, Übersetzung, Wortart
         │  DictionaryLoader
         ▼
 DeckWindow                          voriges | aktuelles | nächstes Paket pro aktivem Wörterbuch
@@ -249,7 +254,7 @@ ProgressStore (files/progress.tsv)  aktuelles Paket, Gewicht pro beantwortetem W
 
 ### Tests
 
-9 Unit-Tests in `app/src/test/java/com/flashcards/util/`: Wörterbuch-Teile, gleitendes Fenster,
+10 Unit-Tests in `app/src/test/java/com/flashcards/util/`: Wörterbuch-Teile, gleitendes Fenster,
 Fortschrittsindex, Datumsbereiche für das Fortschrittsdiagramm.
 
 ### Projektdateien
@@ -284,9 +289,12 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 
   | Словарь | Слов | Пакетов по 500 |
   |---|---:|---:|
-  | Немецкий → русский | 4 460 | 9 |
-  | Британский английский → русский | 5 129 | 11 |
-  | Американский английский → русский | 144 219 | 289 |
+  | Немецкий → русский | 6 835 | 14 |
+  | Британский английский → русский | 7 241 | 15 |
+  | Американский английский → русский | 144 571 | 290 |
+
+- **Часть речи** под словом на обеих сторонах. Знак `*` после слова: в словаре это слово есть на нескольких
+  карточках — с другим переводом или другой частью речи.
 
 - **Пакеты вместо целых словарей:** слова идут пакетами по 500, самые частые — первыми. После 301 отвеченного
   слова открывается следующий пакет; незнакомые слова предыдущего пакета продолжают повторяться. В памяти —
@@ -323,7 +331,7 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 ### Сборка
 
 Требования: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (целевой) / 24 (минимальный).
-Версия 6.0.0, versionCode 600 (увеличивать при каждой загрузке в Play).
+Версия 6.0.0, versionCode 601 (увеличивать при каждой загрузке в Play).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # модульные тесты
@@ -337,10 +345,10 @@ APK-файлы сохраняются в `app/build/outputs/apk/<buildType>/`.
 ### Как это устроено
 
 ```
-app/src/dictionaries/*.csv          исходные словари (Weight, Word_1, Part_1, Word_2, Part_2), по возрастанию веса
+app/src/dictionaries/chunks/        исходные словари (Weight, Word_1, Part_1, Word_2, Part_2), по возрастанию веса
         │  Gradle-задача splitDictionaries (app/build.gradle.kts)
         ▼
-assets dict/<name>/000.tsv …        части таблицы по 500 строк (все столбцы), создаются при сборке
+assets dict/<name>/000.tsv …        пакеты по 500 карточек, сначала частые: слово, часть речи, перевод, часть речи
         │  DictionaryLoader
         ▼
 DeckWindow                          предыдущий | текущий | следующий пакет для каждого активного словаря
@@ -366,7 +374,7 @@ ProgressStore (files/progress.tsv)  текущий пакет, вес каждо
 
 ### Тесты
 
-9 модульных тестов в `app/src/test/java/com/flashcards/util/`: части словарей, скользящее окно, индекс прогресса,
+10 модульных тестов в `app/src/test/java/com/flashcards/util/`: части словарей, скользящее окно, индекс прогресса,
 диапазоны дат для диаграммы прогресса.
 
 ### Файлы проекта

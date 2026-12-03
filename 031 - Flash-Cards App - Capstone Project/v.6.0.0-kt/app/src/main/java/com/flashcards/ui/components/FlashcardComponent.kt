@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -97,17 +99,28 @@ fun flashcardComponent(
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         ) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                val front = if (showForeignFirst) card.word else card.def
-                val back = if (showForeignFirst) card.def else card.word
-                Text(
-                    text = if (showBack) back else front,
-                    fontSize = if (showBack) 24.sp else 34.sp,
-                    color = Color.Black,
-                    textAlign = TextAlign.Center,
+                val foreign = showForeignFirst != showBack
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .graphicsLayer { if (showBack) rotationY = 180f } // un-mirror the back side
                         .padding(16.dp),
-                )
+                ) {
+                    Text(
+                        text = if (foreign) card.word else card.def,
+                        fontSize = if (showBack) 24.sp else 34.sp,
+                        color = Color.Black,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        text = if (foreign) card.wordPart else card.defPart,
+                        fontSize = 14.sp,
+                        fontStyle = FontStyle.Italic,
+                        color = Color.Black.copy(alpha = 0.75f),
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
             }
         }
     }

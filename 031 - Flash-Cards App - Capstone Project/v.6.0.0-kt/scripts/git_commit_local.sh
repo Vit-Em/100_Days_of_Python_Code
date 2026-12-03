@@ -21,6 +21,7 @@ if command -v rsync >/dev/null; then
         --exclude="build" \
         --exclude="app/build" \
         --exclude="local.properties" \
+        --exclude="/dictionaries" --exclude="*.jks" --exclude="*.keystore" \
         --exclude="_archive.keep.ignore" \
         --exclude=".git" \
         --exclude="materials/source_code_py" \
@@ -37,6 +38,7 @@ else
         --exclude=./.gradle --exclude=./.idea --exclude=./build --exclude=./app/build \
         --exclude=./local.properties --exclude=./_archive.keep.ignore --exclude=./.git \
         --exclude=./materials/source_code_py.zip \
+        --exclude=./dictionaries --exclude='*.jks' --exclude='*.keystore' \
         -cf - . | tar -C "$TARGET_DIR" -xf -
 fi
 

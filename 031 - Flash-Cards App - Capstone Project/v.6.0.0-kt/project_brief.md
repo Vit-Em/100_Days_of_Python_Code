@@ -1,7 +1,7 @@
 # Project Brief: Flash Cards Mobile (Kotlin)
 
 **Type:** native Android app (Kotlin, Jetpack Compose, Material 3)
-**Version:** 6.0.0 (versionCode 600) · predecessor: v.0.5.0 – v.1.0.0 (Python / KivyMD)
+**Version:** 6.0.0 (versionCode 601) · predecessor: v.0.5.0 – v.1.0.0 (Python / KivyMD)
 **Status (30 Nov 2026):** feature complete, phone-tested (Xiaomi Mi 9T Pro); Play Store preparation in progress
 
 ## 1. Summary
@@ -15,14 +15,15 @@ screen shows daily learning by language. UI in English, German and Russian, Day 
 - No permissions, no network, R8-minified release; native DataStore libs 16 KB aligned
 
 ## 3. Data
-| | Words | Packs (500) |
+| | Cards | Packs (500) |
 |---|---:|---:|
-| German → Russian | 4,460 | 9 |
-| British English → Russian | 5,129 | 11 |
-| American English → Russian | 144,219 | 289 |
+| German → Russian | 6,835 | 14 |
+| British English → Russian | 7,241 | 15 |
+| American English → Russian | 144,571 | 290 |
 
-- Sources `app/src/dictionaries/*.csv` (sorted by frequency); the Gradle task `splitDictionaries` builds
-  500-word parts (`assets dict/<name>/NNN.tsv`).
+- Sources `app/src/dictionaries/chunks/` (5 columns per year, rarest first); the Gradle task `splitDictionaries`
+  builds 500-card packs, most popular first, without identical duplicates.
+- Cards show the part of speech on both sides; `*` marks a word with several cards.
 - Memory: per active dictionary only previous | current | next pack (max 1,500 words). The next pack opens after
   301 answered words of the current one; unknown words of the previous pack keep coming back.
 - Progress index (`files/progress.tsv` on the phone): pack per dictionary, weight + seen count per answered word,
@@ -36,7 +37,7 @@ button · progress screen (stacked bars, score types, language chips, 7/30/all d
 EN/DE/RU instant switch · Day/Night · adaptive launcher icon · splash.
 
 ## 5. Quality
-- Unit tests: dictionary parts, sliding window, progress index, date ranges (9 tests)
+- Unit tests: dictionary parts, sliding window, progress index, date ranges (10 tests)
 - Performance: audit Nov 2026 — packs instead of whole dictionaries, no per-swipe list scans, part-wise redraws
 
 ## 6. Release

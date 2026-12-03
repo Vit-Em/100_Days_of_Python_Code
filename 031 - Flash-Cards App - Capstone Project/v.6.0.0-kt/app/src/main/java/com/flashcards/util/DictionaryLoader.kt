@@ -13,6 +13,11 @@ import java.io.IOException
  */
 class DictionaryLoader(private val context: Context) {
 
+    /** Fingerprint of the packaged dictionaries, written by the build. */
+    suspend fun version(): String = withContext(Dispatchers.IO) {
+        context.assets.open("dict/version.txt").bufferedReader().use { it.readText().trim() }
+    }
+
     suspend fun partCount(dir: String): Int = withContext(Dispatchers.IO) {
         context.assets.list(dir)?.size ?: 0
     }
@@ -29,9 +34,10 @@ class DictionaryLoader(private val context: Context) {
     }
 }
 
-/** Lines "word<TAB>translation" -> cards with their dictionary-wide index. */
+/** Lines "word<TAB>part<TAB>translation<TAB>part" -> cards with their dictionary-wide index. */
 fun parsePart(lines: Sequence<String>, sourceId: String, part: Int): List<Flashcard> =
     lines.mapIndexedNotNull { i, line ->
-        val tab = line.indexOf('\t')
-        if (tab <= 0) null else Flashcard(line.substring(0, tab), line.substring(tab + 1), sourceId, part * Constants.PART_SIZE + i)
+        val f = line.split('\t')
+        if (f.size != 4 || f[0].isEmpty()) null
+        else Flashcard(f[0], f[2], sourceId, part * Constants.PART_SIZE + i, wordPart = f[1], defPart = f[3])
     }.toList()

@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -5,9 +7,12 @@ plugins {
 }
 
 /**
- * Splits every dictionary CSV in src/dictionaries (rows sorted by frequency) into parts of
- * PART_SIZE words: assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
- * The app loads only 3 parts per dictionary at a time (see DeckWindow).
+ * Builds the app's card packs from the source chunks src/dictionaries/chunks/<name>/NNN.tsv.
+ * Source lines: no header, tab separated, 5 columns per year (Weight, Word_1, Part_1, Word_2, Part_2);
+ * 000 holds the rarest words, the highest number the most popular ones.
+ * Output: assets dict/<name>/000.tsv (most popular) ... with PART_SIZE lines "word<TAB>part<TAB>translation<TAB>part".
+ * Identical cards of different years appear once; a word with several different cards gets a '*'.
+ * The weight only defines the source order, so equal weights never merge different words.
  */
 abstract class SplitDictionariesTask : DefaultTask() {
     @get:InputDirectory
@@ -20,44 +25,36 @@ abstract class SplitDictionariesTask : DefaultTask() {
     @TaskAction
     fun split() {
         val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
-        sourceDir.get().asFile.listFiles { f -> f.extension == "csv" }!!.sorted().forEach { csv ->
-            val lines = csv.readLines(Charsets.UTF_8)
-            val header = fields(lines.first())
-            val w1 = header.indexOf("Word_1")
-            val w2 = header.indexOf("Word_2")
-            require(w1 >= 0 && w2 >= 0) { "${csv.name}: needs Word_1 and Word_2 columns" }
-            val rows = lines.drop(1).map(::fields)
-                .filter { it.size == header.size && it[w1].isNotBlank() && it[w2].isNotBlank() }
-                .map { "${clean(it[w1])}\t${clean(it[w2])}" }
-            val dir = File(out, "dict/${csv.nameWithoutExtension}").apply { mkdirs() }
-            rows.chunked(PART_SIZE).forEachIndexed { part, chunk ->
-                File(dir, "%03d.tsv".format(part)).writeText(chunk.joinToString("\n"), Charsets.UTF_8)
+        val version = MessageDigest.getInstance("SHA-256")
+        val dirs = sourceDir.get().asFile.listFiles { f -> f.isDirectory }.orEmpty().sorted()
+        require(dirs.isNotEmpty()) { "No dictionary chunks in ${sourceDir.get().asFile}" }
+        dirs.forEach { source ->
+            val cards = LinkedHashSet<List<String>>() // word, part, translation, part
+            source.listFiles { f -> f.extension == "tsv" }!!.sortedDescending().forEach { chunk ->
+                chunk.readLines(Charsets.UTF_8).asReversed().filter { it.isNotBlank() }.forEach { line ->
+                    val columns = line.split('\t').map { it.trim() }
+                    require(columns.size % 5 == 0) { "${source.name}/${chunk.name}: ${columns.size} columns, expected 5 per year" }
+                    columns.chunked(5).filter { it[1].isNotEmpty() && it[3].isNotEmpty() }
+                        .forEach { cards.add(it.subList(1, 5)) }
+                }
             }
-            logger.lifecycle("Dictionary ${csv.name}: ${rows.size} words -> ${(rows.size + PART_SIZE - 1) / PART_SIZE} parts")
-        }
-    }
-
-    /** One CSV line; supports "quoted, fields" and "" escapes. */
-    private fun fields(line: String): List<String> {
-        val result = mutableListOf<String>()
-        val sb = StringBuilder()
-        var inQuotes = false
-        var i = 0
-        while (i < line.length) {
-            val c = line[i]
-            when {
-                c == '"' && inQuotes && i + 1 < line.length && line[i + 1] == '"' -> { sb.append('"'); i++ }
-                c == '"' -> inQuotes = !inQuotes
-                c == ',' && !inQuotes -> { result.add(sb.toString().trim()); sb.clear() }
-                else -> sb.append(c)
+            require(cards.isNotEmpty()) { "${source.name}: no cards" }
+            val perWord = cards.groupingBy { it[0] }.eachCount()
+            val lines = cards.map { (word, part, translation, translationPart) ->
+                val mark = if (perWord.getValue(word) > 1) "*" else ""
+                "$word$mark\t$part\t$translation\t$translationPart"
             }
-            i++
+            val dir = File(out, "dict/${source.name}").apply { mkdirs() }
+            lines.chunked(PART_SIZE).forEachIndexed { part, pack ->
+                val text = pack.joinToString("\n")
+                version.update(text.toByteArray())
+                File(dir, "%03d.tsv".format(part)).writeText(text, Charsets.UTF_8)
+            }
+            logger.lifecycle("Dictionary ${source.name}: ${lines.size} cards -> ${(lines.size + PART_SIZE - 1) / PART_SIZE} packs, ${lines.count { "*\t" in it }} marked *")
         }
-        result.add(sb.toString().trim())
-        return result
+        // Changes whenever the dictionaries change; the app then drops word positions saved for the old ones.
+        File(out, "dict/version.txt").writeText(version.digest().joinToString("") { "%02x".format(it) })
     }
-
-    private fun clean(s: String) = s.replace('\t', ' ').replace('\n', ' ').trim()
 
     companion object {
         const val PART_SIZE = 500 // keep in sync with Constants.PART_SIZE in the app
@@ -65,7 +62,7 @@ abstract class SplitDictionariesTask : DefaultTask() {
 }
 
 val splitDictionaries = tasks.register<SplitDictionariesTask>("splitDictionaries") {
-    sourceDir.set(layout.projectDirectory.dir("src/dictionaries"))
+    sourceDir.set(layout.projectDirectory.dir("src/dictionaries/chunks"))
 }
 
 androidComponents {
@@ -82,7 +79,7 @@ android {
         applicationId = "com.flashcards.mobile"
         minSdk = 24
         targetSdk = 36
-        versionCode = 600 // raise with every Play upload
+        versionCode = 601 // raise with every Play upload
         versionName = "6.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

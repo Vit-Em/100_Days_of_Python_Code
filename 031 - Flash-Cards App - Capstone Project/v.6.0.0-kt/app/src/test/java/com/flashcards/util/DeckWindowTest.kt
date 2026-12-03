@@ -15,8 +15,9 @@ class DeckWindowTest {
 
     @Test
     fun `tsv part gets dictionary-wide indexes, malformed lines skipped`() {
-        val cards = parsePart(sequenceOf("Ich\tя", "broken", "ist\tявляется"), "German", part = 2)
-        assertEquals(listOf("Ich", "ist"), cards.map { it.word })
+        val cards = parsePart(sequenceOf("Ich\tPronomen\tя\tместоимение", "broken", "ist*\tVerb\tявляется\tглагол"), "German", part = 2)
+        assertEquals(listOf("Verb", "глагол"), listOf(cards[1].wordPart, cards[1].defPart))
+        assertEquals(listOf("Ich", "ist*"), cards.map { it.word })
         assertEquals(listOf(1000, 1002), cards.map { it.index }) // line numbers keep the index stable
         assertEquals("я", cards[0].def)
     }
@@ -56,6 +57,24 @@ class DeckWindowTest {
         val deck = DeckWindow("German", partCount = 9, start = 8)
         assertFalse(deck.shouldAdvance(Constants.PART_SIZE))
         assertEquals(listOf(7, 8), deck.wantedParts())
+    }
+
+    @Test
+    fun `new dictionaries drop saved positions but keep the daily log`() {
+        val store = ProgressStore(java.io.File("unused"))
+        store.useDictionaries("v1")
+        store.setPart("German", 3)
+        store.record("German", 5, 1.2)
+        store.recordDay("2026-12-03", "German", known = true, mastered = false)
+
+        val copy = ProgressStore(java.io.File("unused"))
+        copy.parse(store.serialize())
+        copy.useDictionaries("v1")
+        assertEquals(3, copy.part("German"))
+        copy.useDictionaries("v2")
+        assertEquals(0, copy.part("German"))
+        assertNull(copy.word("German", 5))
+        assertEquals(1, copy.day("2026-12-03", "German")!!.known)
     }
 
     @Test

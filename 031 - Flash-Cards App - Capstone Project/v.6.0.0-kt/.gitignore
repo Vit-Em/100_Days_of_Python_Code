@@ -11,6 +11,14 @@ build/
 # Local Environment (MUST NOT BE COMMITTED)
 local.properties
 
+# Signing keys (MUST NOT BE COMMITTED)
+*.jks
+*.keystore
+keystore.properties
+
+# Convenience link to the source files outside the project
+/dictionaries
+
 # Android Specific
 captures/
 .externalNativeBuild

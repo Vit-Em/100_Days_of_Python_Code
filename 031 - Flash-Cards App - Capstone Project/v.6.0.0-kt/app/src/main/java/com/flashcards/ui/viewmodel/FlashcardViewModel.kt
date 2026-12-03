@@ -75,7 +75,10 @@ class FlashcardViewModel(
             settingsRepository.userPreferencesFlow.collect { prefs ->
                 val old = _userPreferences.value
                 val first = !_isReady.value
-                if (first && prefs.saveProgress) withContext(Dispatchers.IO) { progress.readFile() }
+                if (first) {
+                    if (prefs.saveProgress) withContext(Dispatchers.IO) { progress.readFile() }
+                    progress.useDictionaries(dictionaryLoader.version())
+                }
 
                 // Language first: UI reading strings recomposes on the prefs change below.
                 localizationManager.loadLanguage(prefs.language)
