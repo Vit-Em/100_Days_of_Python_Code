@@ -107,6 +107,9 @@ fun settingsDrawerContent(
                     settingItem(loc.getString("weighted_selection"), userPreferences.weightedRandom) {
                         viewModel.updateWeightedRandom(it)
                     }
+                    settingItem(loc.getString("challenge_timer"), userPreferences.challengeTimer) {
+                        viewModel.updateChallengeTimer(it)
+                    }
                     settingItem(loc.getString("auto_flip"), userPreferences.autoFlip) {
                         viewModel.updateAutoFlip(it)
                     }

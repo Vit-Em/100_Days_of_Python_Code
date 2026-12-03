@@ -28,6 +28,11 @@ object Constants {
     const val WEIGHT_INCREASE_FACTOR = 1.2
     const val REACTION_TIME_THRESHOLD_SEC = 60
 
-    /** A word counts as "mastered" when its weight drops to this (~3 net "known" answers: 0.8^3 = 0.512). */
-    const val MASTERED_WEIGHT = 0.52
+    /** A word counts as "mastered" when its weight drops to this (2 net "known" answers: 0.8^2 = 0.64). */
+    const val MASTERED_WEIGHT = 0.65
+
+    // --- CHALLENGE TIMER: about twice the user's mean reaction time ---
+    const val TIMER_MIN_SEC = 3.0
+    const val TIMER_MAX_SEC = 10.0
+    const val TIMER_DEFAULT_SEC = 6.0 // before the first answer
 }

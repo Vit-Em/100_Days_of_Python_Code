@@ -35,6 +35,8 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
 - **Progress screen** (tap the footer): stacked bars per day by language, *Known answers* or
   *Mastered words*, 7 days / 30 days / all, language filter chips.
 - **Share screenshots** with friends via the Android share sheet.
+- **Motivation:** up to 50 answered words per session come back 3 times; a ring fills around the badge, tap it
+  for the collection of all 101 badges; a time bar shows Auto Card Flip or the optional challenge timer.
 - **UI in English, Deutsch, Русский** (switchable in the app; the launcher name follows the phone language),
   **Day / Night mode**, auto card flip, *Save learning progress* switch.
 
@@ -185,6 +187,9 @@ Funktioniert komplett offline: keine Internetberechtigung, keine Konten, keine W
 - **Fortschritt** (Fußzeile antippen): gestapelte Balken pro Tag und Sprache, *Gewusste Antworten* oder
   *Gelernte Wörter*, 7 Tage / 30 Tage / alle, Sprachfilter.
 - **Screenshots teilen** mit Freunden über das Android-Teilen-Menü.
+- **Motivation:** bis zu 50 beantwortete Wörter pro Sitzung kommen 3-mal wieder; um das Abzeichen füllt sich ein
+  Ring, Antippen öffnet die Sammlung aller 101 Abzeichen; ein Zeitbalken zeigt Auto-Umdrehen oder die
+  Zeit-Herausforderung.
 - **Oberfläche auf English, Deutsch, Русский** (in der App umschaltbar; der App-Name folgt der Gerätesprache),
   **Tag-/Nachtmodus**, automatisches Umdrehen, Schalter *Lernfortschritt speichern*.
 
@@ -305,6 +310,8 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 - **Экран прогресса** (коснитесь нижней панели): столбцы по дням с разбивкой по языкам, *Знакомые ответы* или
   *Выученные слова*, 7 дней / 30 дней / всё время, фильтр по языкам.
 - **Скриншоты** можно отправить друзьям через меню Android «Поделиться».
+- **Мотивация:** до 50 отвеченных слов за сессию возвращаются 3 раза; вокруг значка заполняется кольцо, касание
+  открывает коллекцию всех 101 значка; полоса времени показывает автопереворот или таймер-вызов.
 - **Интерфейс на English, Deutsch, Русский** (переключается в приложении; название на экране телефона следует
   языку системы), **дневной / ночной режим**, автопереворот карточек, переключатель *Сохранять прогресс*.
 

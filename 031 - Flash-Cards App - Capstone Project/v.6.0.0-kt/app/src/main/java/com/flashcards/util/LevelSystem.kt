@@ -7,6 +7,7 @@ class LevelSystem(private val context: Context) {
 
     companion object {
         const val MAX_LEVEL = 100
+        const val POINTS_PER_LEVEL = 10
     }
 
     /** Indexed once at start: level -> its JSON entry and its tier entry (direct lookup, no search). */
@@ -36,13 +37,13 @@ class LevelSystem(private val context: Context) {
     }
 
     fun calculateLevel(knownCount: Int): Int {
-        return (knownCount / 10).coerceAtMost(MAX_LEVEL)
+        return (knownCount / POINTS_PER_LEVEL).coerceAtMost(MAX_LEVEL)
     }
 
     fun calculatePointsToNextLevel(knownCount: Int): Int {
         val currentLevel = calculateLevel(knownCount)
         if (currentLevel >= MAX_LEVEL) return 0
-        val nextLevelPoints = (currentLevel + 1) * 10
+        val nextLevelPoints = (currentLevel + 1) * POINTS_PER_LEVEL
         return nextLevelPoints - knownCount
     }
 

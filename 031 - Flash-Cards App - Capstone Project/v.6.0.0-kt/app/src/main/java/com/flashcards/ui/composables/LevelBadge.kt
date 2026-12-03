@@ -3,6 +3,18 @@ package com.flashcards.ui.composables
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import com.flashcards.ui.MainColorDark
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
@@ -34,6 +46,7 @@ fun levelBadge(
     levelSystem: LevelSystem,
     loc: LocalizationManager,
     language: String,
+    onClick: () -> Unit,
 ) {
     val level = levelSystem.calculateLevel(knownCount)
     // Starts at the real level: the app only composes after settings are loaded, so no false flip on launch.
@@ -63,14 +76,41 @@ fun levelBadge(
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Image(
-            painter = painterResource(BADGES[displayedLevel]),
-            contentDescription = levelTitle,
+        // Ring = progress towards the next badge, one segment per point; tap opens the collection.
+        val level10 = LevelSystem.POINTS_PER_LEVEL
+        val filled = if (level == LevelSystem.MAX_LEVEL) level10 else knownCount % level10
+        val track = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.15f)
+        Box(
+            contentAlignment = Alignment.Center,
             modifier = Modifier
-                .height(150.dp)
-                .aspectRatio(512f / 600f)
-                .graphicsLayer { rotationY = animatedRotation },
-        )
+                .size(172.dp)
+                .clickable(onClickLabel = loc.getString("collection_title"), role = Role.Button, onClick = onClick)
+                .semantics { stateDescription = pointsText }
+                .drawBehind {
+                    val stroke = 6.dp.toPx()
+                    val sweep = 360f / level10
+                    repeat(level10) { i ->
+                        drawArc(
+                            color = if (i < filled) ringColor(filled) else track,
+                            startAngle = -90f + i * sweep + 2f,
+                            sweepAngle = sweep - 4f,
+                            useCenter = false,
+                            topLeft = Offset(stroke / 2, stroke / 2),
+                            size = Size(size.width - stroke, size.height - stroke),
+                            style = Stroke(stroke),
+                        )
+                    }
+                },
+        ) {
+            Image(
+                painter = painterResource(BADGES[displayedLevel]),
+                contentDescription = levelTitle,
+                modifier = Modifier
+                    .height(140.dp)
+                    .aspectRatio(512f / 600f)
+                    .graphicsLayer { rotationY = animatedRotation },
+            )
+        }
 
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 8.dp)) {
             if (tierTitle.isNotEmpty()) {
@@ -80,13 +120,15 @@ fun levelBadge(
             if (language != "en") {
                 Text(text = levelTitle, fontSize = 16.sp, textAlign = TextAlign.Center)
             }
-            Text(text = pointsText, fontSize = 16.sp, textAlign = TextAlign.Center)
         }
     }
 }
 
+/** The last two segments before the next badge turn amber. */
+private fun ringColor(filled: Int) = if (filled >= LevelSystem.POINTS_PER_LEVEL - 2) TimeAmber else MainColorDark
+
 /** Badge artwork per level; index == level (0..100). Source: materials/img_assets/Badges. */
-private val BADGES = intArrayOf(
+internal val BADGES = intArrayOf(
     R.drawable.badge_000_tabula_rasa, R.drawable.badge_001_silent_observer, R.drawable.badge_002_babbler,
     R.drawable.badge_003_sound_mimic, R.drawable.badge_004_parrot, R.drawable.badge_005_word_spotter,
     R.drawable.badge_006_syllable_shaper, R.drawable.badge_007_listener, R.drawable.badge_008_repeater,

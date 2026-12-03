@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.flashcards.data.repository.SettingsRepository
 import com.flashcards.ui.composables.appScaffold
+import com.flashcards.ui.composables.collectionScreen
 import com.flashcards.ui.composables.settingsDrawerContent
 import com.flashcards.ui.composables.statsScreen
 import com.flashcards.ui.flashcardsMobileTheme
@@ -93,6 +94,7 @@ fun flashcardApp(
     val scope = rememberCoroutineScope()
     var isHelpMode by rememberSaveable { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) }
+    var showCollection by rememberSaveable { mutableStateOf(false) }
 
     Box {
         // RTL wrapper makes the drawer slide in from the right edge (January notes item 4).
@@ -128,6 +130,7 @@ fun flashcardApp(
                         levelSystem = levelSystem,
                         onOpenDrawer = { scope.launch { drawerState.open() } },
                         onOpenStats = { showStats = true },
+                        onOpenCollection = { showCollection = true },
                     )
                 }
             }
@@ -140,6 +143,13 @@ fun flashcardApp(
             exit = slideOutVertically { it },
         ) {
             statsScreen(viewModel, levelSystem, onClose = { showStats = false })
+        }
+        AnimatedVisibility(
+            visible = showCollection,
+            enter = slideInVertically { it },
+            exit = slideOutVertically { it },
+        ) {
+            collectionScreen(viewModel, levelSystem, onClose = { showCollection = false })
         }
     }
 }

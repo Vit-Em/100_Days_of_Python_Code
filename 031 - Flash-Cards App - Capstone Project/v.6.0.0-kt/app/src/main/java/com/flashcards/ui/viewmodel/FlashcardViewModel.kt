@@ -12,6 +12,7 @@ import com.flashcards.util.DictionaryLoader
 import com.flashcards.util.LevelSystem
 import com.flashcards.util.LocalizationManager
 import com.flashcards.util.ProgressStore
+import com.flashcards.util.WordRound
 import com.flashcards.util.dayKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -20,6 +21,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
@@ -38,6 +41,11 @@ class FlashcardViewModel(
 
     /** Cards that can be drawn; rebuilt only when a window or the active dictionaries change. */
     private var candidates: List<Flashcard> = emptyList()
+    private val round = WordRound()
+
+    /** Counts drawn cards, so the timer restarts even if the same card comes twice. */
+    private val _cardSerial = MutableStateFlow(0)
+    val cardSerial: StateFlow<Int> = _cardSerial.asStateFlow()
 
     private val _currentCard = MutableStateFlow<Flashcard?>(null)
     val currentCard: StateFlow<Flashcard?> = _currentCard.asStateFlow()
@@ -130,6 +138,7 @@ class FlashcardViewModel(
 
     private fun deactivate(dict: String) {
         decks.remove(dict) // frees its 1500 words
+        round.removeDictionary(dict)
         rebuildCandidates()
         if (_currentCard.value?.sourceId == dict) nextCard()
     }
@@ -163,9 +172,10 @@ class FlashcardViewModel(
         autoFlipJob?.cancel()
         if (enabled) {
             autoFlipJob = viewModelScope.launch {
-                while (true) {
+                // Restarts with every new card or flip, so the time bar and the flip stay in step.
+                combine(_cardSerial, _isFlipped, ::Pair).collectLatest { (_, flipped) ->
                     delay(rate * 1000L)
-                    if (_isFlipped.value) nextCard() else toggleFlip()
+                    if (flipped) nextCard() else toggleFlip()
                 }
             }
         }
@@ -178,6 +188,7 @@ class FlashcardViewModel(
     }
     fun updateWeightedRandom(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateWeightedRandom(enabled) }
     fun updateTheme(theme: String) = viewModelScope.launch { settingsRepository.updateTheme(theme) }
+    fun updateChallengeTimer(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateChallengeTimer(enabled) }
     fun updateSaveProgress(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateSaveProgress(enabled) }
     fun updateLanguage(language: String) {
         localizationManager.loadLanguage(language)
@@ -192,13 +203,21 @@ class FlashcardViewModel(
             _currentCard.value = null
             return
         }
-        _currentCard.value = if (_userPreferences.value.weightedRandom) {
+        val repeat = round.nextRepeat(_currentCard.value)
+        _currentCard.value = repeat ?: if (_userPreferences.value.weightedRandom) {
             var r = Random.nextDouble() * pool.sumOf { it.weight }
             pool.firstOrNull { r -= it.weight; r <= 0 } ?: pool.random()
         } else {
             pool.random()
         }
         cardLoadTime = System.currentTimeMillis()
+        _cardSerial.value++
+    }
+
+    /** Time for the current card in training: about twice the mean reaction time. */
+    fun challengeSeconds(): Double {
+        val mrt = _stats.value.mrt
+        return if (mrt > 0) (2 * mrt).coerceIn(Constants.TIMER_MIN_SEC, Constants.TIMER_MAX_SEC) else Constants.TIMER_DEFAULT_SEC
     }
 
     /** Swipe result: scores the shown card itself (no search), records progress, shows the next card. */
@@ -230,6 +249,7 @@ class FlashcardViewModel(
             if (firstAnswer) deck.countFirstAnswer(card)
             if (deck.shouldAdvance()) advance(deck)
         }
+        round.answer(card, isKnown)
         saveSoon()
         nextCard()
     }

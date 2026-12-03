@@ -49,6 +49,7 @@ fun appScaffold(
     levelSystem: LevelSystem,
     onOpenDrawer: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenCollection: () -> Unit,
 ) {
     Scaffold(
         topBar = { topBar(viewModel, onOpenDrawer) },
@@ -69,7 +70,7 @@ fun appScaffold(
                     .fillMaxWidth()
                     .padding(top = 12.dp, bottom = 32.dp),
             )
-            badgeArea(viewModel, levelSystem)
+            badgeArea(viewModel, levelSystem, onOpenCollection)
         }
     }
 }
@@ -146,7 +147,7 @@ private fun cardArea(viewModel: FlashcardViewModel, modifier: Modifier) {
 
 /** Dynamic part: redraws when the known-count (points/level) or the language changes. */
 @Composable
-private fun badgeArea(viewModel: FlashcardViewModel, levelSystem: LevelSystem) {
+private fun badgeArea(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onOpenCollection: () -> Unit) {
     val prefs = viewModel.userPreferences.collectAsState()
     val knownCount by remember { derivedStateOf { prefs.value.totalKnownCount } }
     val language by remember { derivedStateOf { prefs.value.language } }
@@ -157,6 +158,6 @@ private fun badgeArea(viewModel: FlashcardViewModel, levelSystem: LevelSystem) {
             .padding(top = 16.dp, bottom = 32.dp),
         contentAlignment = Alignment.TopCenter,
     ) {
-        levelBadge(knownCount, levelSystem, viewModel.localizationManager, language)
+        levelBadge(knownCount, levelSystem, viewModel.localizationManager, language, onOpenCollection)
     }
 }

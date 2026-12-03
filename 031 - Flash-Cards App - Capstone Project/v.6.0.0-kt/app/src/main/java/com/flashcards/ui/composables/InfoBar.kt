@@ -64,6 +64,8 @@ fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
     val scope = rememberCoroutineScope()
 
     Surface(modifier = Modifier.fillMaxWidth(), color = FooterColor) {
+        Column {
+        timeBar(viewModel)
         Row(
             modifier = Modifier
                 .navigationBarsPadding() // dark footer continues behind the navigation bar
@@ -107,6 +109,7 @@ fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
                     modifier = Modifier.width(44.dp),
                 )
             }
+        }
         }
     }
 }
