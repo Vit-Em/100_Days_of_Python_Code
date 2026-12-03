@@ -29,9 +29,13 @@ class DictionaryLoader(private val context: Context) {
     }
 }
 
-/** Lines "word<TAB>translation" -> cards with their dictionary-wide index. */
+/**
+ * Table rows (tab separated: Weight, Word_1, Part_1, Word_2, Part_2, further tables) -> cards with their
+ * dictionary-wide index. Only Word_1 and Word_2 are kept in memory.
+ */
 fun parsePart(lines: Sequence<String>, sourceId: String, part: Int): List<Flashcard> =
     lines.mapIndexedNotNull { i, line ->
-        val tab = line.indexOf('\t')
-        if (tab <= 0) null else Flashcard(line.substring(0, tab), line.substring(tab + 1), sourceId, part * Constants.PART_SIZE + i)
+        val f = line.split('\t', limit = 5)
+        if (f.size < 4 || f[1].isEmpty() || f[3].isEmpty()) null
+        else Flashcard(f[1], f[3], sourceId, part * Constants.PART_SIZE + i)
     }.toList()

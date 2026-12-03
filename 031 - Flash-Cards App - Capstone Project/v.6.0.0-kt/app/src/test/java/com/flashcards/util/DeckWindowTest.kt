@@ -15,7 +15,7 @@ class DeckWindowTest {
 
     @Test
     fun `tsv part gets dictionary-wide indexes, malformed lines skipped`() {
-        val cards = parsePart(sequenceOf("Ich\tя", "broken", "ist\tявляется"), "German", part = 2)
+        val cards = parsePart(sequenceOf("1\tIch\tp\tя\tp\t9\tdie\tp\tта\tp", "broken", "2\tist\tp\tявляется\tp\t\t\t\t\t"), "German", part = 2)
         assertEquals(listOf("Ich", "ist"), cards.map { it.word })
         assertEquals(listOf(1000, 1002), cards.map { it.index }) // line numbers keep the index stable
         assertEquals("я", cards[0].def)

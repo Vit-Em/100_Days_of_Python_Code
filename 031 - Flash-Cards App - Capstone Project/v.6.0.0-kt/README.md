@@ -70,7 +70,8 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 - **Chunks (500 entries):** numbered from the top of the file: `000` = rarest words, highest number = most popular
   (may be partly filled). The app starts at the highest number, moves down and keeps 3 chunks (max 1,500 words) per
   dictionary in memory, which keeps it fast.
-- **Snapshot:** `dictionaries/chunks/<dictionary>/NNN.tsv` holds the current chunks for reference and updates. The build does not
+- **Snapshot:** `dictionaries/chunks/<dictionary>/NNN.tsv` holds the current chunks (slices of the table without the header, all columns,
+  tab separated) for reference and updates. The build does not
   read it; it generates its own chunks from the CSVs, so refresh the snapshot after changing a dictionary.
 - **Hot updates with more popular words:** append them at the bottom (highest weights). They fill the last chunk and
   open new numbers; older chunks and saved progress stay valid. Inserting rows elsewhere shifts the numbering.
@@ -105,7 +106,7 @@ APKs are written to `app/build/outputs/apk/<buildType>/`.
 app/src/dictionaries/*.csv          source dictionaries (Weight, Word_1, Part_1, Word_2, Part_2), lowest weight first
         │  Gradle task splitDictionaries (app/build.gradle.kts)
         ▼
-assets dict/<name>/000.tsv …        500-word parts, "word<TAB>translation", generated at build time
+assets dict/<name>/000.tsv …        500-row table slices (all columns), generated at build time
         │  DictionaryLoader
         ▼
 DeckWindow                          previous | current | next part per active dictionary
@@ -221,7 +222,7 @@ Die APKs liegen in `app/build/outputs/apk/<buildType>/`.
 app/src/dictionaries/*.csv          Quell-Wörterbücher (Weight, Word_1, Part_1, Word_2, Part_2), niedrigstes Gewicht zuerst
         │  Gradle-Task splitDictionaries (app/build.gradle.kts)
         ▼
-assets dict/<name>/000.tsv …        Teile à 500 Wörter, "Wort<TAB>Übersetzung", beim Build erzeugt
+assets dict/<name>/000.tsv …        Tabellenteile à 500 Zeilen (alle Spalten), beim Build erzeugt
         │  DictionaryLoader
         ▼
 DeckWindow                          voriges | aktuelles | nächstes Paket pro aktivem Wörterbuch
@@ -338,7 +339,7 @@ APK-файлы сохраняются в `app/build/outputs/apk/<buildType>/`.
 app/src/dictionaries/*.csv          исходные словари (Weight, Word_1, Part_1, Word_2, Part_2), по возрастанию веса
         │  Gradle-задача splitDictionaries (app/build.gradle.kts)
         ▼
-assets dict/<name>/000.tsv …        части по 500 слов, "слово<TAB>перевод", создаются при сборке
+assets dict/<name>/000.tsv …        части таблицы по 500 строк (все столбцы), создаются при сборке
         │  DictionaryLoader
         ▼
 DeckWindow                          предыдущий | текущий | следующий пакет для каждого активного словаря
