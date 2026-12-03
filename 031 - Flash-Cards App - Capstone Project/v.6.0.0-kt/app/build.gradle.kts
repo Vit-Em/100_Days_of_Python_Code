@@ -5,16 +5,9 @@ plugins {
 }
 
 /**
- * Splits every dictionary CSV in src/dictionaries into numbered chunks of PART_SIZE words:
- * assets dict/<csv name>/000.tsv, 001.tsv, ... Each chunk is a slice of the table without the header row:
- * every column of every table, tab separated. The app reads all of them (see parsePart).
- *
- * Note for developers: the CSVs are sorted by weight, lowest first, and chunks are numbered from the top of the file.
- * So 000 holds the rarest words, the highest number the most popular ones (it may hold fewer than PART_SIZE).
- * The app starts with the highest number and moves down, keeping 3 chunks (max 1500 words) per dictionary in memory.
- * This is meant to ease updates with additional popular words: rows appended at the bottom fill the last chunk and
- * open new numbers, existing chunks and saved progress (word index = chunk * PART_SIZE + line) stay valid.
- * Rows inserted anywhere else shift all following words and invalidate saved progress.
+ * Splits every dictionary CSV in src/dictionaries (rows sorted by frequency) into parts of
+ * PART_SIZE words: assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
+ * The app loads only 3 parts per dictionary at a time (see DeckWindow).
  */
 abstract class SplitDictionariesTask : DefaultTask() {
     @get:InputDirectory
@@ -32,10 +25,10 @@ abstract class SplitDictionariesTask : DefaultTask() {
             val header = fields(lines.first())
             val w1 = header.indexOf("Word_1")
             val w2 = header.indexOf("Word_2")
-            require(w1 == 1 && w2 == 3) { "${csv.name}: must start with Weight,Word_1,Part_1,Word_2" } // see parsePart
+            require(w1 >= 0 && w2 >= 0) { "${csv.name}: needs Word_1 and Word_2 columns" }
             val rows = lines.drop(1).map(::fields)
                 .filter { it.size == header.size && it[w1].isNotBlank() && it[w2].isNotBlank() }
-                .map { row -> row.joinToString("\t", transform = ::clean) }
+                .map { "${clean(it[w1])}\t${clean(it[w2])}" }
             val dir = File(out, "dict/${csv.nameWithoutExtension}").apply { mkdirs() }
             rows.chunked(PART_SIZE).forEachIndexed { part, chunk ->
                 File(dir, "%03d.tsv".format(part)).writeText(chunk.joinToString("\n"), Charsets.UTF_8)

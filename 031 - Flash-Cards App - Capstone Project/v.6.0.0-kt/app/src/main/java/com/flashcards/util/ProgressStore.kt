@@ -6,7 +6,6 @@ import java.io.File
  * The dynamic index of learning progress for all dictionaries ("Save learning progress").
  * Per dictionary: the current part; per answered word: its weight and how often it was seen.
  * Stored on the phone in the app's private files as lines:
- *   V<TAB>2                                       first line: parts are numbered rarest first
  *   P<TAB>dict<TAB>part
  *   W<TAB>dict<TAB>index<TAB>weight<TAB>seen
  *   D<TAB>yyyy-MM-dd<TAB>dict<TAB>known<TAB>unknown<TAB>mastered   (daily log for the progress chart)
@@ -17,10 +16,6 @@ class ProgressStore(private val file: File) {
     class WordState(var weight: Double, var seen: Int)
 
     class DayScore(var known: Int = 0, var unknown: Int = 0, var mastered: Int = 0)
-
-    private companion object {
-        const val FORMAT = "V\t2"
-    }
 
     private val parts = HashMap<String, Int>()
     private val words = HashMap<String, HashMap<Int, WordState>>()
@@ -36,8 +31,7 @@ class ProgressStore(private val file: File) {
 
     fun firstDay(): String? = if (days.isEmpty()) null else days.firstKey()
 
-    /** Null until the dictionary has moved past its first part. */
-    fun part(dict: String): Int? = parts[dict]
+    fun part(dict: String): Int = parts[dict] ?: 0
 
     fun setPart(dict: String, part: Int) {
         parts[dict] = part
@@ -55,7 +49,6 @@ class ProgressStore(private val file: File) {
         words[dict]?.keys?.count { it / Constants.PART_SIZE == part } ?: 0
 
     fun serialize(): String = buildString {
-        append(FORMAT).append('\n')
         parts.forEach { (dict, part) -> append("P\t").append(dict).append('\t').append(part).append('\n') }
         words.forEach { (dict, map) ->
             map.forEach { (index, s) ->
@@ -76,13 +69,11 @@ class ProgressStore(private val file: File) {
         parts.clear()
         words.clear()
         days.clear()
-        // Part numbers and word indexes of older files count from the other end: keep only their daily log.
-        val sameNumbering = text.lineSequence().firstOrNull() == FORMAT
         text.lineSequence().forEach { line ->
             val f = line.split('\t')
             when {
-                sameNumbering && f.size == 3 && f[0] == "P" -> f[2].toIntOrNull()?.let { parts[f[1]] = it }
-                sameNumbering && f.size == 5 && f[0] == "W" -> {
+                f.size == 3 && f[0] == "P" -> f[2].toIntOrNull()?.let { parts[f[1]] = it }
+                f.size == 5 && f[0] == "W" -> {
                     val index = f[2].toIntOrNull() ?: return@forEach
                     val weight = f[3].toDoubleOrNull() ?: return@forEach
                     val seen = f[4].toIntOrNull() ?: return@forEach
