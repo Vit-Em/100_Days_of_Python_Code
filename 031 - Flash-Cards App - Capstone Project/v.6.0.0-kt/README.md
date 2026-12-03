@@ -66,8 +66,15 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 - **Yearly, for at least 3–5 years:** add the new year's five columns (`…_<year>`) to the right, in the same three files.
 - **Never change existing columns** (cleaned state of 2026-12-03, after the noise removal): no editing or deleting of entries, and no order other than the one below.
 - **Sort order (very important):** every table is sorted by its own weight, lowest at the top, highest at the
-  bottom; blank cells stay at the bottom. `scripts/sort_tables.py` does this; run it after adding a table. The build
-  reverses the rows, so the app still starts with the most frequent words.
+  bottom; blank cells stay at the bottom. `scripts/sort_tables.py` does this; run it after adding a table.
+- **Chunks (500 entries):** numbered from the top of the file: `000` = rarest words, highest number = most popular
+  (may be partly filled). The app starts at the highest number, moves down and keeps 3 chunks (max 1,500 words) per
+  dictionary in memory, which keeps it fast.
+- **Snapshot:** `chunks/<dictionary>/NNN.tsv` holds the current chunks for reference and updates. The build does not
+  read it; it generates its own chunks from the CSVs, so refresh the snapshot after changing a dictionary.
+- **Hot updates with more popular words:** append them at the bottom (highest weights). They fill the last chunk and
+  open new numbers; older chunks and saved progress stay valid. Inserting rows elsewhere shifts the numbering.
+  Not handled yet: a user who has already moved down does not automatically get chunks added above.
 - **The tables are independent:** a row only places them side by side.
 - **No noise in flash cards:** a new table holds only real words with a part of speech and a translation. No
   one-letter junk (English `a` and `I` are real words), fragments or error values such as `#VALUE!`.

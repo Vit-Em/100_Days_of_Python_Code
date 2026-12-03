@@ -5,9 +5,15 @@ plugins {
 }
 
 /**
- * Splits every dictionary CSV in src/dictionaries (rows sorted by weight, lowest first) into parts of
- * PART_SIZE words, most frequent first (the CSV order reversed): assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
- * The app loads only 3 parts per dictionary at a time (see DeckWindow).
+ * Splits every dictionary CSV in src/dictionaries into numbered chunks of PART_SIZE words:
+ * assets dict/<csv name>/000.tsv, 001.tsv, ... with lines "word<TAB>translation".
+ *
+ * Note for developers: the CSVs are sorted by weight, lowest first, and chunks are numbered from the top of the file.
+ * So 000 holds the rarest words, the highest number the most popular ones (it may hold fewer than PART_SIZE).
+ * The app starts with the highest number and moves down, keeping 3 chunks (max 1500 words) per dictionary in memory.
+ * This is meant to ease updates with additional popular words: rows appended at the bottom fill the last chunk and
+ * open new numbers, existing chunks and saved progress (word index = chunk * PART_SIZE + line) stay valid.
+ * Rows inserted anywhere else shift all following words and invalidate saved progress.
  */
 abstract class SplitDictionariesTask : DefaultTask() {
     @get:InputDirectory
@@ -29,7 +35,6 @@ abstract class SplitDictionariesTask : DefaultTask() {
             val rows = lines.drop(1).map(::fields)
                 .filter { it.size == header.size && it[w1].isNotBlank() && it[w2].isNotBlank() }
                 .map { "${clean(it[w1])}\t${clean(it[w2])}" }
-                .asReversed() // the CSVs list the highest weight last; learning starts with it
             val dir = File(out, "dict/${csv.nameWithoutExtension}").apply { mkdirs() }
             rows.chunked(PART_SIZE).forEachIndexed { part, chunk ->
                 File(dir, "%03d.tsv".format(part)).writeText(chunk.joinToString("\n"), Charsets.UTF_8)
