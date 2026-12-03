@@ -19,9 +19,9 @@ Works completely offline: no internet permission, no accounts, no ads, no tracki
 
   | Dictionary | Cards | Packs of 500 |
   |---|---:|---:|
-  | German → Russian | 6,835 | 14 |
+  | German → Russian | 6,834 | 14 |
   | British English → Russian | 7,241 | 15 |
-  | American English → Russian | 144,571 | 290 |
+  | American English → Russian | 144,556 | 290 |
 
 - **Part of speech** under the word on both sides. A `*` after a word means the dictionary has it on several
   cards, with a different translation or part of speech.
@@ -94,7 +94,7 @@ Weight,Word_1,Part_1,Word_2,Part_2 | Weight_2025,Word_1_2025,Part_1_2025,Word_2_
 ### Build
 
 Requirements: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (target) / 24 (min).
-Version 6.0.0, versionCode 601 (raise it with every Play upload).
+Version 6.0.0, versionCode 602 (raise it with every Play upload).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # unit tests
@@ -137,7 +137,7 @@ ProgressStore (files/progress.tsv)  current pack, weight per answered word, dail
 
 ### Tests
 
-10 unit tests in `app/src/test/java/com/flashcards/util/`: dictionary parts, sliding window, progress index,
+13 unit tests in `app/src/test/java/com/flashcards/util/`: dictionary parts, sliding window, progress index,
 date ranges for the progress chart.
 
 ### Project files
@@ -171,9 +171,9 @@ Funktioniert komplett offline: keine Internetberechtigung, keine Konten, keine W
 
   | Wörterbuch | Karten | Pakete à 500 |
   |---|---:|---:|
-  | Deutsch → Russisch | 6.835 | 14 |
+  | Deutsch → Russisch | 6.834 | 14 |
   | Britisches Englisch → Russisch | 7.241 | 15 |
-  | Amerikanisches Englisch → Russisch | 144.571 | 290 |
+  | Amerikanisches Englisch → Russisch | 144.556 | 290 |
 
 - **Wortart** unter dem Wort, auf beiden Seiten. Ein `*` hinter einem Wort bedeutet: Das Wörterbuch führt es auf
   mehreren Karten, mit anderer Übersetzung oder Wortart.
@@ -216,7 +216,7 @@ ihr eigenes Abzeichen. Namen wie in der App (`app/src/main/assets/achievements.j
 ### Build
 
 Voraussetzungen: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (Ziel) / 24 (Minimum).
-Version 6.0.0, versionCode 601 (bei jedem Play-Upload erhöhen).
+Version 6.0.0, versionCode 602 (bei jedem Play-Upload erhöhen).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # Unit-Tests
@@ -259,7 +259,7 @@ ProgressStore (files/progress.tsv)  aktuelles Paket, Gewicht pro beantwortetem W
 
 ### Tests
 
-10 Unit-Tests in `app/src/test/java/com/flashcards/util/`: Wörterbuch-Teile, gleitendes Fenster,
+13 Unit-Tests in `app/src/test/java/com/flashcards/util/`: Wörterbuch-Teile, gleitendes Fenster,
 Fortschrittsindex, Datumsbereiche für das Fortschrittsdiagramm.
 
 ### Projektdateien
@@ -294,9 +294,9 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 
   | Словарь | Слов | Пакетов по 500 |
   |---|---:|---:|
-  | Немецкий → русский | 6 835 | 14 |
+  | Немецкий → русский | 6 834 | 14 |
   | Британский английский → русский | 7 241 | 15 |
-  | Американский английский → русский | 144 571 | 290 |
+  | Американский английский → русский | 144 556 | 290 |
 
 - **Часть речи** под словом на обеих сторонах. Знак `*` после слова: в словаре это слово есть на нескольких
   карточках — с другим переводом или другой частью речи.
@@ -338,7 +338,7 @@ funktional vollständig und auf dem Handy getestet; Google-Play-Veröffentlichun
 ### Сборка
 
 Требования: Android Studio (AGP 8.13), JDK 17, Android SDK 36 (целевой) / 24 (минимальный).
-Версия 6.0.0, versionCode 601 (увеличивать при каждой загрузке в Play).
+Версия 6.0.0, versionCode 602 (увеличивать при каждой загрузке в Play).
 
 ```bash
 ./gradlew :app:testDebugUnitTest   # модульные тесты
@@ -381,7 +381,7 @@ ProgressStore (files/progress.tsv)  текущий пакет, вес каждо
 
 ### Тесты
 
-10 модульных тестов в `app/src/test/java/com/flashcards/util/`: части словарей, скользящее окно, индекс прогресса,
+13 модульных тестов в `app/src/test/java/com/flashcards/util/`: части словарей, скользящее окно, индекс прогресса,
 диапазоны дат для диаграммы прогресса.
 
 ### Файлы проекта

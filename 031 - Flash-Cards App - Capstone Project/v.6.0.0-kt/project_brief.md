@@ -1,7 +1,7 @@
 # Project Brief: Flash Cards Mobile (Kotlin)
 
 **Type:** native Android app (Kotlin, Jetpack Compose, Material 3)
-**Version:** 6.0.0 (versionCode 601) · predecessor: v.0.5.0 – v.1.0.0 (Python / KivyMD)
+**Version:** 6.0.0 (versionCode 602) · predecessor: v.0.5.0 – v.1.0.0 (Python / KivyMD)
 **Status (30 Nov 2026):** feature complete, phone-tested (Xiaomi Mi 9T Pro); Play Store preparation in progress
 
 ## 1. Summary
@@ -17,9 +17,9 @@ screen shows daily learning by language. UI in English, German and Russian, Day 
 ## 3. Data
 | | Cards | Packs (500) |
 |---|---:|---:|
-| German → Russian | 6,835 | 14 |
+| German → Russian | 6,834 | 14 |
 | British English → Russian | 7,241 | 15 |
-| American English → Russian | 144,571 | 290 |
+| American English → Russian | 144,556 | 290 |
 
 - Sources `app/src/dictionaries/chunks/` (5 columns per year, rarest first); the Gradle task `splitDictionaries`
   builds 500-card packs, most popular first, without identical duplicates.
@@ -37,7 +37,7 @@ button · progress screen (stacked bars, score types, language chips, 7/30/all d
 EN/DE/RU instant switch · Day/Night · adaptive launcher icon · splash.
 
 ## 5. Quality
-- Unit tests: dictionary parts, sliding window, progress index, date ranges (10 tests)
+- Unit tests: dictionary parts, sliding window, progress index, date ranges, word list (13 tests)
 - Performance: audit Nov 2026 — packs instead of whole dictionaries, no per-swipe list scans, part-wise redraws
 
 ## 6. Release

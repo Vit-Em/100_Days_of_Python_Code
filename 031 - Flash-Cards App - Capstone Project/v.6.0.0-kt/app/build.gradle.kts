@@ -32,7 +32,7 @@ abstract class SplitDictionariesTask : DefaultTask() {
                 chunk.readLines(Charsets.UTF_8).asReversed().filter { it.isNotBlank() }.forEach { line ->
                     val columns = line.split('\t').map { it.trim() }
                     require(columns.size % 5 == 0) { "${source.name}/${chunk.name}: ${columns.size} columns, expected 5 per year" }
-                    columns.chunked(5).filter { it[1].isNotEmpty() && it[3].isNotEmpty() }
+                    columns.chunked(5).filter { it[1].isNotEmpty() && it[3].isNotEmpty() && !isSlur(it[1], it[3]) }
                         .forEach { cards.add(it.subList(1, 5)) }
                 }
             }
@@ -53,7 +53,13 @@ abstract class SplitDictionariesTask : DefaultTask() {
         }
     }
 
+    /** Slurs are left out of the app (user decision, 3 Dec 2026); the source chunks stay unchanged. */
+    private fun isSlur(word: String, translation: String) =
+        word.lowercase() in SLUR_WORDS || translation.lowercase() in SLUR_TRANSLATIONS
+
     companion object {
+        val SLUR_WORDS = setOf("chink", "fag", "faggot", "kike", "nigga", "niggaz", "nigger", "niggers", "retard")
+        val SLUR_TRANSLATIONS = setOf("ниггер", "ниггеры", "пидор", "педик")
         const val PART_SIZE = 500 // keep in sync with Constants.PART_SIZE in the app
     }
 }
@@ -76,7 +82,7 @@ android {
         applicationId = "com.flashcards.mobile"
         minSdk = 24
         targetSdk = 36
-        versionCode = 601 // raise with every Play upload
+        versionCode = 602 // raise with every Play upload
         versionName = "6.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
