@@ -1,20 +1,25 @@
 package com.flashcards.ui.composables
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import com.flashcards.ui.MainColorDark
+import com.flashcards.ui.MainColorLight
+import kotlin.math.cos
+import kotlin.math.sin
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
@@ -76,41 +81,39 @@ fun levelBadge(
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Ring = progress towards the next badge, one segment per point; tap opens the collection.
-        val level10 = LevelSystem.POINTS_PER_LEVEL
-        val filled = if (level == LevelSystem.MAX_LEVEL) level10 else knownCount % level10
-        val track = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.15f)
-        Box(
-            contentAlignment = Alignment.Center,
+        // Arc on the badge's outer border = progress towards the next badge; tap opens the collection.
+        val points = LevelSystem.POINTS_PER_LEVEL
+        val filled = if (level == LevelSystem.MAX_LEVEL) points else knownCount % points
+        // Springs forward on every new point...
+        val progress = animateFloatAsState(
+            targetValue = filled / points.toFloat(),
+            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
+            label = "LevelProgress",
+        )
+        // ...and pulses once.
+        val pulse = remember { Animatable(0f) }
+        var shownCount by remember { mutableIntStateOf(knownCount) }
+        LaunchedEffect(knownCount) {
+            if (knownCount != shownCount) {
+                shownCount = knownCount
+                pulse.snapTo(1f)
+                pulse.animateTo(0f, tween(500))
+            }
+        }
+        Image(
+            painter = painterResource(BADGES[displayedLevel]),
+            contentDescription = levelTitle,
             modifier = Modifier
-                .size(172.dp)
+                .height(150.dp)
+                .aspectRatio(512f / 600f)
                 .clickable(onClickLabel = loc.getString("collection_title"), role = Role.Button, onClick = onClick)
                 .semantics { stateDescription = pointsText }
-                .drawBehind {
-                    val stroke = 6.dp.toPx()
-                    val sweep = 360f / level10
-                    repeat(level10) { i ->
-                        drawArc(
-                            color = if (i < filled) ringColor(filled) else track,
-                            startAngle = -90f + i * sweep + 2f,
-                            sweepAngle = sweep - 4f,
-                            useCenter = false,
-                            topLeft = Offset(stroke / 2, stroke / 2),
-                            size = Size(size.width - stroke, size.height - stroke),
-                            style = Stroke(stroke),
-                        )
-                    }
+                .graphicsLayer { rotationY = animatedRotation } // the arc flips with the badge
+                .drawWithContent {
+                    drawContent()
+                    levelArc(progress.value.coerceIn(0f, 1f), pulse.value, ringColor(filled))
                 },
-        ) {
-            Image(
-                painter = painterResource(BADGES[displayedLevel]),
-                contentDescription = levelTitle,
-                modifier = Modifier
-                    .height(140.dp)
-                    .aspectRatio(512f / 600f)
-                    .graphicsLayer { rotationY = animatedRotation },
-            )
-        }
+        )
 
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 8.dp)) {
             if (tierTitle.isNotEmpty()) {
@@ -124,8 +127,41 @@ fun levelBadge(
     }
 }
 
-/** The last two segments before the next badge turn amber. */
-private fun ringColor(filled: Int) = if (filled >= LevelSystem.POINTS_PER_LEVEL - 2) TimeAmber else MainColorDark
+/** The last two points before the next badge turn amber. */
+private fun ringColor(filled: Int) = if (filled >= LevelSystem.POINTS_PER_LEVEL - 2) TimeAmber else MainColorLight
+
+/**
+ * Drawn over the badge's outer border, in the artwork's own units (viewBox 512x600: circle centre
+ * 256/290, border between radius 200 and 218). The level number sits on top of the circle, so the arc
+ * starts right of it and ends left of it.
+ */
+private fun DrawScope.levelArc(progress: Float, pulse: Float, color: Color) {
+    val unit = size.width / 512f
+    val center = Offset(256 * unit, 290 * unit)
+    val radius = 209 * unit
+    val stroke = 24 * unit * (1f + 0.5f * pulse)
+    val start = -90f + NUMBER_GAP
+    val full = 360f - 2 * NUMBER_GAP
+    fun arc(sweep: Float, arcColor: Color, width: Float) = drawArc(
+        color = arcColor,
+        startAngle = start,
+        sweepAngle = sweep,
+        useCenter = false,
+        topLeft = Offset(center.x - radius, center.y - radius),
+        size = Size(2 * radius, 2 * radius),
+        style = Stroke(width, cap = StrokeCap.Round),
+    )
+    arc(full, ArcTrack, stroke) // dark groove: readable on every badge colour, Day and Night
+    if (progress <= 0f) return
+    arc(full * progress, color, stroke * 0.7f)
+    val end = Math.toRadians((start + full * progress).toDouble())
+    val head = Offset(center.x + radius * cos(end).toFloat(), center.y + radius * sin(end).toFloat())
+    drawCircle(color.copy(alpha = 0.35f), radius = stroke * (0.8f + pulse), center = head) // glow
+    drawCircle(Color.White, radius = stroke * 0.3f, center = head)
+}
+
+private val ArcTrack = Color(0xFF2B2F3A) // the badges' outline colour
+private const val NUMBER_GAP = 19f // degrees on each side of the level number
 
 /** Badge artwork per level; index == level (0..100). Source: materials/img_assets/Badges. */
 internal val BADGES = intArrayOf(
