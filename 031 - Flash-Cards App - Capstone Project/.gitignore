@@ -40,3 +40,19 @@ README_en_github.md
 # Android packages carry a dictionary database (often the full, private one): never committed, anywhere
 *.apk
 *.aab
+
+# Not for the public, in every version: ideas, notes, drafts, untested scripts, image sources, internal docs
+materials/
+Materials/
+**/scripts/
+*.odt
+*.xcf
+**/help/*.xml
+**/help/*.pdf
+files.txt
+# v.6: internal working documents of the author and the assistant
+v.6/v.6.0.0/CLAUDE.md
+v.6/v.6.0.0/TODO.md
+v.6/v.6.0.0/project_brief.md
+GIF_SCENARIOS.md
+BuyMeCoffee.md
