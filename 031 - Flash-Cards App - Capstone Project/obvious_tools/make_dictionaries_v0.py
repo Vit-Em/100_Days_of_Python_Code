@@ -62,12 +62,14 @@ def write(path, delim, data):
         w.writerow(HEAD)
         w.writerows(data)
 
-TARGETS = {"v.0.5.0": ",", "v.0.8.0": "\t"}
+TARGETS = {"v.0.0.2": ",", "v.0.5.0": ",", "v.0.8.0": "\t"}
+ONLY_DE_RU = ("v.0.0.2",)  # the original program has one German-Russian dictionary
 SAME_AS_V6 = ("v.0.6.0", "v.0.6.1")  # read the v.6 source format unchanged
 for ver, delim in TARGETS.items():
     base = v0_data(OUT, ver)
     for name, fn in NAMES.items():
-        write(base / fn, delim, rows(name))
+        if ver not in ONLY_DE_RU or fn == "De_Ru.csv":
+            write(base / fn, delim, rows(name))
     if ver == "v.0.8.0":
         write(base / "custom_dict.csv", delim, custom())
     print(ver, "ok", base)
