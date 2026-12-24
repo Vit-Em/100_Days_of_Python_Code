@@ -35,7 +35,7 @@ Eine Datei, `De_Ru.csv`, Spalten `Weight,Word_1,Part_1,Word_2,Part_2` (beim Lese
 3. `$FLASHCARDS_DEMO/v.0/v.0.0.2/data/`
 4. `031/demo_dictionaries/v.0/v.0.0.2/data/` — die öffentliche Demo, 200 Karten
 
-Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für den vollen). Quellen: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR).
+Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für den vollen). Quellen: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). Die deutsche Demo (`De_Ru.csv`, 200 Wörter: je 36 pro Niveau A1–C1 und 20 Abkürzungen) ist eine handgeschriebene Liste mit geprüften Übersetzungen (CC BY 4.0).
 
 ## Dateien
 

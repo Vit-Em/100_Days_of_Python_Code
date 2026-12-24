@@ -35,7 +35,7 @@ python FlashCards_v.0.0.2.py
 3. `$FLASHCARDS_DEMO/v.0/v.0.0.2/data/`
 4. `031/demo_dictionaries/v.0/v.0.0.2/data/` — публичное демо, 200 карточек
 
-Оба набора пишет `031/obvious_tools/make_dictionaries_v0.py` (`--full` — полный). Источники: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR).
+Оба набора пишет `031/obvious_tools/make_dictionaries_v0.py` (`--full` — полный). Источники: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). Немецкое демо (`De_Ru.csv`, 200 слов: по 36 на уровни A1–C1 и 20 аббревиатур) — список, составленный вручную, с проверенными переводами (CC BY 4.0).
 
 ## Файлы
 
