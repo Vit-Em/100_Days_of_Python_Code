@@ -42,7 +42,7 @@ class UIConfig:
     CANVAS_WIDTH = 800
     CANVAS_HEIGHT = 526
     CARD_CENTER_X = 400
-    CARD_CENTER_Y = 263
+    CARD_CENTER_Y = 276  # the card (800x500) starts at y=26; the help link sits above it
 
     # Text Rendering
     MAX_TEXT_WIDTH = 600
@@ -52,20 +52,23 @@ class UIConfig:
     LINE_HEIGHT_OFFSET = 6  # Optimized for card alignment
 
     # Card Layout Positions
-    TITLE_Y = 35
-    SUBTITLE_Y = 65
+    TITLE_Y = 48
+    SUBTITLE_Y = 78
 
     # Bounding box for text rendering (x_center, y_center, width, height)
     # IMPORTANT: This is the SINGLE SOURCE OF TRUTH for text frame dimensions
     # Used by both preprocessing and rendering to ensure consistency
-    TEXT_FRAME_BACK = TEXT_FRAME_FRONT = (400, 270, 700, 400)
+    TEXT_FRAME_BACK = TEXT_FRAME_FRONT = (400, 283, 700, 400)
 
     # Colors
-    BACKGROUND_COLOR = "#B1DDC6"
-    FRONTSIDE_COLOR = "#FFFFFF"
-    BACKSIDE_COLOR = "#91c2af"
-    HELP_LINK_COLOR = "#246484"
-    HELP_HOVER_COLOR = "red"
+    # Palette "Notion style" (images/*.svg)
+    BACKGROUND_COLOR = "#E8ECE6"
+    FRONTSIDE_COLOR = "#FCFBF9"
+    BACKSIDE_COLOR = "#354035"
+    FRONT_TEXT_COLOR = "#262B28"
+    BACK_TEXT_COLOR = "#ECEAE4"
+    HELP_LINK_COLOR = "#5C665E"
+    HELP_HOVER_COLOR = "#B85A52"
 
     # Fonts
     FONT_FAMILY = "Arial"

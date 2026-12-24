@@ -61,13 +61,13 @@ class CardDisplay:
 
         self.canvas.create_text(
             self.ui_config.CARD_CENTER_X, self.ui_config.TITLE_Y, text=title,
-            font=(self.ui_config.FONT_FAMILY, self.ui_config.TITLE_FONT_SIZE)
+            font=(self.ui_config.FONT_FAMILY, self.ui_config.TITLE_FONT_SIZE), fill=self.ui_config.FRONT_TEXT_COLOR
         )
 
         part_1 = card_data.get("Front_Part", "")
         self.canvas.create_text(
             self.ui_config.CARD_CENTER_X, self.ui_config.SUBTITLE_Y, text=part_1,
-            font=(self.ui_config.FONT_FAMILY, self.ui_config.PROPERTY_FONT_SIZE)
+            font=(self.ui_config.FONT_FAMILY, self.ui_config.PROPERTY_FONT_SIZE), fill=self.ui_config.FRONT_TEXT_COLOR
         )
 
         # Use pre-calculated render constants
@@ -76,7 +76,7 @@ class CardDisplay:
         render_constants = self._parse_render_constants(render_constants_str)
 
         self.text_renderer.render_precalculated_text(
-            self.canvas, main_text, self.ui_config.TEXT_FRAME_FRONT, render_constants
+            self.canvas, main_text, self.ui_config.TEXT_FRAME_FRONT, render_constants, fill=self.ui_config.FRONT_TEXT_COLOR
         )
 
     def show_back(self, card_data):
@@ -91,13 +91,13 @@ class CardDisplay:
 
         self.canvas.create_text(
             self.ui_config.CARD_CENTER_X, self.ui_config.TITLE_Y, text=title,
-            font=(self.ui_config.FONT_FAMILY, self.ui_config.TITLE_FONT_SIZE)
+            font=(self.ui_config.FONT_FAMILY, self.ui_config.TITLE_FONT_SIZE), fill=self.ui_config.BACK_TEXT_COLOR
         )
 
         part_2 = card_data.get("Back_Part", "")
         self.canvas.create_text(
             self.ui_config.CARD_CENTER_X, self.ui_config.SUBTITLE_Y, text=part_2,
-            font=(self.ui_config.FONT_FAMILY, self.ui_config.PROPERTY_FONT_SIZE)
+            font=(self.ui_config.FONT_FAMILY, self.ui_config.PROPERTY_FONT_SIZE), fill=self.ui_config.BACK_TEXT_COLOR
         )
 
         # Use pre-calculated render constants
@@ -106,7 +106,7 @@ class CardDisplay:
         render_constants = self._parse_render_constants(render_constants_str)
 
         self.text_renderer.render_precalculated_text(
-            self.canvas, main_text, self.ui_config.TEXT_FRAME_BACK, render_constants
+            self.canvas, main_text, self.ui_config.TEXT_FRAME_BACK, render_constants, fill=self.ui_config.BACK_TEXT_COLOR
         )
 
     def clear(self):

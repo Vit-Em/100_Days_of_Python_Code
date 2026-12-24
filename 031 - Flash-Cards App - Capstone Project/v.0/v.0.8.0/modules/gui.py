@@ -102,23 +102,17 @@ class FlashcardApp:
             bg=self.ui_config.BACKGROUND_COLOR,
             highlightthickness=0
         )
-        self.canvas.grid(row=self.display_config.CANVAS_ROW, column=0, columnspan=5)
+        self.canvas.grid(row=self.display_config.CANVAS_ROW, column=0, columnspan=5, pady=(0, 10))  # gap card - buttons
 
         # Initialize card display component
         self.card_display = CardDisplay(self.canvas, self.text_renderer)
 
         # Help label
-        self.help_label = tk.Label(
-            self.window,
-            text=self.display_config.HELP_LABELS["german"],
-            font=(self.ui_config.FONT_FAMILY, 12),
-            fg=self.ui_config.HELP_LINK_COLOR,
-            cursor="hand2",
-        )
-        self.help_label.grid(row=self.display_config.CANVAS_ROW, column=self.display_config.HELP_COLUMN, sticky="n")
-        self.help_label.bind("<Button-1>", self.open_help)
-        self.help_label.bind("<Enter>", self.on_enter)
-        self.help_label.bind("<Leave>", self.on_leave)
+        # canvas text has no background of its own: drawn 4 px above the card
+        self.help_text = self.display_config.HELP_LABELS["german"]
+        self.canvas.tag_bind("help", "<Button-1>", self.open_help)
+        self.canvas.tag_bind("help", "<Enter>", self.on_enter)
+        self.canvas.tag_bind("help", "<Leave>", self.on_leave)
 
         # Statistics labels and buttons
         self._setup_statistics_ui()
@@ -130,6 +124,7 @@ class FlashcardApp:
             self.window,
             text=f"{self.unknown_count}",
             font=(self.ui_config.FONT_FAMILY, 24),
+            fg=self.ui_config.FRONT_TEXT_COLOR,
             bg=self.ui_config.BACKGROUND_COLOR,
         )
         self.unknown_label.grid(row=self.display_config.STATS_ROW, column=0)
@@ -139,6 +134,7 @@ class FlashcardApp:
         self.unknown_button = tk.Button(
             image=self.cross_image,
             highlightthickness=0,
+            bd=0, relief="flat", bg=self.ui_config.BACKGROUND_COLOR, activebackground=self.ui_config.BACKGROUND_COLOR,
             command=self.mark_unknown
         )
         self.unknown_button.grid(row=self.display_config.STATS_ROW, column=1, padx=self.ui_config.BUTTON_PADX)
@@ -148,6 +144,7 @@ class FlashcardApp:
             self.window,
             text=self.ui_config.TIMER_DEFAULT_DISPLAY,
             font=(self.ui_config.FONT_FAMILY, 24),
+            fg=self.ui_config.FRONT_TEXT_COLOR,
             bg=self.ui_config.BACKGROUND_COLOR
         )
         self.timer_label.grid(row=self.display_config.STATS_ROW, column=2)
@@ -161,6 +158,7 @@ class FlashcardApp:
         self.known_button = tk.Button(
             image=self.check_image,
             highlightthickness=0,
+            bd=0, relief="flat", bg=self.ui_config.BACKGROUND_COLOR, activebackground=self.ui_config.BACKGROUND_COLOR,
             command=self.mark_known
         )
         self.known_button.grid(row=self.display_config.STATS_ROW, column=3, padx=self.ui_config.BUTTON_PADX)
@@ -170,6 +168,7 @@ class FlashcardApp:
             self.window,
             text=f"{self.known_count}",
             font=(self.ui_config.FONT_FAMILY, 24),
+            fg=self.ui_config.FRONT_TEXT_COLOR,
             bg=self.ui_config.BACKGROUND_COLOR,
         )
         self.known_label.grid(row=self.display_config.STATS_ROW, column=4)
@@ -293,7 +292,8 @@ class FlashcardApp:
         else:
             help_text = self.display_config.HELP_LABELS["english"]
 
-        self.help_label.config(text=help_text)
+        self.help_text = help_text
+        self.canvas.itemconfig("help", text=help_text)
 
     def _show_no_data_message(self):
         """Show message when no dictionaries are selected."""
@@ -331,10 +331,16 @@ class FlashcardApp:
             return
         if self.card_side == "front":
             self.card_display.show_front(self.current_card)
-            self.help_label.config(bg=self.ui_config.FRONTSIDE_COLOR)
+            self._draw_help()
         else:
             self.card_display.show_back(self.current_card)
-            self.help_label.config(bg=self.ui_config.BACKSIDE_COLOR)
+            self._draw_help()
+
+    def _draw_help(self):
+        """Help link above the card (CardDisplay clears the canvas for every side)."""
+        top = self.ui_config.CARD_CENTER_Y - 250
+        self.canvas.create_text(self.ui_config.CARD_CENTER_X, top - 4, text=self.help_text, anchor="s",
+                                font=(self.ui_config.FONT_FAMILY, 12), fill=self.ui_config.HELP_LINK_COLOR, tags="help")
 
     def next_card(self):
         """Move to the next card."""
@@ -364,9 +370,12 @@ class FlashcardApp:
             raise
 
     def mark_unknown(self):
-        """Mark current card as unknown and show back side."""
+        """Mark current card as unknown and show back side; on the back side go on to the next card."""
         if not self.current_card:
             self._show_no_data_message()
+            return
+        if self.card_side == "back":  # already counted as unknown when it was turned
+            self.next_card()
             return
 
         # Stop timer and record reaction time
@@ -381,9 +390,12 @@ class FlashcardApp:
         self.display_card()
 
     def mark_known(self):
-        """Mark current card as known and go to next."""
+        """Mark current card as known and go to next; on the back side only go to next (counted as unknown)."""
         if not self.current_card:
             self._show_no_data_message()
+            return
+        if self.card_side == "back":
+            self.next_card()
             return
 
         # Stop timer and record reaction time
@@ -415,11 +427,13 @@ class FlashcardApp:
 
     def on_enter(self, event):
         """Handle mouse enter on help label."""
-        self.help_label.config(fg=self.ui_config.HELP_HOVER_COLOR)
+        self.canvas.itemconfig("help", fill=self.ui_config.HELP_HOVER_COLOR)
+        self.canvas.config(cursor="hand2")
 
     def on_leave(self, event):
         """Handle mouse leave on help label."""
-        self.help_label.config(fg=self.ui_config.HELP_LINK_COLOR)
+        self.canvas.itemconfig("help", fill=self.ui_config.HELP_LINK_COLOR)
+        self.canvas.config(cursor="")
 
     def _load_api_data(self):
         """Start loading API data in background thread."""

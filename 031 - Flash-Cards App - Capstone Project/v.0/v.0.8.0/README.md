@@ -1,8 +1,7 @@
 # Flash Cards v8 - Multi-Purpose Learning Tool
 
-> **Demo dictionaries only.** `data/` holds three demo dictionaries of 200 cards each (German-Russian, British English-Russian, American English-Russian), plus a 200-card demo `custom_dict.csv` with deliberately unreal questions and answers (the real exam dictionary is private; put your own file in its place, same columns). The word counts named below describe the full dictionaries, which are not published; `Text_constants_*` columns are missing in the demo, the defaults are used.
-> The data files are named neutrally (`De_Ru.csv`, `British_en.csv`, `American_en.csv`); the content is the demo
-> (CC BY 4.0, built by `obvious_tools/make_demo_v0.py` from the same selection as the later versions). The complete dictionaries are not published.
+> **Dictionaries live outside the code.** The app takes the full set (`$FLASHCARDS_DATA/v.0/v.0.8.0/data/` or `031/dictionaries_and_tools/dictionaries/…`, private) if it is there, otherwise the public demo (`031/demo_dictionaries/v.0/v.0.8.0/data/`): three dictionaries of 200 cards each (German-Russian, British English-Russian, American English-Russian) and a 200-card demo `custom_dict.csv` with deliberately unreal questions and answers (the real exam dictionary is private; use your own file, same columns). Word counts named below describe the full dictionaries; `Text_constants_*` columns are missing in the demo, the defaults are used.
+> Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (CC BY 4.0 demo; `--full` for the private one).
 > Do not run Docker or Buildozer for this version: it is a desktop Tkinter program and needs neither.
 
 ## Description
@@ -31,7 +30,7 @@ All 4 dictionaries can be selected **independently** and used in **any combinati
 - **Intelligent Text Wrapping**: German hyphenation with pixel-based width calculation
 - **Dynamic Content Weighting**: Complex definitions appear more frequently
 - **Stabilized Font Sizing**: Consistent, readable text rendering
-- **Clean Dependencies**: Only 9 essential packages for optimal performance
+- **Small dependency list**: six packages (see Installation)
 
 The application saves practice statistics and offers a modern, modular architecture with improved performance and user-friendliness.
 
@@ -40,6 +39,8 @@ The application saves practice statistics and offers a modern, modular architect
 ```
 Flashcards/
 ├── Flash_Cards_main_v8.py                      # Main module: program entry point
+├── Flash_Cards_main_v8.spec                    # PyInstaller spec (Windows EXE)
+├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Folder for individual modules
 │   ├── gui.py                                  # GUI module: Tkinter window, Canvas, Buttons, etc.
 │   ├── flashcard_config.py                     # Configuration: All constants and settings
@@ -53,14 +54,9 @@ Flashcards/
 │   ├── data_handler.py                         # Data module: Load and save vocabulary data (CSV)
 │   ├── card_logic.py                           # Module for card logic: Selection, display, flipping
 │   ├── translation_api.py                      # API module: Translation API integration
-│   ├── preprocess_dictionaries.py              # Utility to pre-process dictionaries for performance
 │   ├── tracing.py                              # Central tracing utility
 │   └── __init__.py                             # Makes 'modules' an importable package
 ├── data/                                       # Folder for data
-│   ├── De_Ru.csv                   # German words (German-Russian)
-│   ├── British_en.csv                # British English words (English-Russian)
-│   ├── American_en.csv          # American English words (English-Russian)
-│   ├── custom_dict.csv                         # Custom dictionary (Custom Dictionary)
 │   └── achievements.csv                        # Learning statistics for self-control and motivation
 ├── images/                                     # Folder for images
 │   ├── card_front.png                          # Front side of flashcard
@@ -73,13 +69,8 @@ Flashcards/
 │   ├── LAW_icon.png                            # Icon for Custom Dictionary
 │   └── Program_icon.png                        # Program icon
 ├── help/                                       # Folder for help files
-│   ├── FlashcardsHilfe.html                    # Help file in HTML format
-│   ├── FlashcardsHilfe.odt                     # Help file in OpenDocument Text format
-│   ├── FlashcardsHilfe.pdf                     # Help file in PDF format
-│   └── FlashcardsHilfe.xml                     # Help file in XML format
-├── _archive.keep/                              # Archive for no longer used files
+│   └── FlashcardsHilfe.html                    # Help file in HTML format
 ├── requirements.txt                            # Python dependencies
-├── TODO.md                                     # Development plan and progress
 └── README.md                                   # Project description
 ```
 
@@ -98,10 +89,10 @@ Flashcards/
 *   **modules/translation_api.py**: API integration for translations
 
 ### Data
-*   **data/De_Ru.csv**: 200 (demo) German vocabulary (German-Russian)
-*   **data/British_en.csv**: 200 (demo) British English vocabulary (English-Russian)
-*   **data/American_en.csv**: 200 (demo) American English vocabulary (English-Russian)
-*   **data/custom_dict.csv**: Custom dictionary (e.g., legal terminology). This file now supports complex, multi-line content and uses a tab (`\t`) delimiter. It must be processed with the `preprocess_dictionaries.py` script after any changes.
+*   **De_Ru.csv**: German vocabulary (German-Russian)
+*   **British_en.csv**: British English vocabulary (English-Russian)
+*   **American_en.csv**: American English vocabulary (English-Russian)
+*   **custom_dict.csv**: Custom dictionary (e.g., legal terminology). This file now supports complex, multi-line content and uses a tab (`\t`) delimiter. It must be processed with the `preprocess_dictionaries.py` script after any changes.
 *   **data/achievements.csv**: Learning statistics and progress data
 
 ### Images
@@ -117,9 +108,6 @@ Flashcards/
 
 ### Help Files
 *   **help/FlashcardsHilfe.html**: Help file in HTML format
-*   **help/FlashcardsHilfe.odt**: Help file in OpenDocument Text format
-*   **help/FlashcardsHilfe.pdf**: Help file in PDF format
-*   **help/FlashcardsHilfe.xml**: Help file in XML format
 
 ## Installation
 
@@ -136,23 +124,14 @@ Flashcards/
    pip install -r requirements.txt
    ```
    
-   **Clean Dependencies**: Only 9 essential packages for optimal performance:
-   - `pandas>=2.3.0` - Data manipulation
-   - `numpy<2.0.0` - Numerical operations
-   - `pyphen>=0.10.0` - German hyphenation
-   - `bottleneck>=1.6.0` - Pandas optimization
-   - `tkinter` - GUI framework (built-in)
-   - `threading` - Background loading (built-in)
-   - `random` - Weighted selection (built-in)
-   - `csv` - Data handling (built-in)
-   - `json` - Configuration (built-in)
+   `requirements.txt`: pandas, requests, beautifulsoup4, deep-translator (the former online translation, a stub today), pyphen (German hyphenation), icecream (tracing). Tkinter comes with Python (Linux: `python3-tk`).
 
 ## Usage
 
 1. **Pre-process Custom Dictionary (if modified)**:
-   If you have made changes to `data/custom_dict.csv`, you must run the pre-processing script to ensure optimal performance. This script analyzes the text and calculates the best way to display it.
+   If you have made changes to `custom_dict.csv`, you must run the pre-processing script to ensure optimal performance. This script analyzes the text and calculates the best way to display it.
    ```bash
-   python modules/preprocess_dictionaries.py
+   python ../../obvious_tools/preprocess_dictionaries.py
    ```
 
 2. **Start application**:
@@ -173,7 +152,7 @@ Flashcards/
 ## Performance Improvements
 
 ### 🚀 O(1) Progressive Loading
-- **Fast Startup**: Loads only 1,000 entries initially (vs. 200 (demo)+ full load)
+- **Fast Startup**: Loads only 1,000 entries initially (instead of the whole dictionary at once)
 - **Background Loading**: Continuous learning without interruption
 - **Memory Efficient**: Only active dictionaries consume memory
 - **Dynamic Activation**: Switch dictionaries without restart
@@ -246,7 +225,7 @@ Flashcards/
 ### ✅ Technical Improvements
 - **Timer management** for reaction time measurement
 - **Error handling** and stability
-- **Clean dependencies** (only 9 essential packages including Pyphen)
+- **Small dependency list** (six packages, including Pyphen)
 - **Virtual environment** for isolated installation
 - **Progressive loading system** with background threading
 
@@ -289,6 +268,8 @@ Die Anwendung speichert Übungsstatistiken und bietet eine moderne, modulare Arc
 ```
 Flashcards/
 ├── Flash_Cards_main_v8.py                      # Hauptmodul: Startpunkt des Programms
+├── Flash_Cards_main_v8.spec                    # PyInstaller spec (Windows EXE)
+├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Ordner für die einzelnen Module
 │   ├── gui.py                                  # GUI-Modul: Tkinter-Fenster, Canvas, Buttons, etc.
 │   ├── flashcard_config.py                     # Konfiguration: Alle Konstanten und Einstellungen
@@ -302,14 +283,9 @@ Flashcards/
 │   ├── data_handler.py                         # Daten-Modul: Laden und Speichern der Vokabeldaten (CSV)
 │   ├── card_logic.py                           # Modul für die Kartenlogik: Auswahl, Anzeigen, Umdrehen
 │   ├── translation_api.py                      # API-Modul: Übersetzungs-API Integration
-│   ├── preprocess_dictionaries.py              # Dienstprogramm zur Vorverarbeitung von Wörterbüchern zur Leistungssteigerung
 │   ├── tracing.py                              # Zentrales Tracing-Dienstprogramm
 │   └── __init__.py                             # Macht 'modules' zu einem importierbaren Paket
 ├── data/                                       # Ordner für die Daten
-│   ├── De_Ru.csv                   # Deutsche Wörter (Deutsch-Russisch)
-│   ├── British_en.csv                # Britische Englische Wörter (Englisch-Russisch)
-│   ├── American_en.csv          # Amerikanische Englische Wörter (Englisch-Russisch)
-│   ├── custom_dict.csv                         # Benutzerdefiniertes Wörterbuch (Custom Dictionary)
 │   └── achievements.csv                        # Lernstatistik für Selbstkontrolle und Motivation
 ├── images/                                     # Ordner für die Bilder
 │   ├── card_front.png                          # Vorderseite von Flashkarte
@@ -322,13 +298,8 @@ Flashcards/
 │   ├── LAW_icon.png                            # Icon für Custom Dictionary
 │   └── Program_icon.png                        # Programm-Icon
 ├── help/                                       # Ordner für die Hilfedateien
-│   ├── FlashcardsHilfe.html                    # Hilfedatei im HTML Format
-│   ├── FlashcardsHilfe.odt                     # Hilfedatei im OpenDocument Text Format
-│   ├── FlashcardsHilfe.pdf                     # Hilfedatei im PDF Format
-│   └── FlashcardsHilfe.xml                     # Hilfedatei im XML Format
-├── _archive.keep/                              # Archiv für nicht mehr verwendete Dateien
+│   └── FlashcardsHilfe.html                    # Hilfedatei im HTML Format
 ├── requirements.txt                            # Python-Abhängigkeiten
-├── TODO.md                                     # Entwicklungsplan und Fortschritt
 └── README.md                                   # Projektbeschreibung
 ```
 
@@ -347,10 +318,10 @@ Flashcards/
 *   **modules/translation_api.py**: API-Integration für Übersetzungen
 
 ### Daten
-*   **data/De_Ru.csv**: 200 (demo) deutsche Vokabeln (Deutsch-Russisch)
-*   **data/British_en.csv**: 200 (demo) britische englische Vokabeln (Englisch-Russisch)
-*   **data/American_en.csv**: 200 (demo) amerikanische englische Vokabeln (Englisch-Russisch)
-*   **data/custom_dict.csv**: Benutzerdefiniertes Wörterbuch (z.B. Rechtsterminologie). Diese Datei unterstützt jetzt komplexe, mehrzeilige Inhalte und verwendet einen Tabulator (`\t`) als Trennzeichen. Sie muss nach jeder Änderung mit dem Skript `preprocess_dictionaries.py` verarbeitet werden.
+*   **De_Ru.csv**: deutsche Vokabeln (Deutsch-Russisch)
+*   **British_en.csv**: britische englische Vokabeln (Englisch-Russisch)
+*   **American_en.csv**: amerikanische englische Vokabeln (Englisch-Russisch)
+*   **custom_dict.csv**: Benutzerdefiniertes Wörterbuch (z.B. Rechtsterminologie). Diese Datei unterstützt jetzt komplexe, mehrzeilige Inhalte und verwendet einen Tabulator (`\t`) als Trennzeichen. Sie muss nach jeder Änderung mit dem Skript `preprocess_dictionaries.py` verarbeitet werden.
 *   **data/achievements.csv**: Lernstatistiken und Fortschrittsdaten
 
 ### Bilder
@@ -366,9 +337,6 @@ Flashcards/
 
 ### Hilfedateien
 *   **help/FlashcardsHilfe.html**: Hilfedatei im HTML Format
-*   **help/FlashcardsHilfe.odt**: Hilfedatei im OpenDocument Text Format
-*   **help/FlashcardsHilfe.pdf**: Hilfedatei im PDF Format
-*   **help/FlashcardsHilfe.xml**: Hilfedatei im XML Format
 
 ## Installation
 
@@ -388,9 +356,9 @@ Flashcards/
 ## Verwendung
 
 1. **Benutzerdefiniertes Wörterbuch vorverarbeiten (falls geändert)**:
-   Wenn Sie Änderungen an `data/custom_dict.csv` vorgenommen haben, müssen Sie das Vorverarbeitungsskript ausführen, um eine optimale Leistung zu gewährleisten. Dieses Skript analysiert den Text und berechnet die beste Art, ihn anzuzeigen.
+   Wenn Sie Änderungen an `custom_dict.csv` vorgenommen haben, müssen Sie das Vorverarbeitungsskript ausführen, um eine optimale Leistung zu gewährleisten. Dieses Skript analysiert den Text und berechnet die beste Art, ihn anzuzeigen.
    ```bash
-   python modules/preprocess_dictionaries.py
+   python ../../obvious_tools/preprocess_dictionaries.py
    ```
 
 2. **Anwendung starten**:
@@ -457,7 +425,7 @@ Flashcards/
 ### ✅ Technische Verbesserungen
 - **Timer-Management** für Reaktionszeit-Messung
 - **Fehlerbehandlung** und Stabilität
-- **Saubere Dependencies** (nur 9 essentielle Pakete inklusive Pyphen)
+- **Kurze Abhängigkeitsliste** (sechs Pakete, inklusive Pyphen)
 - **Virtuelle Umgebung** für isolierte Installation
 - **Erweiterte Textdarstellung** mit pixel-basiertem Umbruch und deutscher Silbentrennung
 
@@ -500,6 +468,8 @@ Dieses Projekt ist unter der [MIT Lizenz](https://opensource.org/licenses/MIT) l
 ```
 Flashcards/
 ├── Flash_Cards_main_v8.py                      # Главный модуль: точка запуска программы
+├── Flash_Cards_main_v8.spec                    # PyInstaller spec (Windows EXE)
+├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Папка для отдельных модулей
 │   ├── gui.py                                  # GUI-модуль: Tkinter-окно, Canvas, кнопки и т.д.
 │   ├── flashcard_config.py                     # Конфигурация: Все константы и настройки
@@ -513,14 +483,9 @@ Flashcards/
 │   ├── data_handler.py                         # Модуль данных: Загрузка и сохранение данных словаря (CSV)
 │   ├── card_logic.py                           # Модуль для логики карточек: Выбор, отображение, переворачивание
 │   ├── translation_api.py                      # API-модуль: Интеграция API переводов
-│   ├── preprocess_dictionaries.py              # Утилита для предварительной обработки словарей для повышения производительности
 │   ├── tracing.py                              # Центральная утилита трассировки
 │   └── __init__.py                             # Делает 'modules' импортируемым пакетом
 ├── data/                                       # Папка для данных
-│   ├── De_Ru.csv                   # Немецких слов (Немецко-Русский)
-│   ├── British_en.csv                # Британских английских слов (Англо-Русский)
-│   ├── American_en.csv          # Американских английских слов (Англо-Русский)
-│   ├── custom_dict.csv                         # Пользовательский словарь (Custom Dictionary)
 │   └── achievements.csv                        # Статистика обучения для самоконтроля и мотивации
 ├── images/                                     # Папка для изображений
 │   ├── card_front.png                          # Лицевая сторона карточки
@@ -533,13 +498,8 @@ Flashcards/
 │   ├── LAW_icon.png                            # Иконка для Custom Dictionary
 │   └── Program_icon.png                        # Иконка программы
 ├── help/                                       # Папка для файлов справки
-│   ├── FlashcardsHilfe.html                    # Файл справки в формате HTML
-│   ├── FlashcardsHilfe.odt                     # Файл справки в формате OpenDocument Text
-│   ├── FlashcardsHilfe.pdf                     # Файл справки в формате PDF
-│   └── FlashcardsHilfe.xml                     # Файл справки в формате XML
-├── _archive.keep/                              # Архив для больше не используемых файлов
+│   └── FlashcardsHilfe.html                    # Файл справки в формате HTML
 ├── requirements.txt                            # Python зависимости
-├── TODO.md                                     # План разработки и прогресс
 └── README.md                                   # Описание проекта
 ```
 
@@ -558,10 +518,10 @@ Flashcards/
 *   **modules/translation_api.py**: API интеграция для переводов
 
 ### Данные
-*   **data/De_Ru.csv**: 200 (demo) немецких слов (Немецко-Русский)
-*   **data/British_en.csv**: 200 (demo) британских английских слов (Англо-Русский)
-*   **data/American_en.csv**: 200 (demo) американских английских слов (Англо-Русский)
-*   **data/custom_dict.csv**: Пользовательский словарь (например, правовая терминология). Этот файл теперь поддерживает сложный, многострочный контент и использует табуляцию (`\t`) в качестве разделителя. Он должен быть обработан с помощью скрипта `preprocess_dictionaries.py` после любых изменений.
+*   **De_Ru.csv**: немецких слов (Немецко-Русский)
+*   **British_en.csv**: британских английских слов (Англо-Русский)
+*   **American_en.csv**: американских английских слов (Англо-Русский)
+*   **custom_dict.csv**: Пользовательский словарь (например, правовая терминология). Этот файл теперь поддерживает сложный, многострочный контент и использует табуляцию (`\t`) в качестве разделителя. Он должен быть обработан с помощью скрипта `preprocess_dictionaries.py` после любых изменений.
 *   **data/achievements.csv**: Статистика обучения и данные о прогрессе
 
 ### Изображения
@@ -577,9 +537,6 @@ Flashcards/
 
 ### Файлы справки
 *   **help/FlashcardsHilfe.html**: Файл справки в формате HTML
-*   **help/FlashcardsHilfe.odt**: Файл справки в формате OpenDocument Text
-*   **help/FlashcardsHilfe.pdf**: Файл справки в формате PDF
-*   **help/FlashcardsHilfe.xml**: Файл справки в формате XML
 
 ## Установка
 
@@ -599,9 +556,9 @@ Flashcards/
 ## Использование
 
 1. **Предварительная обработка пользовательского словаря (если он был изменен)**:
-   Если вы внесли изменения в `data/custom_dict.csv`, вы должны запустить скрипт предварительной обработки для обеспечения оптимальной производительности. Этот скрипт анализирует текст и вычисляет наилучший способ его отображения.
+   Если вы внесли изменения в `custom_dict.csv`, вы должны запустить скрипт предварительной обработки для обеспечения оптимальной производительности. Этот скрипт анализирует текст и вычисляет наилучший способ его отображения.
    ```bash
-   python modules/preprocess_dictionaries.py
+   python ../../obvious_tools/preprocess_dictionaries.py
    ```
 
 2. **Запустить приложение**:
@@ -663,7 +620,7 @@ Flashcards/
 ### ✅ Технические улучшения
 - **Управление таймером** для измерения времени реакции
 - **Обработка ошибок** и стабильность
-- **Чистые зависимости** (только 9 основных пакетов включая Pyphen)
+- **Короткий список зависимостей** (шесть пакетов, включая Pyphen)
 - **Виртуальное окружение** для изолированной установки
 - **Расширенный рендеринг текста** с пиксельным переносом и немецкой расстановкой переносов
 

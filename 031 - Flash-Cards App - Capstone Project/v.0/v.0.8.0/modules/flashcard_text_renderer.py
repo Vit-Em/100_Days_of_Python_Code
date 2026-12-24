@@ -236,7 +236,7 @@ class TextRenderer:
 
         return [line.replace("\u00A0", " ") for line in final_lines]
 
-    def render_precalculated_text(self, canvas, text, frame_coords, render_constants):
+    def render_precalculated_text(self, canvas, text, frame_coords, render_constants, fill="black"):
         """
         Renders text using pre-calculated font size and the SAME wrapping algorithm.
 
@@ -282,4 +282,4 @@ class TextRenderer:
         # Render the final lines
         for i, line in enumerate(lines):
             line_y = start_y + (i * line_height)
-            canvas.create_text(frame_x, line_y, text=line, font=font_obj, anchor="center")
+            canvas.create_text(frame_x, line_y, text=line, font=font_obj, anchor="center", fill=fill)
