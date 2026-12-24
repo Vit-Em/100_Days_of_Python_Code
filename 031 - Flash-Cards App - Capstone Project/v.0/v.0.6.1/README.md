@@ -16,7 +16,7 @@ and no APK is built from it any more. The code is unchanged except the dictionar
     python main.py
 
 ## Dictionaries
-The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The demo dictionaries are built only from the open sources; the original materials are not part of this repository.
+The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0). The demo dictionaries are built only from the open sources; the original materials are not part of this repository.
 
 The dictionaries live in the one data host of the project, not next to the code. The app takes the full set
 (`$FLASHCARDS_DATA/v.0/v.0.6.1/data/` or `031/dictionaries_and_tools/dictionaries/v.0/v.0.6.1/data/`, private) if it is there, otherwise the

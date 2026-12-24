@@ -9,4 +9,5 @@ Licence of the data: CC BY 4.0. Sources of the word order (changed: counts turne
 - Leipzig Corpora Collection (Goldhahn, Eckart, Quasthoff 2012), CC BY 4.0, commercial use confirmed in writing by the project (15.12.2026);
 - Google Books Ngram, American English, version 20200217 (Michel et al., Science 2011), CC BY 3.0;
 - Tatoeba word counts, CC BY 2.0 FR (https://tatoeba.org).
-Russian translations: made word by word with Google Translate and DeepL, proofread by the author.
+Russian translations (English dictionaries): made word by word with Google Translate and DeepL, proofread by the author.
+The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0).
