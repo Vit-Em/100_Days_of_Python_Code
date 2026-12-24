@@ -36,3 +36,7 @@ GIT_REPOSITORIES.md
 
 # Saved GitHub page (reference only)
 README_en_github.md
+
+# Android packages carry a dictionary database (often the full, private one): never committed, anywhere
+*.apk
+*.aab
