@@ -24,6 +24,8 @@ for p in sorted(root.rglob("*")):
     if p.suffix.lower() in {".apk", ".aab"}:  # a package carries its database, possibly the full private one
         found.append((rel, "Android package: never published (may contain the private dictionaries)"))
         continue
+    if p.name.startswith("achievements.") and p.read_bytes().count(b"\n") <= 1:  # results file of an app: header only is fine
+        continue
     if p.suffix.lower() in DATA_EXT and not rel.startswith(DEMO_HOME):  # checked in build folders too: generated chunks and APKs carry the dictionaries
         found.append((rel, f"data file ({size} bytes): data lives only in {DATA_HOME} or {DEMO_HOME}"))
         continue
