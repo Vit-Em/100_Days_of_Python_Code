@@ -11,9 +11,10 @@ German→Russian list ordered by how often the words are used. A small script tu
 a CSV, and the translations were added word by word. That one decision — *the order of the words matters* —
 is what the later versions are built on.
 
-The course solution itself is not published here (it belongs to the course). The first version of my own
-code is [v.0.5.0](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.5.0/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.5.0):
-three dictionaries, weighted random picks and learning statistics.
+The course solution itself is not published here (it belongs to the course). My first own program is
+[v.0.0.2](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.0.2/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.0.2):
+one window, the German→Russian list, weighted picks by frequency and session statistics. The next step,
+[v.0.5.0](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.5.0/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.5.0), added three dictionaries and split the code into modules.
 
 Today the word order comes only from open data (Leipzig Corpora Collection, Google Books Ngram, Tatoeba);
 the first word lists are no longer part of the project. Back to the [overview](../README.md).
