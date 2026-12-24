@@ -1,0 +1,38 @@
+# Secrets and local paths
+.env
+
+# Local environments and caches
+.venv/
+__pycache__/
+.ruff_cache/
+
+# Private: backups, all data and private tools (dictionaries_and_tools -> repository FlashCards_Dictionaries_and_Co)
+_archive.keep/
+dictionaries_and_tools/
+
+# IDE, test and build output
+.idea/
+.pytest_cache/
+.buildozer/
+bin/
+build_apk.log
+
+# Draft commit messages (local only)
+COMMIT_MESSAGES_DRAFT.md
+
+# Draft commit messages of git_comment_*.sh (local only)
+git_messages/
+
+# Internal working plan (author and assistant), not published
+TODO_031.md
+
+# Kotlin compiler cache, assistant settings, phone test logs (personal)
+.kotlin/
+.claude/
+test_logs_smartphone/
+
+# Local instructions for the repository scripts (private paths)
+GIT_REPOSITORIES.md
+
+# Saved GitHub page (reference only)
+README_en_github.md

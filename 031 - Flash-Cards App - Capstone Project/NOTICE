@@ -1,0 +1,14 @@
+Flash-Cards App
+Copyright (c) 2025-2026 Vitali Emelianov
+
+Code: MIT License (see LICENSE).
+
+Demo dictionaries (200 cards each of De_Ru, British_en, American_en): CC BY 4.0.
+Word order derived (counts turned into a rank order) from:
+- Leipzig Corpora Collection (Goldhahn, Eckart, Quasthoff 2012), CC BY 4.0;
+- Google Books Ngram, American English, version 20200217 (Michel et al., Science 2011), CC BY 3.0;
+- Tatoeba word counts, CC BY 2.0 FR (https://tatoeba.org).
+Russian translations: word by word with Google Translate and DeepL, proofread by the author.
+Details per version: data/README.md of each branch.
+
+The complete dictionaries are not part of this repository.

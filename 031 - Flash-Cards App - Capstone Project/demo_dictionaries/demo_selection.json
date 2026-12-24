@@ -1,0 +1,23 @@
+{
+ "rule": "200 per dictionary: 20 acronym cards + 36 per CEFR level A1..C1 at equal rank distances; no profane, no slurs, no decks",
+ "inputs": {
+  "American_en.csv": "01745fdfdcef",
+  "British_en.csv": "2aa813a5c37a",
+  "De_Ru.csv": "8c316d2e51b5",
+  "lists.csv": "8891fd0a2f56"
+ },
+ "dictionaries": {
+  "De_Ru": {
+   "cards": 200,
+   "acronyms": 20
+  },
+  "British_en": {
+   "cards": 200,
+   "acronyms": 20
+  },
+  "American_en": {
+   "cards": 200,
+   "acronyms": 20
+  }
+ }
+}
