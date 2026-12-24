@@ -135,6 +135,7 @@ class ExamPrepApp:
         # Bind fullscreen toggle keys
         self.root.bind("<F11>", self._toggle_fullscreen)
         self.root.bind("<Escape>", self._exit_fullscreen)
+        self.root.bind("<F1>", self._open_help)
         write_log("F11 and Escape bindings established.")
         ic("Fullscreen bindings configured")
 
@@ -154,6 +155,12 @@ class ExamPrepApp:
         except (tk.TclError, FileNotFoundError) as e:
             write_log(f"Warning: Could not load program icon: {e}")
             ic(f"Icon loading failed: {e}")
+
+    def _open_help(self, event=None):
+        """Open the HTML help (German, Russian, English) in the default browser."""
+        import webbrowser
+        path = os.path.join(DictionaryConfig.HELP_DIR, DictionaryConfig.HELP_FILE)
+        webbrowser.open("file://" + os.path.abspath(path))
 
     def _toggle_fullscreen(self, event=None):
         """Toggle fullscreen mode on/off."""
@@ -283,6 +290,14 @@ class ExamPrepApp:
             height=self.ui_config.TAB_HEADER_HEIGHT
         )
         self.tab_headers_frame.pack(fill="x", pady=self.ui_config.TAB_HEADER_PADY)
+        help_link = tk.Label(
+            self.tab_headers_frame, text="Hilfe / Справка (F1)", font=self.ui_config.TAB_TITLE_FONT + ("underline",),
+            fg=self.ui_config.HELP_LINK_COLOR, bg=self.ui_config.BACKGROUND_COLOR, cursor="hand2"
+        )
+        help_link.pack(side="right", padx=self.ui_config.TAB_TITLE_PADX)
+        help_link.bind("<Button-1>", self._open_help)
+        help_link.bind("<Enter>", lambda e: help_link.config(fg=self.ui_config.HELP_HOVER_COLOR))
+        help_link.bind("<Leave>", lambda e: help_link.config(fg=self.ui_config.HELP_LINK_COLOR))
 
         # Content container
         self.content_container = tk.Frame(

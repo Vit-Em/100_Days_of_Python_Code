@@ -28,7 +28,7 @@ Author: Vitali Emelianov
 
 ```
 v.1.0.0/
-├── PoT_§34aGWO.py                  # Main module: program entry point
+├── PoT_34aGWO.py                  # Main module: program entry point
 ├── modules/                        # Folder for individual modules
 │   ├── pot_gui.py                  # Main application class, orchestrates UI and holds session managers.
 │   ├── pot_config.py               # Configuration: All constants and settings.
@@ -42,19 +42,22 @@ v.1.0.0/
 │   ├── pot_performance_tracker.py  # Logic for retrieving and formatting statistics for the top bar.
 │   ├── pot_utils.py                # Utility functions and the StatsLineDisplay UI component.
 │   └── ...                         # Other helper modules.
-├── dictionaries/                   # Folder for dictionaries
-│   ├── words_pairs_de_ru.tsv       # Example German-Russian user dictionary
-│   └── default_dictionary.tsv      # Basic dictionary
-├── tests/                          # Folder for test data
-│   ├── text_tests.tsv              # Questions and answers for written tests
-│   └── oral_tests.tsv              # Questions and answers for oral tests
 ├── results/                        # Folder for statistics
 │   └── achievements.tsv            # Learning statistics (session data)
 ├── images/                         # Folder for application icons and images
+├── help/PointOfTests_Hilfe.html    # Help (DE/RU/EN)
+├── unit_tests/                     # pytest tests (52)
 ├── requirements.txt                # Python dependencies
-├── TODO.md                         # Development plan and progress
 └── README.md                       # Project description
 ```
+
+## Data
+
+The tests and dictionaries are not next to the code. The program takes each file from the first set that has it:
+1. `$FLASHCARDS_DATA/v.1/` or `031/dictionaries_and_tools/dictionaries/v.1/`: the author's own exam questions and dictionaries (private, not published);
+2. `$FLASHCARDS_DEMO/v.1/` or `031/demo_dictionaries/v.1/`: the public demo: a few general test questions, 40 terms with explanations (“Basic Wörterbuch”), 40 German-Russian words (“Dein Wörterbuch”); CC BY 4.0, written by `031/obvious_tools/make_dictionaries_v1.py`.
+
+Put your own files with the same columns into a set of your own to train on your material.
 
 ## Installation
 
@@ -75,8 +78,10 @@ v.1.0.0/
 
 1. **Start application** :
    ```bash
-   python PoT_§34aGWO.py
+   python PoT_34aGWO.py
    ```
+
+   **Help**: the link “Hilfe / Справка (F1)” at the right of the tab bar, or **F1**, opens `help/PointOfTests_Hilfe.html` (German, Russian, English, with screenshots). **F11** toggles full screen, **Esc** leaves it.
 
 2. **"Written Tests" Tab** :
    - Select one or more topics to filter the multiple-choice questions.
@@ -84,7 +89,7 @@ v.1.0.0/
    - Use the "Back" and "Next" buttons to navigate between questions.
 
 3. **"Oral Tests" / "Flashcards" Tab** :
-   - Practice individual questions. Use the "Antwort" button to reveal the answer.
+   - Practice individual questions: "Bekannt" counts as right; "Unbekannt" reveals the answer (counts as wrong), a second click goes on.
    - The "FlashCards-modus" checkbox switches to flashcard training using the dictionaries.
    - Navigate with "Back", "Next", "Known", and "Unknown" buttons.
 
@@ -135,7 +140,7 @@ This project is licensed under the [MIT License](https://opensource.org/licenses
 
 ```
 v.1.0.0/
-├── PoT_§34aGWO.py                  # Hauptmodul: Programmeinstiegspunkt
+├── PoT_34aGWO.py                  # Hauptmodul: Programmeinstiegspunkt
 ├── modules/                        # Ordner für einzelne Module
 │   ├── pot_gui.py                  # Hauptanwendungsklasse, orchestriert die Benutzeroberfläche und verwaltet Sitzungsmanager.
 │   ├── pot_config.py               # Konfiguration: Alle Konstanten und Einstellungen.
@@ -149,19 +154,22 @@ v.1.0.0/
 │   ├── pot_performance_tracker.py  # Logik zum Abrufen und Formatieren von Statistiken für die obere Leiste.
 │   ├── pot_utils.py                # Dienstprogrammfunktionen und die UI-Komponente StatsLineDisplay.
 │   └── ...                         # Andere Hilfsmodule.
-├── dictionaries/                   # Ordner für Wörterbücher
-│   ├── words_pairs_de_ru.tsv       # Beispiel Deutsch-Russisches Benutzerwörterbuch
-│   └── default_dictionary.tsv      # Grundwortschatz
-├── tests/                          # Ordner für Testdaten
-│   ├── text_tests.tsv              # Fragen und Antworten für schriftliche Tests
-│   └── oral_tests.tsv              # Fragen und Antworten für mündliche Tests
 ├── results/                        # Ordner für Statistiken
 │   └── achievements.tsv            # Lernstatistiken (Sitzungsdaten)
 ├── images/                         # Ordner für Anwendungssymbole und Bilder
+├── help/PointOfTests_Hilfe.html    # Hilfe (DE/RU/EN)
+├── unit_tests/                     # pytest-Tests (52)
 ├── requirements.txt                # Python-Abhängigkeiten
-├── TODO.md                         # Entwicklungsplan und Fortschritt
 └── README.md                       # Projektbeschreibung
 ```
+
+## Daten
+
+Tests und Wörterbücher liegen nicht neben dem Code. Das Programm nimmt jede Datei aus dem ersten Satz, der sie enthält:
+1. `$FLASHCARDS_DATA/v.1/` oder `031/dictionaries_and_tools/dictionaries/v.1/`: die eigenen Prüfungsfragen und Wörterbücher des Autors (privat, nicht veröffentlicht);
+2. `$FLASHCARDS_DEMO/v.1/` oder `031/demo_dictionaries/v.1/`: die öffentliche Demo: einige allgemeine Testfragen, 40 Begriffe mit Erklärungen („Basic Wörterbuch“), 40 Wörter Deutsch-Russisch („Dein Wörterbuch“); CC BY 4.0, erzeugt von `031/obvious_tools/make_dictionaries_v1.py`.
+
+Eigene Dateien mit denselben Spalten in einem eigenen Satz ablegen, um mit eigenem Material zu üben.
 
 ## Installation
 
@@ -182,8 +190,10 @@ v.1.0.0/
 
 1. **Anwendung starten** :
    ```bash
-   python PoT_§34aGWO.py
+   python PoT_34aGWO.py
    ```
+
+   **Hilfe**: der Link „Hilfe / Справка (F1)“ rechts in der Reiterleiste oder **F1** öffnet `help/PointOfTests_Hilfe.html` (Deutsch, Russisch, Englisch, mit Screenshots). **F11** schaltet den Vollbildmodus um, **Esc** verlässt ihn.
 
 2. **Registerkarte "Schriftliche Tests"** :
    - Wählen Sie ein oder mehrere Themen aus, um die Multiple-Choice-Fragen zu filtern.
@@ -191,7 +201,7 @@ v.1.0.0/
    - Verwenden Sie die Schaltflächen "Zurück" und "Weiter", um zwischen den Fragen zu navigieren.
 
 3. **Registerkarte "Mündliche Tests" / "Flashcards"** :
-   - Üben Sie einzelne Fragen. Verwenden Sie die Schaltfläche "Antwort", um die Antwort anzuzeigen.
+   - Üben Sie einzelne Fragen: „Bekannt“ zählt als richtig; „Unbekannt“ deckt die Antwort auf (zählt als falsch), ein zweiter Klick geht weiter.
    - Die Checkbox "FlashCards-modus" schaltet auf Lernkarten-Training mittels der Wörterbücher um.
    - Navigieren Sie mit den Schaltflächen "Zurück", "Weiter", "Bekannt" und "Unbekannt".
 
@@ -239,7 +249,7 @@ Dieses Projekt ist unter der [MIT-Lizenz](https://opensource.org/licenses/MIT) l
 
 ```
 v.1.0.0/
-├── PoT_§34aGWO.py                  # Основной модуль: точка входа в программу
+├── PoT_34aGWO.py                  # Основной модуль: точка входа в программу
 ├── modules/                        # Папка для отдельных модулей
 │   ├── pot_gui.py                  # Основной класс приложения, организует пользовательский интерфейс и содержит менеджеры сессий.
 │   ├── pot_config.py               # Конфигурация: Все константы и настройки.
@@ -253,19 +263,22 @@ v.1.0.0/
 │   ├── pot_performance_tracker.py  # Логика для получения и форматирования статистики для верхней панели.
 │   ├── pot_utils.py                # Вспомогательные функции и компонент пользовательского интерфейса StatsLineDisplay.
 │   └── ...                         # Другие вспомогательные модули.
-├── dictionaries/                   # Папка для словарей
-│   ├── words_pairs_de_ru.tsv       # Пример немецко-русского пользовательского словаря
-│   └── default_dictionary.tsv      # Базовый словарь
-├── tests/                          # Папка для тестовых данных
-│   ├── text_tests.tsv              # Вопросы и ответы для письменных тестов
-│   └── oral_tests.tsv              # Вопросы и ответы для устных тестов
 ├── results/                        # Папка для статистики
 │   └── achievements.tsv            # Статистика обучения (данные сессий)
 ├── images/                         # Папка для иконок и изображений приложения
+├── help/PointOfTests_Hilfe.html    # Справка (DE/RU/EN)
+├── unit_tests/                     # тесты pytest (52)
 ├── requirements.txt                # Зависимости Python
-├── TODO.md                         # План разработки и прогресс
 └── README.md                       # Описание проекта
 ```
+
+## Данные
+
+Тесты и словари лежат не рядом с кодом. Программа берёт каждый файл из первого набора, где он есть:
+1. `$FLASHCARDS_DATA/v.1/` или `031/dictionaries_and_tools/dictionaries/v.1/`: собственные экзаменационные вопросы и словари автора (приватные, не публикуются);
+2. `$FLASHCARDS_DEMO/v.1/` или `031/demo_dictionaries/v.1/`: публичное демо: несколько общих тестовых вопросов, 40 понятий с объяснениями («Basic Wörterbuch»), 40 немецко-русских слов («Dein Wörterbuch»); CC BY 4.0, создаётся `031/obvious_tools/make_dictionaries_v1.py`.
+
+Чтобы заниматься по своему материалу, положите свои файлы с теми же столбцами в собственный набор.
 
 ## Установка
 
@@ -286,8 +299,10 @@ v.1.0.0/
 
 1. **Запустите приложение** :
    ```bash
-   python PoT_§34aGWO.py
+   python PoT_34aGWO.py
    ```
+
+   **Справка**: ссылка «Hilfe / Справка (F1)» справа в строке вкладок или **F1** открывает `help/PointOfTests_Hilfe.html` (немецкий, русский, английский, со скриншотами). **F11** — полноэкранный режим, **Esc** — выход из него.
 
 2. **Вкладка "Письменные тесты"** :
    - Выберите одну или несколько тем для фильтрации вопросов с несколькими вариантами ответов.
@@ -295,7 +310,7 @@ v.1.0.0/
    - Используйте кнопки "Назад" и "Далее" для навигации между вопросами.
 
 3. **Вкладка "Устные тесты" / "Карточки"** :
-   - Практикуйтесь в отдельных вопросах. Используйте кнопки "Знаю" и "Не знаю", чтобы показать ответ или пометить его знаемым.
+   - Практикуйтесь в отдельных вопросах: «Bekannt» (знаю) — засчитывается как верно; «Unbekannt» (не знаю) открывает ответ (засчитывается как неверно), второе нажатие ведёт дальше.
    - Флажок "FlashCards-modus" переключает на тренировку с карточками с использованием словарей.
    - Навигация с помощью кнопок "Назад", "Знаю" и "Не знаю", "Далее".
 

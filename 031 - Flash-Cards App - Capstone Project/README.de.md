@@ -29,6 +29,7 @@ Der Baum zeigt, woher jede Version stammt: die Desktop-Linie, die mobile Linie, 
 | | Version | Was sich änderte | Ausprobieren |
 |---|---|---|---|
 | 🌱 | **v.0.0.0** | Das Abschlussprojekt des Kurses: Tkinter, eine CSV Deutsch→Russisch. | [lesen](v.0/README.de.md) |
+| 🌿 | **v.0.0.2** | Mein erstes eigenes Programm: ein Fenster, Deutsch→Russisch, gewichtet nach Worthäufigkeit, Sitzungsstatistik. | [öffnen](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.0.2/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.0.2) |
 | 🧠 | **v.0.5.0** | Drei Wörterbücher (DE, Britisch, Amerikanisch → RU), gewichtete Zufallsauswahl, Lernstatistik. | [öffnen](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.5.0/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.5.0) |
 | 🧰 | **v.0.8.0** | Vier Wörterbücher, ein eigenes Wörterbuch (beliebige Frage-Antwort-Sammlung), schrittweises Laden, intelligenter Zeilenumbruch. | [open](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.8.0/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.8.0) |
 | 📱 | **v.0.6.0** | Erster mobiler Versuch: Kivy / KivyMD, eine APK. Lief auf einem echten Tablet und zeigte, was ein Handy braucht. | [open](https://github.com/Vit-Em/100_Days_of_Python_Code/tree/v.0.6.0/031%20-%20Flash-Cards%20App%20-%20Capstone%20Project/v.0/v.0.6.0) |
@@ -49,7 +50,7 @@ Der Baum zeigt, woher jede Version stammt: die Desktop-Linie, die mobile Linie, 
 
 - *Ich will es in 10 Sekunden sehen* → das GIF oben auf der Seite jeder Version.
 - *Ich will es starten* → jede README hat einen dreizeiligen **Run**-Block.
-- *Ich will den Code der Reise lesen* → erst v.0.5.0, dann v.0.8.0, dann v.6.
+- *Ich will den Code der Reise lesen* → erst v.0.0.2, dann v.0.5.0, dann v.0.8.0, dann v.6.
 
 ## Credits & Lizenz
 

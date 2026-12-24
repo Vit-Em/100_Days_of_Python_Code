@@ -1,0 +1,201 @@
+Weight,Word_1,Part_1,Word_2,Part_2
+100,das Haus,Substantiv,дом,существительное
+100,die Frau,Substantiv,женщина / жена,существительное
+100,der Mann,Substantiv,мужчина / муж,существительное
+100,das Kind,Substantiv,ребёнок,существительное
+100,der Tag,Substantiv,день,существительное
+100,die Zeit,Substantiv,время,существительное
+100,das Jahr,Substantiv,год,существительное
+100,die Stadt,Substantiv,город,существительное
+100,das Wasser,Substantiv,вода,существительное
+100,das Brot,Substantiv,хлеб,существительное
+100,die Schule,Substantiv,школа,существительное
+100,der Freund,Substantiv,друг,существительное
+100,sein,Verb,быть,глагол
+100,haben,Verb,иметь,глагол
+100,gehen,Verb,идти,глагол
+100,kommen,Verb,приходить,глагол
+100,machen,Verb,делать,глагол
+100,sagen,Verb,сказать,глагол
+100,sehen,Verb,видеть,глагол
+100,essen,Verb,есть (пищу),глагол
+100,trinken,Verb,пить,глагол
+100,wohnen,Verb,жить (проживать),глагол
+100,gut,Adjektiv,хороший,прилагательное
+100,groß,Adjektiv,большой,прилагательное
+100,klein,Adjektiv,маленький,прилагательное
+100,neu,Adjektiv,новый,прилагательное
+100,alt,Adjektiv,старый,прилагательное
+100,schön,Adjektiv,красивый,прилагательное
+100,heute,Adverb,сегодня,наречие
+100,hier,Adverb,здесь,наречие
+100,jetzt,Adverb,сейчас,наречие
+100,immer,Adverb,всегда,наречие
+100,mit,Präposition,с,предлог
+100,in,Präposition,в,предлог
+100,und,Konjunktion,и,союз
+100,ich,Pronomen,я,местоимение
+100,die Arbeit,Substantiv,работа,существительное
+100,die Wohnung,Substantiv,квартира,существительное
+100,der Bahnhof,Substantiv,вокзал,существительное
+100,das Wetter,Substantiv,погода,существительное
+100,die Reise,Substantiv,поездка / путешествие,существительное
+100,der Urlaub,Substantiv,отпуск,существительное
+100,das Geschenk,Substantiv,подарок,существительное
+100,die Rechnung,Substantiv,счёт,существительное
+100,der Termin,Substantiv,назначенная встреча / приём,существительное
+100,die Erfahrung,Substantiv,опыт,существительное
+100,der Schlüssel,Substantiv,ключ,существительное
+100,die Gesundheit,Substantiv,здоровье,существительное
+100,arbeiten,Verb,работать,глагол
+100,kaufen,Verb,покупать,глагол
+100,bezahlen,Verb,платить,глагол
+100,fahren,Verb,ехать,глагол
+100,warten,Verb,ждать,глагол
+100,helfen,Verb,помогать,глагол
+100,vergessen,Verb,забывать,глагол
+100,erklären,Verb,объяснять,глагол
+100,verstehen,Verb,понимать,глагол
+100,bekommen,Verb,получать,глагол
+100,billig,Adjektiv,дешёвый,прилагательное
+100,teuer,Adjektiv,дорогой,прилагательное
+100,krank,Adjektiv,больной,прилагательное
+100,müde,Adjektiv,усталый,прилагательное
+100,freundlich,Adjektiv,дружелюбный,прилагательное
+100,pünktlich,Adjektiv,пунктуальный,прилагательное
+100,oft,Adverb,часто,наречие
+100,manchmal,Adverb,иногда,наречие
+100,bald,Adverb,скоро,наречие
+100,gestern,Adverb,вчера,наречие
+100,ohne,Präposition,без,предлог
+100,weil,Konjunktion,потому что,союз
+100,deshalb,Adverb,поэтому,наречие
+100,jemand,Pronomen,кто-то,местоимение
+100,die Entscheidung,Substantiv,решение,существительное
+100,die Gesellschaft,Substantiv,общество,существительное
+100,die Umwelt,Substantiv,окружающая среда,существительное
+100,der Vertrag,Substantiv,договор,существительное
+100,die Bewerbung,Substantiv,заявление о приёме на работу,существительное
+100,die Ausbildung,Substantiv,профессиональное обучение,существительное
+100,die Meinung,Substantiv,мнение,существительное
+100,der Vorteil,Substantiv,преимущество,существительное
+100,der Nachteil,Substantiv,недостаток,существительное
+100,die Möglichkeit,Substantiv,возможность,существительное
+100,die Verantwortung,Substantiv,ответственность,существительное
+100,das Gesetz,Substantiv,закон,существительное
+100,entscheiden,Verb,решать,глагол
+100,vorschlagen,Verb,предлагать,глагол
+100,sich erinnern,Verb,вспоминать,глагол
+100,sich bewerben,Verb,подавать заявление (на работу),глагол
+100,vermeiden,Verb,избегать,глагол
+100,verbessern,Verb,улучшать,глагол
+100,vergleichen,Verb,сравнивать,глагол
+100,unterstützen,Verb,поддерживать,глагол
+100,bestätigen,Verb,подтверждать,глагол
+100,teilnehmen,Verb,участвовать,глагол
+100,wichtig,Adjektiv,важный,прилагательное
+100,möglich,Adjektiv,возможный,прилагательное
+100,zufrieden,Adjektiv,довольный,прилагательное
+100,ehrlich,Adjektiv,честный,прилагательное
+100,gefährlich,Adjektiv,опасный,прилагательное
+100,selbstständig,Adjektiv,самостоятельный,прилагательное
+100,trotzdem,Adverb,тем не менее,наречие
+100,allerdings,Adverb,однако,наречие
+100,ziemlich,Adverb,довольно,наречие
+100,unterwegs,Adverb,в пути,наречие
+100,während,Präposition,во время,предлог
+100,obwohl,Konjunktion,хотя,союз
+100,damit,Konjunktion,чтобы,союз
+100,niemand,Pronomen,никто,местоимение
+100,die Voraussetzung,Substantiv,предпосылка / условие,существительное
+100,die Auswirkung,Substantiv,последствие / влияние,существительное
+100,die Herausforderung,Substantiv,вызов / трудная задача,существительное
+100,die Nachhaltigkeit,Substantiv,устойчивость (экологическая),существительное
+100,die Behörde,Substantiv,ведомство / орган власти,существительное
+100,der Zusammenhang,Substantiv,взаимосвязь,существительное
+100,die Untersuchung,Substantiv,исследование / расследование,существительное
+100,die Bedingung,Substantiv,условие,существительное
+100,der Aufwand,Substantiv,затраты (усилий),существительное
+100,die Einschränkung,Substantiv,ограничение,существительное
+100,das Verhalten,Substantiv,поведение,существительное
+100,der Eindruck,Substantiv,впечатление,существительное
+100,beeinflussen,Verb,влиять,глагол
+100,berücksichtigen,Verb,учитывать,глагол
+100,gewährleisten,Verb,обеспечивать / гарантировать,глагол
+100,verzichten,Verb,отказываться,глагол
+100,ermöglichen,Verb,делать возможным,глагол
+100,beurteilen,Verb,оценивать,глагол
+100,durchsetzen,Verb,добиваться / проводить (решение),глагол
+100,verursachen,Verb,вызывать / причинять,глагол
+100,überzeugen,Verb,убеждать,глагол
+100,zunehmen,Verb,увеличиваться,глагол
+100,erheblich,Adjektiv,значительный,прилагательное
+100,vorläufig,Adjektiv,предварительный / временный,прилагательное
+100,zuverlässig,Adjektiv,надёжный,прилагательное
+100,umstritten,Adjektiv,спорный,прилагательное
+100,vielfältig,Adjektiv,разнообразный,прилагательное
+100,ausreichend,Adjektiv,достаточный,прилагательное
+100,ohnehin,Adverb,и так / всё равно,наречие
+100,keineswegs,Adverb,ни в коем случае,наречие
+100,dennoch,Adverb,всё же,наречие
+100,bislang,Adverb,до сих пор,наречие
+100,aufgrund,Präposition,на основании / из-за,предлог
+100,sofern,Konjunktion,если / поскольку,союз
+100,indem,Konjunktion,"тем, что (способ действия)",союз
+100,sämtliche,Pronomen,все без исключения,местоимение
+100,die Rechtsprechung,Substantiv,судебная практика / правосудие,существительное
+100,die Gepflogenheit,Substantiv,обычай / привычка,существительное
+100,die Abwägung,Substantiv,взвешивание (доводов),существительное
+100,die Befugnis,Substantiv,полномочие,существительное
+100,die Fahrlässigkeit,Substantiv,неосторожность / халатность,существительное
+100,der Vorbehalt,Substantiv,оговорка,существительное
+100,die Gewährleistung,Substantiv,гарантия,существительное
+100,die Zuständigkeit,Substantiv,компетенция / подведомственность,существительное
+100,die Verhältnismäßigkeit,Substantiv,соразмерность,существительное
+100,der Sachverhalt,Substantiv,обстоятельства дела,существительное
+100,die Wechselwirkung,Substantiv,взаимодействие,существительное
+100,der Widerspruch,Substantiv,противоречие / возражение,существительное
+100,beanstanden,Verb,предъявлять претензию,глагол
+100,erwägen,Verb,обдумывать / рассматривать,глагол
+100,veranlassen,Verb,распорядиться / побудить,глагол
+100,beimessen,Verb,придавать (значение),глагол
+100,unterbinden,Verb,пресекать,глагол
+100,einräumen,Verb,признавать / предоставлять,глагол
+100,bewerkstelligen,Verb,осуществить / справиться,глагол
+100,abwägen,Verb,взвешивать,глагол
+100,erörtern,Verb,обсуждать,глагол
+100,hinterfragen,Verb,подвергать сомнению,глагол
+100,unerlässlich,Adjektiv,обязательный / необходимый,прилагательное
+100,zweckmäßig,Adjektiv,целесообразный,прилагательное
+100,nachvollziehbar,Adjektiv,понятный / обоснованный,прилагательное
+100,eigenmächtig,Adjektiv,самовольный,прилагательное
+100,ausschlaggebend,Adjektiv,решающий,прилагательное
+100,vorsätzlich,Adjektiv,умышленный,прилагательное
+100,gleichwohl,Adverb,тем не менее,наречие
+100,mithin,Adverb,следовательно,наречие
+100,schlechthin,Adverb,вообще / как таковой,наречие
+100,geradezu,Adverb,прямо-таки,наречие
+100,zufolge,Präposition,согласно,предлог
+100,wenngleich,Konjunktion,хотя,союз
+100,insofern,Adverb,в этом отношении,наречие
+100,etwaig,Adjektiv,возможный / случайный,прилагательное
+100,EU,Abkürzung,Европейский союз (Europäische Union),аббревиатура
+100,GmbH,Abkürzung,общество с ограниченной ответственностью (Gesellschaft mit beschränkter Haftung),аббревиатура
+100,AG,Abkürzung,акционерное общество (Aktiengesellschaft),аббревиатура
+100,usw.,Abkürzung,и так далее (und so weiter),аббревиатура
+100,z. B.,Abkürzung,например (zum Beispiel),аббревиатура
+100,bzw.,Abkürzung,или / соответственно (beziehungsweise),аббревиатура
+100,d. h.,Abkürzung,то есть (das heißt),аббревиатура
+100,ca.,Abkürzung,около / приблизительно (circa),аббревиатура
+100,Nr.,Abkürzung,номер (Nummer),аббревиатура
+100,Str.,Abkürzung,улица (Straße),аббревиатура
+100,Tel.,Abkürzung,телефон (Telefon),аббревиатура
+100,PLZ,Abkürzung,почтовый индекс (Postleitzahl),аббревиатура
+100,MwSt.,Abkürzung,НДС (Mehrwertsteuer),аббревиатура
+100,Kfz,Abkürzung,автотранспортное средство (Kraftfahrzeug),аббревиатура
+100,Lkw,Abkürzung,грузовик (Lastkraftwagen),аббревиатура
+100,Pkw,Abkürzung,легковой автомобиль (Personenkraftwagen),аббревиатура
+100,ÖPNV,Abkürzung,общественный транспорт (öffentlicher Personennahverkehr),аббревиатура
+100,Azubi,Abkürzung,ученик (проф. обучение) (Auszubildende(r)),аббревиатура
+100,WG,Abkürzung,"квартира, снимаемая вскладчину (Wohngemeinschaft)",аббревиатура
+100,ggf.,Abkürzung,при необходимости (gegebenenfalls),аббревиатура
