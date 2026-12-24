@@ -3,9 +3,22 @@ import time, os, webbrowser, threading, pandas as pd, tkinter as tk
 from . import card_logic, statistics
 from .data_handler import data_file
 
-BACKGROUND_COLOR = "#B1DDC6"
-FRONTSIDE_COLOR = "#FFFFFF"
-BACKSIDE_COLOR = "#91c2af"
+# Palette "Notion style" (images/*.svg)
+BACKGROUND_COLOR = "#E8ECE6"
+FRONTSIDE_COLOR = "#FCFBF9"
+BACKSIDE_COLOR = "#354035"
+FRONT_TEXT = "#262B28"
+BACK_TEXT = "#ECEAE4"
+LINK_COLOR = "#5C665E"
+HOVER_COLOR = "#B85A52"
+CARD_Y = 276  # card centre: the card (800x500) starts at y=26, the help link sits above it
+
+
+def word_font(text):
+    """Shorter font for long entries, so that wrapped lines stay below the title (like v.0.8.0)."""
+    n = len(str(text))
+    return ("Arial", 60 if n <= 12 else 44 if n <= 24 else 32, "bold")
+
 FRONTSIDE_TITLE = "Word_1"
 FRONTSIDE_PROP = "Part_1"
 BACKSIDE_TITLE = "Word_2"
@@ -83,21 +96,15 @@ class FlashcardApp:
         )
         self.card_front_img = tk.PhotoImage(file="images/card_front.png")
         self.card_back_img = tk.PhotoImage(file="images/card_back.png")
-        self.canvas.create_image(400, 263, image=self.card_front_img)
-        self.canvas.grid(row=1, column=0, columnspan=5)
+        self.canvas.create_image(400, CARD_Y, image=self.card_front_img)
+        self.canvas.grid(row=1, column=0, columnspan=5, pady=(0, 10))  # gap card - buttons
 
         # Help label
-        self.help_label = tk.Label(
-            self.window,
-            text="Hilfe / Help / Справка",
-            font=("Arial", 12),
-            fg="#246484",
-            cursor="hand2",
-        )
-        self.help_label.grid(row=1, column=2, sticky="n")
-        self.help_label.bind("<Button-1>", self.open_help)
-        self.help_label.bind("<Enter>", self.on_enter)
-        self.help_label.bind("<Leave>", self.on_leave)
+        # canvas text has no background of its own: drawn 4 px above the card
+        self.help_text = "Hilfe / Help / Справка"
+        self.canvas.tag_bind("help", "<Button-1>", self.open_help)
+        self.canvas.tag_bind("help", "<Enter>", self.on_enter)
+        self.canvas.tag_bind("help", "<Leave>", self.on_leave)
 
         self.current_card = card_logic.weighted_choice(self.data)
         self.click_times = []
@@ -109,20 +116,21 @@ class FlashcardApp:
             text=f"{self.unknown_count}",
             font=("Arial", 24),
             bg=BACKGROUND_COLOR,
+            fg=FRONT_TEXT,
         )
         self.unknown_label.grid(row=3, column=0)
         self.cross_image = tk.PhotoImage(file="images/wrong.png")
         self.unknown_button = tk.Button(
-            image=self.cross_image, highlightthickness=0, command=self.mark_unknown
+            image=self.cross_image, highlightthickness=0, bd=0, relief="flat", bg=BACKGROUND_COLOR, activebackground=BACKGROUND_COLOR, command=self.mark_unknown
         )
         self.unknown_button.grid(row=3, column=1, padx=20)
         self.timer_label = tk.Label(
-            self.window, text="00.0", font=("Arial", 24), bg=BACKGROUND_COLOR
+            self.window, text="00.0", font=("Arial", 24), bg=BACKGROUND_COLOR, fg=FRONT_TEXT
         )
         self.timer_label.grid(row=3, column=2)
         self.check_image = tk.PhotoImage(file="images/right.png")
         self.known_button = tk.Button(
-            image=self.check_image, highlightthickness=0, command=self.mark_known
+            image=self.check_image, highlightthickness=0, bd=0, relief="flat", bg=BACKGROUND_COLOR, activebackground=BACKGROUND_COLOR, command=self.mark_known
         )
         self.known_button.grid(row=3, column=3, padx=20)
         self.known_count = 0
@@ -131,6 +139,7 @@ class FlashcardApp:
             text=f"{self.known_count}",
             font=("Arial", 24),
             bg=BACKGROUND_COLOR,
+            fg=FRONT_TEXT,
         )
         self.known_label.grid(row=3, column=4)
         self.start_timer()
@@ -157,9 +166,9 @@ class FlashcardApp:
 
         # Update the help label text based on the selected dictionaries
         if self.deutsch_var.get():
-            self.help_label.config(text="Hilfe / Справка")
+            self.help_text = "Hilfe / Справка"
         else:
-            self.help_label.config(text="Help / Справка")
+            self.help_text = "Help / Справка"
 
         self.next_card()
 
@@ -268,49 +277,59 @@ class FlashcardApp:
             )
 
     def on_enter(self, event):
-        self.help_label.config(fg="red")  # oder eine andere Farbe
+        self.canvas.itemconfig("help", fill=HOVER_COLOR)
+        self.canvas.config(cursor="hand2")
 
     def on_leave(self, event):
-        self.help_label.config(fg="#246484")  # Originalfarbe
+        self.canvas.itemconfig("help", fill=LINK_COLOR)
+        self.canvas.config(cursor="")
+
+    def draw_help(self):
+        self.canvas.create_text(400, CARD_Y - 250 - 4, text=self.help_text, font=("Arial", 12),
+                                fill=LINK_COLOR, anchor="s", tags="help")
 
     def display_card(self):
         if self.card_side == "front":
             self.canvas.delete("all")
-            self.canvas.create_image(400, 263, image=self.card_front_img)
+            self.canvas.create_image(400, CARD_Y, image=self.card_front_img)
 
             # Set the front flashcard title based on the source
             source = self.current_card.get("source", "deutsch")  # Default to "Deutsch"
             title = "Deutsch" if source == "deutsch" else "English"
-            self.canvas.create_text(400, 120, text=title, font=("Arial", 24))
+            self.canvas.create_text(400, 120, text=title, font=("Arial", 24), fill=FRONT_TEXT)
 
             # Zugriff auf das neue Feld 'Part_1' (zuvor 'Wortart de')
             front_property = self.current_card.get(FRONTSIDE_PROP, "Unbekannt")
-            self.canvas.create_text(400, 150, text=front_property, font=("Arial", 18))
+            self.canvas.create_text(400, 150, text=front_property, font=("Arial", 18), fill=FRONT_TEXT)
 
             self.canvas.create_text(
                 400,
                 263,
                 text=self.current_card[FRONTSIDE_TITLE],
-                font=("Arial", 60, "bold"),
+                font=word_font(self.current_card[FRONTSIDE_TITLE]),
+                fill=FRONT_TEXT,
+                width=700, justify="center",  # long translations wrap inside the card
             )
-            self.help_label.config(bg=FRONTSIDE_COLOR)
+            self.draw_help()
             self.start_time = time.perf_counter()
         else:
             self.canvas.delete("all")
-            self.canvas.create_image(400, 263, image=self.card_back_img)
-            self.canvas.create_text(400, 120, text="Русский", font=("Arial", 24))
+            self.canvas.create_image(400, CARD_Y, image=self.card_back_img)
+            self.canvas.create_text(400, 120, text="Русский", font=("Arial", 24), fill=BACK_TEXT)
 
             # Zugriff auf das neue Feld 'Part_2' (zuvor 'Часть речи')
             back_property = self.current_card.get(BACKSIDE_PROP, "Неизвестно")
-            self.canvas.create_text(400, 150, text=back_property, font=("Arial", 18))
+            self.canvas.create_text(400, 150, text=back_property, font=("Arial", 18), fill=BACK_TEXT)
 
             self.canvas.create_text(
                 400,
                 230,
                 text=self.current_card[BACKSIDE_TITLE],
-                font=("Arial", 60, "bold"),
+                font=word_font(self.current_card[BACKSIDE_TITLE]),
+                fill=BACK_TEXT,
+                width=700, justify="center",  # long translations wrap inside the card
             )
-            self.help_label.config(bg=BACKSIDE_COLOR)
+            self.draw_help()
 
     def next_card(self):
         try:

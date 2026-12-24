@@ -1,170 +1,53 @@
-# Flashcard-Anwendung (Deutsch - Russisch)
+# Flash-Cards v.0.5.0
 
-> **Demo dictionaries only.** `data/` holds three demo dictionaries of 200 cards each (German-Russian, British English-Russian, American English-Russian), so the word counts named below describe the full dictionaries, which are not published.
-> The data files are named neutrally (`De_Ru.csv`, `British_en.csv`, `American_en.csv`); the content is the demo
-> (CC BY 4.0, built by `obvious_tools/make_demo_v0.py` from the same selection as the later versions). The complete dictionaries are not published.
-> Do not run Docker or Buildozer for this version: it is a desktop Tkinter program and needs neither.
+*[Русский](README.ru.md) · [Deutsch](README.de.md)*
 
-## Beschreibung
+The first modular version: three dictionaries to choose from, weighted picks by word frequency and learning statistics. A desktop Tkinter program.
 
-Dieses Programm ist ein interaktives Flashcard-Anwendung, 
-das beim Erlernen von deutschen Vokabeln mit russischen 
-Übersetzungen hilft. Es verwendet eine gewichtete Auswahl 
-von je 200 (Demo) deutschen, britisch englischen und 
-amerikanisch englischen Vokabeln, um das Lernen zu 
-optimieren, und speichert die Übungsstatistiken über 
-Ihren Lernfortschritte in eine Textdatei als eine Tabelle.
-Die 5 Version beinhaltet eine Vorgabe für dynamische 
-Aktualisierung von Lern-Wörtebüche aber zurzeit verwendet 
-nur die lokale Wort-Daten (s. Daten).
+![Program window](images/FlashcardsHilfe_front_view.png)
 
-## Projektstruktur
+## Run
 
-Flashcards/
-├── Flash_Cards_main.py							# Hauptmodul: Startpunkt des Programms
-├── modules/									# Ordner für die einzelnen Module
-│ ├── gui.py									# GUI-Modul: Tkinter-Fenster, Canvas, Buttons, etc.
-│ ├── statistics.py								# Statistik-Modul: Speichern, Laden, Berechnen von Statistiken
-│ ├── data_handler.py							# Daten-Modul: Laden und Speichern der Vokabeldaten (CSV)
-│ ├── card_logic.py								# Modul für die Kartenlogik: Auswahl, Anzeigen, Umdrehen
-│ └── init.py									# Macht 'modules' zu einem importierbaren Paket
-├── data/										# Ordner für die Daten
-│ ├── De_Ru.csv		# Datenbank mit DEU/RUS-Lerninhalt, strukturiert als eine Spreadsheet-ASCII-Datei 
-│ ├── British_en.csv					# Datenbank mit ENG/RUS-Lerninhalt, strukturiert als eine Spreadsheet-ASCII-Datei
-│ ├── American_en.csv				# Datenbank mit ENG/RUS-Lerninhalt, strukturiert als eine Spreadsheet-ASCII-Datei
-│ └── achievements.csv							# Lernstatistik für Selbstkontrolle und Motivation
-├── images/										# Ordner für die Bilder
-│ ├── card_front.png							# Vorderseite von Flashkarte
-│ ├── card_back.png								# Rückseite von Flashkarte
-│ ├── right.png									# "Ich_weiß"/"I_know"-Knopf: Befehl die nächste Flashkarte zeigen
-│ └── wrong.png									# "Ich_weiß_nicht"/"Idon't_know"-Knopf: Befehl die Rückseite von Flashkarte zeigen und mit nächstem Klick die Forderseite nächster Flashkarte zeigen
-├── help/										# Ordner für die Hilfedateien
-│ ├── FlashcardsHilfe.odt						# Hilfedatei im OpenDocument Text Format
-│ └── FlashcardsHilfe.xml						# Hilfedatei im XML Format
-└── README.md									# Kurze Beschreibung des Projekts
+```bash
+pip install -r requirements.txt   # Tkinter comes with Python (Linux: python3-tk)
+python Flash_Cards_main_v5.py
+```
 
+Start it from this folder (images and statistics are found relative to it).
 
-### Module
-*   Flash_Cards_main.py: Startet die Anwendung und verbindet die Module.
-*   modules/gui.py: Verwaltet die grafische Benutzeroberfläche (GUI) der Anwendung.
-*   modules/statistics.py: Speichert und verwaltet die Lernstatistiken.
-*   modules/data_handler.py: Lädt die Vokabeldaten aus der CSV-Datei.
-*   modules/card_logic.py: Steuert die Logik für die Auswahl der Vokabelkarten.
+## How it works
 
-### Daten
-*   data/De_Ru.csv: Enthält die 200 (Demo) von DEU-Vokabelnpaaren und Übersetzungen auf Russisch.
-*   data/British_en.csv: Enthält die 200 (Demo) von britischen ENG-Vokabelnpaaren (von B1 bis C1 level) und Übersetzungen auf Russisch.
-*	data/American_en.csv: Enthält die 200 (Demo) von amerikanischen ENG-Vokabelnpaaren und Übersetzungen auf Russisch.
-*	data/achievements.csv: Speichert die Lernstatistiken.
+- **Dictionaries:** the check boxes at the top choose Deutsch, British English and American English (several at once).
+- **Card:** front: word and part of speech; back: Russian translation and part of speech. Long entries wrap and get a smaller font.
+- **❌** first click turns the card over; the second one counts the word as unknown and shows the next card.
+- **✅** counts the word as known and shows the next card.
+- **Timer** between the buttons: seconds spent on the current card. **Counters:** unknown left, known right.
+- **Weighted choice:** frequent words come up more often (column `Weight`).
+- **Statistics:** on closing the window one line goes to `data/achievements.csv` (date, time, right, wrong, average reaction time up to ✅; "Übungsdauer" stays `N/A` in this version).
+- **Help:** the link "Hilfe / Help / Справка" above the card opens `help/FlashcardsHilfe.html` (German, Russian, English; screenshots embedded).
 
-### Bilder
-*   images/card_front.png: Bild für die Vorderseite der Flashcard.
-*   images/card_back.png: Bild für die Rückseite der Flashcard.
-*   images/right.png: Bild für die "richtig"-Taste.
-*   images/wrong.png: Bild für die "falsch"-Taste.
+## Dictionaries
 
-### Hilfedateien
-*   help/FlashcardsHilfe.odt: Hilfedatei im OpenDocument Text Format.
-*   help/FlashcardsHilfe.xml: Hilfedatei im XML Format.
+`De_Ru.csv`, `British_en.csv`, `American_en.csv`, columns `Weight,Word_1,Part_1,Word_2,Part_2`. They live outside the code; the program takes the first set that has them:
 
-## Installation
+1. `$FLASHCARDS_DATA/v.0/v.0.5.0/data/` — the full dictionaries (private)
+2. `031/dictionaries_and_tools/dictionaries/v.0/v.0.5.0/data/` — the same, default location
+3. `$FLASHCARDS_DEMO/v.0/v.0.5.0/data/`
+4. `031/demo_dictionaries/v.0/v.0.5.0/data/` — the public demo, 200 cards each
 
-1.  Stelle sicher, dass Python 3.x installiert ist.
-2.  Installiere die benötigten Pakete:
+Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (`--full` for the full ones). Sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). The first experiments used the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC); these materials are no longer part of the project.
 
-pip install pandas tkinter
+## Files
 
-## Verwendung
+| | |
+|---|---|
+| `Flash_Cards_main_v5.py` | start: loads the data and opens the window |
+| `modules/gui.py` | window, card, buttons, dictionary selection, help link |
+| `modules/data_handler.py` | finds the dictionary set and reads the CSV files |
+| `modules/card_logic.py` | weighted choice of the next card |
+| `modules/statistics.py` | writes `data/achievements.csv` |
+| `modules/translation_api.py` | the former online translation (Wiktionary/Google); a stub today: called at start, answers with nothing, no network |
+| `images/` | card sides, buttons (PNG and SVG sources), help screenshot |
+| `help/FlashcardsHilfe.html` | help, DE/RU/EN |
 
-1.  Starte die Anwendung in der Console mit: 
-
-python Flash_Cards_main.py
-
-2.  Verwende die "richtig"- und "falsch"-Tasten, um deinen Fortschritt zu markieren.
-3.  Die Statistiken werden automatisch gespeichert, wenn die Anwendung geschlossen wird.
-
-## Herkunft der Wortlisten
-
-Die ersten Untersuchungen und Experimente dieses Projekts liefen lokal mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC). Diese Materialien wurden entfernt und durch offene Quellen ersetzt: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) und Tatoeba (CC BY 2.0 FR). Die Demo-Wörterbücher in `data/` entstehen nur aus den offenen Quellen; die ursprünglichen Materialien gehören nicht zu diesem Repository.
-
-## Lizenz
-
-Dieses Projekt ist unter der [MIT Lizenz](https://opensource.org/licenses/MIT) lizenziert.
-
-
-
-# Приложение для карточек (Немецкий - Русский)
-
-## Описание
-
-Это интерактивное приложение для карточек, которое помогает в изучении немецких слов с русскими переводами. Оно использует взвешенный выбор из примерно 5000 слов для оптимизации обучения и сохраняет статистику ваших успехов.
-
-## Структура проекта
-
-├── Flash_Cards_main.py						# Главный модуль: точка запуска программы
-├── modules/								# Папка для отдельных модулей
-│ ├── gui.py								# GUI-модуль: Tkinter-окно, Canvas, кнопки и т.д.
-│ ├── statistics.py							# Модуль статистики: сохранение, загрузка, вычисление статистики
-│ ├── data_handler.py						# Модуль данных: загрузка и сохранение данных словаря (CSV)
-│ ├── card_logic.py							# Модуль для логики карточек: выбор, отображение, переворачивание
-│ └── init.py								# Делает 'modules' импортируемым пакетом
-├── data/									# Папка для данных
-│ ├── De_Ru.csv # База данных с учебным контентом, структурированная как Spreadsheet-ASCII-файл
-│ └── achievements.csv
-├── images/									# Папка для изображений
-│ ├── card_front.png
-│ ├── card_back.png
-│ ├── right.png
-│ └── wrong.png
-├── help/									# Папка для файлов справки
-│ ├── FlashcardsHilfe.odt					# Файл справки в формате OpenDocument Text
-│ └── FlashcardsHilfe.xml					# Файл справки в формате XML
-└── README.md								# Краткое описание проекта
-
-
-### Модули
-*   Flash_Cards_main.py: Запускает приложение и связывает модули.
-*   modules/gui.py: Управляет графическим интерфейсом пользователя (GUI) приложения.
-*   modules/statistics.py: Сохраняет и управляет статистикой обучения.
-*   modules/data_handler.py: Загружает данные словаря из CSV-файла.
-*   modules/card_logic.py: Управляет логикой выбора карточек со словами.
-
-### Данные
-*   data/De_Ru.csv: Содержит словарь и переводы.
-*   data/achievements.csv: Сохраняет статистику обучения.
-
-### Изображения
-*   images/card_front.png: Изображение для лицевой стороны карточки.
-*   images/card_back.png: Изображение для обратной стороны карточки.
-*   images/right.png: Изображение для кнопки "правильно".
-*   images/wrong.png: Изображение для кнопки "неправильно".
-
-### Файлы справки
-*   help/FlashcardsHilfe.odt: Файл справки в формате OpenDocument Text.
-*   help/FlashcardsHilfe.xml: Файл справки в формате XML.
-
-## Установка
-
-1.  Убедитесь, что установлен Python 3.x.
-2.  Установите необходимые пакеты:
-
-pip install pandas tkinter
-
-
-## Использование
-
-1.  Запустите приложение в консоли с помощью команды:
-
-python Flash_Cards_main.py
-
-
-2.  Используйте кнопки "правильно" и "неправильно", чтобы отмечать свой прогресс.
-3.  Статистика будет автоматически сохранена при закрытии приложения.
-
-## Происхождение словарей
-
-Первые исследования и эксперименты проекта проводились локально с материалами Маттиаса Бухмайера (Matthias Buchmeier), словарём Oxford и American National Corpus (ANC). Эти материалы удалены и заменены открытыми источниками: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) и Tatoeba (CC BY 2.0 FR). Демо-словари в `data/` построены только на открытых источниках; исходные материалы в репозиторий не входят.
-
-## Лицензия
-
-Этот проект лицензирован в соответствии с [лицензией MIT](https://opensource.org/licenses/MIT).
+Licence: MIT (see `031/LICENSE`).

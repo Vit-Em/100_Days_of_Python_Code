@@ -56,3 +56,5 @@ v.6/v.6.0.0/TODO.md
 v.6/v.6.0.0/project_brief.md
 GIF_SCENARIOS.md
 BuyMeCoffee.md
+# v.0.5.0: output of the former Wiktionary/Google scraper (machine translations, not curated)
+**/modules/word_pairs.json
