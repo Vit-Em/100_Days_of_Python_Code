@@ -1,0 +1,20 @@
+# Build and IDE
+/build
+.gradle
+.idea
+*.iml
+local.properties
+
+# Android Specific
+captures/
+.externalNativeBuild
+.cxx
+memory_settings.json
+
+# Local Cache (Mirrors your /tempt/ logic)
+/src/main/assets/cache/*
+*.apk
+*.aab
+
+# OS specific
+.DS_Store
