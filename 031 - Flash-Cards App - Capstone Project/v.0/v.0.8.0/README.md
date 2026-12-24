@@ -231,7 +231,7 @@ Flashcards/
 
 ## Origin of the word lists
 
-The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The demo dictionaries in `data/` are built only from the open sources; the original materials are not part of this repository.
+The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0). The demo dictionaries in `data/` are built only from the open sources; the original materials are not part of this repository.
 
 ## License
 
@@ -431,7 +431,7 @@ Flashcards/
 
 ## Herkunft der Wortlisten
 
-Die ersten Untersuchungen und Experimente dieses Projekts liefen lokal mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC). Diese Materialien wurden entfernt und durch offene Quellen ersetzt: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) und Tatoeba (CC BY 2.0 FR). Die Demo-Wörterbücher in `data/` entstehen nur aus den offenen Quellen; die ursprünglichen Materialien gehören nicht zu diesem Repository.
+Die ersten Untersuchungen und Experimente dieses Projekts liefen lokal mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC). Diese Materialien wurden entfernt und durch offene Quellen ersetzt: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) und Tatoeba (CC BY 2.0 FR). Die deutsche Demo (`De_Ru.csv`, 200 Wörter: je 36 pro Niveau A1–C1 und 20 Abkürzungen) ist eine handgeschriebene Liste mit geprüften Übersetzungen (CC BY 4.0). Die Demo-Wörterbücher in `data/` entstehen nur aus den offenen Quellen; die ursprünglichen Materialien gehören nicht zu diesem Repository.
 
 ## Lizenz
 
@@ -626,7 +626,7 @@ Flashcards/
 
 ## Происхождение словарей
 
-Первые исследования и эксперименты проекта проводились локально с материалами Маттиаса Бухмайера (Matthias Buchmeier), словарём Oxford и American National Corpus (ANC). Эти материалы удалены и заменены открытыми источниками: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) и Tatoeba (CC BY 2.0 FR). Демо-словари в `data/` построены только на открытых источниках; исходные материалы в репозиторий не входят.
+Первые исследования и эксперименты проекта проводились локально с материалами Маттиаса Бухмайера (Matthias Buchmeier), словарём Oxford и American National Corpus (ANC). Эти материалы удалены и заменены открытыми источниками: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) и Tatoeba (CC BY 2.0 FR). Немецкое демо (`De_Ru.csv`, 200 слов: по 36 на уровни A1–C1 и 20 аббревиатур) — список, составленный вручную, с проверенными переводами (CC BY 4.0). Демо-словари в `data/` построены только на открытых источниках; исходные материалы в репозиторий не входят.
 
 ## Лицензия
 
