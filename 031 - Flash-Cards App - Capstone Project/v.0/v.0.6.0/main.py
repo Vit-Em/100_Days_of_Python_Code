@@ -13,7 +13,6 @@ Config.set("kivy", "log_dir", LOG_DIR)
 Config.set("kivy", "log_name", "flashcards_%y-%m-%d_%_.log")
 Config.set("kivy", "log_level", "debug")
 
-from kivy.logger import Logger
 from kivy.core.window import Window
 from kivy.clock import Clock
 from kivy.utils import platform
