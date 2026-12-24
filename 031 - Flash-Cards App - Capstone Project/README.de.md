@@ -12,8 +12,6 @@
 
 <a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41"></a>
 
-<img src="FlashCards-Project.svg" alt="Der Versionsbaum des Projekts: v.0.0.0 bis v.6.0.0" width="100%">
-
 <!-- HERO GIF (8-12 s, 640 px): the same word on v.0.0.0 → v.0.8.0 → v.6.0.0, side by side. docs/hero.gif -->
 
 </div>
@@ -23,6 +21,10 @@
 ## Die Geschichte in einer Minute
 
 Tag 31 eines Python-Kurses verlangte eine Karteikarten-App: eine CSV, ein Fenster, ein ❌ und ein ✅. Dabei habe ich es nicht belassen.
+
+<img src="FlashCards-Project.svg" alt="Der Versionsbaum des Projekts: v.0.0.0 bis v.6.0.0" width="100%">
+
+Der Baum zeigt, woher jede Version stammt: die Desktop-Linie, die mobile Linie, der Abzweig zum Prüfungstrainer und der Neustart in Kotlin. Jeder Kasten ist ein Branch dieses Repositorys; die Tabelle darunter öffnet ihn.
 
 | | Version | Was sich änderte | Ausprobieren |
 |---|---|---|---|

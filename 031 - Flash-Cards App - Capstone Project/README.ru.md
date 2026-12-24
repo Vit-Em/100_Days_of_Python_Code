@@ -12,8 +12,6 @@
 
 <a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41"></a>
 
-<img src="FlashCards-Project.svg" alt="Дерево версий проекта: от v.0.0.0 до v.6.0.0" width="100%">
-
 <!-- HERO GIF (8-12 s, 640 px): the same word on v.0.0.0 → v.0.8.0 → v.6.0.0, side by side. docs/hero.gif -->
 
 </div>
@@ -23,6 +21,10 @@
 ## История за одну минуту
 
 День 31 курса по Python: сделать приложение с карточками: один CSV, одно окно, кнопки ❌ и ✅. Я на этом не остановился.
+
+<img src="FlashCards-Project.svg" alt="Дерево версий проекта: от v.0.0.0 до v.6.0.0" width="100%">
+
+Дерево показывает, откуда выросла каждая версия: линия для ПК, линия для мобильных, ответвление в тренажёр экзаменов и перезапуск на Kotlin. Каждый блок — ветка этого репозитория; таблица ниже открывает её.
 
 | | Версия | Что изменилось | Попробовать |
 |---|---|---|---|

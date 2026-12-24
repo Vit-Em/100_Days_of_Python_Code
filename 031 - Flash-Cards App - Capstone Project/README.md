@@ -12,8 +12,6 @@
 
 <a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41"></a>
 
-<img src="FlashCards-Project.svg" alt="The family tree of the project: v.0.0.0 to v.6.0.0" width="100%">
-
 <!-- HERO GIF (8-12 s, 640 px): the same word on v.0.0.0 → v.0.8.0 → v.6.0.0, side by side. docs/hero.gif -->
 
 </div>
@@ -23,6 +21,10 @@
 ## The story in one minute
 
 Day 31 of a Python course asked for a flash-card app: one CSV, one window, a ❌ and a ✅. I did not stop there.
+
+<img src="FlashCards-Project.svg" alt="The family tree of the project: v.0.0.0 to v.6.0.0" width="100%">
+
+The tree shows where each version came from — the desktop line, the mobile line, the fork into an exam trainer and the restart in Kotlin. Each box is a branch of this repository; the table below opens it.
 
 | | Version | What changed | Try it |
 |---|---|---|---|
