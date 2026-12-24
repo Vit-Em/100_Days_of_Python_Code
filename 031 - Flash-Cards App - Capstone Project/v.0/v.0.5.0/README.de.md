@@ -35,7 +35,7 @@ Aus diesem Ordner starten (Bilder und Statistik werden relativ dazu gefunden).
 3. `$FLASHCARDS_DEMO/v.0/v.0.5.0/data/`
 4. `031/demo_dictionaries/v.0/v.0.5.0/data/` — die öffentliche Demo, je 200 Karten
 
-Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für die vollen). Quellen: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). Die ersten Versuche liefen mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC); diese Materialien gehören nicht mehr zum Projekt.
+Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für die vollen). Quellen: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). Die deutsche Demo (`De_Ru.csv`, 200 Wörter: je 36 pro Niveau A1–C1 und 20 Abkürzungen) ist eine handgeschriebene Liste mit geprüften Übersetzungen (CC BY 4.0). Die ersten Versuche liefen mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC); diese Materialien gehören nicht mehr zum Projekt.
 
 ## Dateien
 
