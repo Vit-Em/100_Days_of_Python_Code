@@ -1,8 +1,8 @@
 # FlashCards Mobile v.0.6.0 (Python / Kivy / KivyMD, Android build kept, demo dictionaries)
 
-> **WARNING: do not start the Docker or Buildozer setup casually.**
-> `scripts/build_in_docker.sh` and `buildozer android debug` download the Android SDK, NDK and python-for-android and fill the disk with
-> **about 7 GB** (`.buildozer/`, `bin/`, the Docker volume `flashcards_build_cache`). Run them only on purpose, with the space available,
+> **WARNING: do not start the Buildozer setup casually.**
+> `buildozer android debug` downloads the Android SDK, NDK and python-for-android and fills the disk with
+> **about 7 GB** (`.buildozer/`, `bin/`). Run it only on purpose, with the space available,
 > and delete the cache afterwards. For a quick look run the app on a PC (below). The follow-up version v.0.6.1 is the PC-only variant without these files.
 
 The first mobile version of the flash-card app. The project was restarted in Kotlin as v.6 (Android, Jetpack Compose).
