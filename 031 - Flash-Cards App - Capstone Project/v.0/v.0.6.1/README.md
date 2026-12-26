@@ -13,7 +13,7 @@ and no APK is built from it any more. The code is unchanged except the dictionar
 ## Run on a PC
     python3 -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
-    python main.py
+    python Flash_Cards_v.0.6.1.py
 
 ## Dictionaries
 The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0). The demo dictionaries are built only from the open sources; the original materials are not part of this repository.

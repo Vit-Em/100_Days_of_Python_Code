@@ -1,4 +1,4 @@
-# Desktop run: python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
+# Desktop run: python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python Flash_Cards_v.0.6.1.py
 Kivy==2.3.0
 kivymd>=1.1.1,<2
 icecream

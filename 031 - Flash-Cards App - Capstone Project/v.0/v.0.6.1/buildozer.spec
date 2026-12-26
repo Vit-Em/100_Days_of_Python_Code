@@ -25,7 +25,7 @@ source.exclude_exts = spec, md, pyc, log, bat
 source.exclude_dirs = tests, bin, venv, .venv, .gemini, _logs, _archive.keep, .ruff_cache, .scannerwork, .buildozer, APK, tempt, __pycache__, screenshots, Materials, cloud
 # (list) Application requirements
 # Dictionaries are packed from data/ (copied from the data host for the build); no network use
-# side_programs/icecream_logger.py is imported by main.py and modules/: icecream and its pure-Python dependencies
+# side_programs/icecream_logger.py is imported by Flash_Cards_v.0.6.1.py and modules/: icecream and its pure-Python dependencies
 requirements = python3,kivy==2.3.0,kivymd==1.2.0,openssl,pillow,filetype,icecream==2.1.8,colorama,pygments,executing,asttokens
 
 # (str) Supported orientation (landscape, portrait or all)
