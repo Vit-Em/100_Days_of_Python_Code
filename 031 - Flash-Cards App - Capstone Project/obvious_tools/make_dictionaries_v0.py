@@ -8,7 +8,6 @@ The apps take the full set if it is there and the demo set otherwise (same file 
 Deterministic, no randomness. custom_dict.csv of v.0.8.0 is the invented 200-card demo in both sets.
 """
 import csv
-import shutil
 import sys
 from pathlib import Path
 
@@ -64,7 +63,7 @@ def write(path, delim, data):
 
 TARGETS = {"v.0.0.2": ",", "v.0.5.0": ",", "v.0.8.0": "\t"}
 ONLY_DE_RU = ("v.0.0.2",)  # the original program has one German-Russian dictionary
-SAME_AS_V6 = ("v.0.6.0", "v.0.6.1")  # read the v.6 source format unchanged
+SAME_AS_V6 = ("v.0.6.0", "v.0.6.1")  # read the v.6 columns
 for ver, delim in TARGETS.items():
     base = v0_data(OUT, ver)
     for name, fn in NAMES.items():
@@ -77,8 +76,7 @@ for ver in SAME_AS_V6:
     base = v0_data(OUT, ver)
     base.mkdir(parents=True, exist_ok=True)
     for name, fn in NAMES.items():
-        if FULL:  # the full sources carry extra 2025 columns: keep only the columns the apps read
-            write(base / fn, ",", rows(name))
-        else:
-            shutil.copyfile(SRC / fn, base / fn)
+        # never copy the source file: its Weight column is the row position (0 = rarest), and these apps draw with
+        # random.choices(weights=...), so weight 0 would never come up; rows() gives the demo equal weights and drops the 2025 columns of the full set
+        write(base / fn, ",", rows(name))
     print(ver, "ok", base)
