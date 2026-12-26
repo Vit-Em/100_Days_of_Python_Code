@@ -1,4 +1,4 @@
-# Flash_Cards_main_v5.py
+# Flash_Cards_v.0.5.0.py
 from modules import gui, data_handler as dh
 
 

@@ -10,7 +10,7 @@ The first modular version: three dictionaries to choose from, weighted picks by 
 
 ```bash
 pip install -r requirements.txt   # Tkinter comes with Python (Linux: python3-tk)
-python Flash_Cards_main_v5.py
+python Flash_Cards_v.0.5.0.py
 ```
 
 Start it from this folder (images and statistics are found relative to it).
@@ -41,7 +41,7 @@ Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (`--full` f
 
 | | |
 |---|---|
-| `Flash_Cards_main_v5.py` | start: loads the data and opens the window |
+| `Flash_Cards_v.0.5.0.py` | start: loads the data and opens the window |
 | `modules/gui.py` | window, card, buttons, dictionary selection, help link |
 | `modules/data_handler.py` | finds the dictionary set and reads the CSV files |
 | `modules/card_logic.py` | weighted choice of the next card |

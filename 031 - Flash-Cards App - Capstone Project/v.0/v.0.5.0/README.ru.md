@@ -10,7 +10,7 @@
 
 ```bash
 pip install -r requirements.txt   # Tkinter входит в Python (Linux: python3-tk)
-python Flash_Cards_main_v5.py
+python Flash_Cards_v.0.5.0.py
 ```
 
 Запускать из этой папки (картинки и статистика ищутся относительно неё).
@@ -41,7 +41,7 @@ python Flash_Cards_main_v5.py
 
 | | |
 |---|---|
-| `Flash_Cards_main_v5.py` | запуск: загружает данные и открывает окно |
+| `Flash_Cards_v.0.5.0.py` | запуск: загружает данные и открывает окно |
 | `modules/gui.py` | окно, карточка, кнопки, выбор словарей, ссылка на справку |
 | `modules/data_handler.py` | находит набор словарей и читает CSV |
 | `modules/card_logic.py` | взвешенный выбор следующей карточки |

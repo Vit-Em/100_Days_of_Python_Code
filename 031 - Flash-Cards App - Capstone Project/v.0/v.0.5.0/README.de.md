@@ -10,7 +10,7 @@ Die erste modulare Version: drei Wörterbücher zur Auswahl, gewichtete Auswahl 
 
 ```bash
 pip install -r requirements.txt   # Tkinter gehört zu Python (Linux: python3-tk)
-python Flash_Cards_main_v5.py
+python Flash_Cards_v.0.5.0.py
 ```
 
 Aus diesem Ordner starten (Bilder und Statistik werden relativ dazu gefunden).
@@ -41,7 +41,7 @@ Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für
 
 | | |
 |---|---|
-| `Flash_Cards_main_v5.py` | Start: lädt die Daten und öffnet das Fenster |
+| `Flash_Cards_v.0.5.0.py` | Start: lädt die Daten und öffnet das Fenster |
 | `modules/gui.py` | Fenster, Karte, Knöpfe, Wörterbuchauswahl, Hilfe-Link |
 | `modules/data_handler.py` | findet den Wörterbuchsatz und liest die CSV-Dateien |
 | `modules/card_logic.py` | gewichtete Auswahl der nächsten Karte |

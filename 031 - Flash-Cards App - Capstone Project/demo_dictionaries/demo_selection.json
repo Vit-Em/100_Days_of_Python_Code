@@ -6,18 +6,24 @@
   "De_Ru.csv": "8c316d2e51b5",
   "lists.csv": "8891fd0a2f56"
  },
+ "hand_made": {
+  "De_Ru_hand.tsv": "23478a27b32c"
+ },
  "dictionaries": {
   "De_Ru": {
    "cards": 200,
-   "acronyms": 20
+   "acronyms": 20,
+   "source": "hand-made"
   },
   "British_en": {
    "cards": 200,
-   "acronyms": 20
+   "acronyms": 20,
+   "source": "picked"
   },
   "American_en": {
    "cards": 200,
-   "acronyms": 20
+   "acronyms": 20,
+   "source": "picked"
   }
  }
 }
