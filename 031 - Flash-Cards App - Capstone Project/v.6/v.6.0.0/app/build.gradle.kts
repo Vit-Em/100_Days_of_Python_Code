@@ -12,13 +12,13 @@ plugins {
  * The dictionaries come as one ready database: <data>/v.6/db/databases/dictionaries.db (built by
  * dictionaries_and_tools/tools/v.6/build_db.py), shipped as the asset databases/dictionaries.db and opened by Room
  * with createFromAsset. <data> is, in this order: environment variable FLASHCARDS_DATA, flashcards.data in
- * local.properties. Without either, the open database in src/dictionaries/sample_db is used (the one a clean clone,
- * GitHub and F-Droid build).
+ * local.properties. Without either, the open demo database demo_dictionaries/v.6/db of the repository (two folders up,
+ * next to v.6/) is used: the one a clean clone, GitHub and F-Droid build. There is one copy of it, no copy inside app/.
  */
 val dataDir: String? = System.getenv("FLASHCARDS_DATA")
     ?: rootProject.file("local.properties").takeIf { it.exists() }
         ?.let { file -> Properties().apply { file.inputStream().use(::load) }.getProperty("flashcards.data") }
-val dictionariesDir: File = dataDir?.let { File(it, "v.6/db") } ?: file("src/dictionaries/sample_db")
+val dictionariesDir: File = dataDir?.let { File(it, "v.6/db") } ?: rootProject.file("../../demo_dictionaries/v.6/db")
 val usesSampleDictionaries = dataDir == null
 require(File(dictionariesDir, "databases/dictionaries.db").exists()) {
     "dictionaries.db not found in $dictionariesDir (check FLASHCARDS_DATA / flashcards.data in local.properties)"
@@ -39,9 +39,9 @@ run {
     }
 }
 
-// Without FLASHCARDS_DATA the build ships the open dictionaries.db that lives in the repository (src/dictionaries/sample_db):
+// Without FLASHCARDS_DATA the build ships the open dictionaries.db that lives in the repository (demo_dictionaries/v.6/db):
 // this is what a clean clone and F-Droid build. A private full database is linked with FLASHCARDS_DATA / flashcards.data.
-if (usesSampleDictionaries) logger.warn("Dictionaries: the open database from src/dictionaries/sample_db is used (FLASHCARDS_DATA is not set).")
+if (usesSampleDictionaries) logger.warn("Dictionaries: the open database from demo_dictionaries/v.6/db is used (FLASHCARDS_DATA is not set).")
 
 android {
     namespace = "com.flashcards.mobile"

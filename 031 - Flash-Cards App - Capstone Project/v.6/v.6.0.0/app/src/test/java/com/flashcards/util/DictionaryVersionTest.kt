@@ -10,10 +10,10 @@ class DictionaryVersionTest {
     private fun header(path: String) = ByteArray(64).also { bytes -> File(path).inputStream().use { it.read(bytes) } }
 
     @Test
-    fun roomTheLoaderAndTheSampleDatabaseHaveTheSameVersion() {
+    fun roomTheLoaderAndTheDemoDatabaseHaveTheSameVersion() {
         val source = File("src/main/java/com/flashcards/data/db/DictionaryDb.kt").readText()
         val room = Regex("version = (\\d+),").find(source)!!.groupValues[1].toInt()
         assertEquals(room, DictionaryLoader.DB_VERSION)
-        assertEquals(room, ByteBuffer.wrap(header("src/dictionaries/sample_db/databases/dictionaries.db"), 60, 4).int)
+        assertEquals(room, ByteBuffer.wrap(header("../../../demo_dictionaries/v.6/db/databases/dictionaries.db"), 60, 4).int)
     }
 }

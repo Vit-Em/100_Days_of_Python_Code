@@ -4,11 +4,15 @@ Copyright (c) 2025-2026 Vitali Emelianov
 Code: MIT License (see LICENSE).
 
 Demo dictionaries (200 cards each of De_Ru, British_en, American_en): CC BY 4.0.
-Word order derived (counts turned into a rank order) from:
+De_Ru (German-Russian): a hand-written list (36 words per level A1-C1, 20 abbreviations), translations checked.
+Word order of the full lists and of the English demo derived (counts turned into a rank order) from:
 - Leipzig Corpora Collection (Goldhahn, Eckart, Quasthoff 2012), CC BY 4.0;
 - Google Books Ngram, American English, version 20200217 (Michel et al., Science 2011), CC BY 3.0;
 - Tatoeba word counts, CC BY 2.0 FR (https://tatoeba.org).
-Russian translations: word by word with Google Translate and DeepL, proofread by the author.
+Russian translations of the English demo: word by word with Google Translate and DeepL, proofread by the author.
 Details per version: data/README.md of each branch.
+
+v.1.0.0 demo (40 terms with explanations, 40 German-Russian words, demo tests): written for this
+repository (general facts on the Basic Law, first aid, fire and workplace safety), CC BY 4.0.
 
 The complete dictionaries are not part of this repository.
