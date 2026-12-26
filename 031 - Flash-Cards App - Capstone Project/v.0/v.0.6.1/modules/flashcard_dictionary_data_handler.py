@@ -37,7 +37,7 @@ class DictionaryDataHandler:
 
     @debug_log
     def start_drip_feed(self):
-        """Kept for main.py: the local copy is loaded whole on activation, there is nothing to feed."""
+        """Kept for Flash_Cards_v.0.6.1.py: the local copy is loaded whole on activation, there is nothing to feed."""
         if FlashCardConfig.NETWORK_DICTIONARIES_ENABLED:
             for name, state in self.dict_states.items():
                 if state["active"]:

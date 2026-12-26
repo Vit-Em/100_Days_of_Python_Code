@@ -8,7 +8,7 @@ import os
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]  # 031: obvious_tools/common -> obvious_tools -> 031
+ROOT = next(p for p in pathlib.Path(__file__).resolve().parents if (p / ".env.example").exists())  # 031: first folder up with .env.example (project and repository) -> 031
 ENV_FILE = pathlib.Path(os.environ.get("FLASHCARDS_ENV") or ROOT / ".env")
 SECRET = ("KEY", "SECRET", "TOKEN", "PASSWORD")  # parts of names whose values are never printed
 
