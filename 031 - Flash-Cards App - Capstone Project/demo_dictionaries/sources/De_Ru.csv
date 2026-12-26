@@ -1,201 +1,201 @@
 Weight,Word_1,Part_1,Word_2,Part_2
-0,das Haus,Substantiv,дом,существительное
-1,die Frau,Substantiv,женщина / жена,существительное
-2,der Mann,Substantiv,мужчина / муж,существительное
-3,das Kind,Substantiv,ребёнок,существительное
-4,der Tag,Substantiv,день,существительное
-5,die Zeit,Substantiv,время,существительное
-6,das Jahr,Substantiv,год,существительное
-7,die Stadt,Substantiv,город,существительное
-8,das Wasser,Substantiv,вода,существительное
-9,das Brot,Substantiv,хлеб,существительное
-10,die Schule,Substantiv,школа,существительное
-11,der Freund,Substantiv,друг,существительное
-12,sein,Verb,быть,глагол
-13,haben,Verb,иметь,глагол
-14,gehen,Verb,идти,глагол
-15,kommen,Verb,приходить,глагол
-16,machen,Verb,делать,глагол
-17,sagen,Verb,сказать,глагол
-18,sehen,Verb,видеть,глагол
-19,essen,Verb,есть (пищу),глагол
-20,trinken,Verb,пить,глагол
-21,wohnen,Verb,жить (проживать),глагол
-22,gut,Adjektiv,хороший,прилагательное
-23,groß,Adjektiv,большой,прилагательное
-24,klein,Adjektiv,маленький,прилагательное
-25,neu,Adjektiv,новый,прилагательное
-26,alt,Adjektiv,старый,прилагательное
-27,schön,Adjektiv,красивый,прилагательное
-28,heute,Adverb,сегодня,наречие
-29,hier,Adverb,здесь,наречие
-30,jetzt,Adverb,сейчас,наречие
-31,immer,Adverb,всегда,наречие
-32,mit,Präposition,с,предлог
-33,in,Präposition,в,предлог
-34,und,Konjunktion,и,союз
-35,ich,Pronomen,я,местоимение
-36,die Arbeit,Substantiv,работа,существительное
-37,die Wohnung,Substantiv,квартира,существительное
-38,der Bahnhof,Substantiv,вокзал,существительное
-39,das Wetter,Substantiv,погода,существительное
-40,die Reise,Substantiv,поездка / путешествие,существительное
-41,der Urlaub,Substantiv,отпуск,существительное
-42,das Geschenk,Substantiv,подарок,существительное
-43,die Rechnung,Substantiv,счёт,существительное
-44,der Termin,Substantiv,назначенная встреча / приём,существительное
-45,die Erfahrung,Substantiv,опыт,существительное
-46,der Schlüssel,Substantiv,ключ,существительное
-47,die Gesundheit,Substantiv,здоровье,существительное
-48,arbeiten,Verb,работать,глагол
-49,kaufen,Verb,покупать,глагол
-50,bezahlen,Verb,платить,глагол
-51,fahren,Verb,ехать,глагол
-52,warten,Verb,ждать,глагол
-53,helfen,Verb,помогать,глагол
-54,vergessen,Verb,забывать,глагол
-55,erklären,Verb,объяснять,глагол
-56,verstehen,Verb,понимать,глагол
-57,bekommen,Verb,получать,глагол
-58,billig,Adjektiv,дешёвый,прилагательное
-59,teuer,Adjektiv,дорогой,прилагательное
-60,krank,Adjektiv,больной,прилагательное
-61,müde,Adjektiv,усталый,прилагательное
-62,freundlich,Adjektiv,дружелюбный,прилагательное
-63,pünktlich,Adjektiv,пунктуальный,прилагательное
-64,oft,Adverb,часто,наречие
-65,manchmal,Adverb,иногда,наречие
-66,bald,Adverb,скоро,наречие
-67,gestern,Adverb,вчера,наречие
-68,ohne,Präposition,без,предлог
-69,weil,Konjunktion,потому что,союз
-70,deshalb,Adverb,поэтому,наречие
-71,jemand,Pronomen,кто-то,местоимение
-72,die Entscheidung,Substantiv,решение,существительное
-73,die Gesellschaft,Substantiv,общество,существительное
-74,die Umwelt,Substantiv,окружающая среда,существительное
-75,der Vertrag,Substantiv,договор,существительное
-76,die Bewerbung,Substantiv,заявление о приёме на работу,существительное
-77,die Ausbildung,Substantiv,профессиональное обучение,существительное
-78,die Meinung,Substantiv,мнение,существительное
-79,der Vorteil,Substantiv,преимущество,существительное
-80,der Nachteil,Substantiv,недостаток,существительное
-81,die Möglichkeit,Substantiv,возможность,существительное
-82,die Verantwortung,Substantiv,ответственность,существительное
-83,das Gesetz,Substantiv,закон,существительное
-84,entscheiden,Verb,решать,глагол
-85,vorschlagen,Verb,предлагать,глагол
-86,sich erinnern,Verb,вспоминать,глагол
-87,sich bewerben,Verb,подавать заявление (на работу),глагол
-88,vermeiden,Verb,избегать,глагол
-89,verbessern,Verb,улучшать,глагол
-90,vergleichen,Verb,сравнивать,глагол
-91,unterstützen,Verb,поддерживать,глагол
-92,bestätigen,Verb,подтверждать,глагол
-93,teilnehmen,Verb,участвовать,глагол
-94,wichtig,Adjektiv,важный,прилагательное
-95,möglich,Adjektiv,возможный,прилагательное
-96,zufrieden,Adjektiv,довольный,прилагательное
-97,ehrlich,Adjektiv,честный,прилагательное
-98,gefährlich,Adjektiv,опасный,прилагательное
-99,selbstständig,Adjektiv,самостоятельный,прилагательное
-100,trotzdem,Adverb,тем не менее,наречие
-101,allerdings,Adverb,однако,наречие
-102,ziemlich,Adverb,довольно,наречие
-103,unterwegs,Adverb,в пути,наречие
-104,während,Präposition,во время,предлог
-105,obwohl,Konjunktion,хотя,союз
-106,damit,Konjunktion,чтобы,союз
-107,niemand,Pronomen,никто,местоимение
-108,die Voraussetzung,Substantiv,предпосылка / условие,существительное
-109,die Auswirkung,Substantiv,последствие / влияние,существительное
-110,die Herausforderung,Substantiv,вызов / трудная задача,существительное
-111,die Nachhaltigkeit,Substantiv,устойчивость (экологическая),существительное
-112,die Behörde,Substantiv,ведомство / орган власти,существительное
-113,der Zusammenhang,Substantiv,взаимосвязь,существительное
-114,die Untersuchung,Substantiv,исследование / расследование,существительное
-115,die Bedingung,Substantiv,условие,существительное
-116,der Aufwand,Substantiv,затраты (усилий),существительное
-117,die Einschränkung,Substantiv,ограничение,существительное
-118,das Verhalten,Substantiv,поведение,существительное
-119,der Eindruck,Substantiv,впечатление,существительное
-120,beeinflussen,Verb,влиять,глагол
-121,berücksichtigen,Verb,учитывать,глагол
-122,gewährleisten,Verb,обеспечивать / гарантировать,глагол
-123,verzichten,Verb,отказываться,глагол
-124,ermöglichen,Verb,делать возможным,глагол
-125,beurteilen,Verb,оценивать,глагол
-126,durchsetzen,Verb,добиваться / проводить (решение),глагол
-127,verursachen,Verb,вызывать / причинять,глагол
-128,überzeugen,Verb,убеждать,глагол
-129,zunehmen,Verb,увеличиваться,глагол
-130,erheblich,Adjektiv,значительный,прилагательное
-131,vorläufig,Adjektiv,предварительный / временный,прилагательное
-132,zuverlässig,Adjektiv,надёжный,прилагательное
-133,umstritten,Adjektiv,спорный,прилагательное
-134,vielfältig,Adjektiv,разнообразный,прилагательное
-135,ausreichend,Adjektiv,достаточный,прилагательное
-136,ohnehin,Adverb,и так / всё равно,наречие
-137,keineswegs,Adverb,ни в коем случае,наречие
-138,dennoch,Adverb,всё же,наречие
-139,bislang,Adverb,до сих пор,наречие
-140,aufgrund,Präposition,на основании / из-за,предлог
-141,sofern,Konjunktion,если / поскольку,союз
-142,indem,Konjunktion,"тем, что (способ действия)",союз
-143,sämtliche,Pronomen,все без исключения,местоимение
-144,die Rechtsprechung,Substantiv,судебная практика / правосудие,существительное
-145,die Gepflogenheit,Substantiv,обычай / привычка,существительное
-146,die Abwägung,Substantiv,взвешивание (доводов),существительное
-147,die Befugnis,Substantiv,полномочие,существительное
-148,die Fahrlässigkeit,Substantiv,неосторожность / халатность,существительное
-149,der Vorbehalt,Substantiv,оговорка,существительное
-150,die Gewährleistung,Substantiv,гарантия,существительное
-151,die Zuständigkeit,Substantiv,компетенция / подведомственность,существительное
-152,die Verhältnismäßigkeit,Substantiv,соразмерность,существительное
-153,der Sachverhalt,Substantiv,обстоятельства дела,существительное
-154,die Wechselwirkung,Substantiv,взаимодействие,существительное
-155,der Widerspruch,Substantiv,противоречие / возражение,существительное
-156,beanstanden,Verb,предъявлять претензию,глагол
-157,erwägen,Verb,обдумывать / рассматривать,глагол
-158,veranlassen,Verb,распорядиться / побудить,глагол
-159,beimessen,Verb,придавать (значение),глагол
-160,unterbinden,Verb,пресекать,глагол
-161,einräumen,Verb,признавать / предоставлять,глагол
-162,bewerkstelligen,Verb,осуществить / справиться,глагол
-163,abwägen,Verb,взвешивать,глагол
-164,erörtern,Verb,обсуждать,глагол
-165,hinterfragen,Verb,подвергать сомнению,глагол
-166,unerlässlich,Adjektiv,обязательный / необходимый,прилагательное
-167,zweckmäßig,Adjektiv,целесообразный,прилагательное
-168,nachvollziehbar,Adjektiv,понятный / обоснованный,прилагательное
-169,eigenmächtig,Adjektiv,самовольный,прилагательное
-170,ausschlaggebend,Adjektiv,решающий,прилагательное
-171,vorsätzlich,Adjektiv,умышленный,прилагательное
-172,gleichwohl,Adverb,тем не менее,наречие
-173,mithin,Adverb,следовательно,наречие
-174,schlechthin,Adverb,вообще / как таковой,наречие
-175,geradezu,Adverb,прямо-таки,наречие
-176,zufolge,Präposition,согласно,предлог
-177,wenngleich,Konjunktion,хотя,союз
-178,insofern,Adverb,в этом отношении,наречие
-179,etwaig,Adjektiv,возможный / случайный,прилагательное
-180,EU,Abkürzung,Европейский союз (Europäische Union),аббревиатура
-181,GmbH,Abkürzung,общество с ограниченной ответственностью (Gesellschaft mit beschränkter Haftung),аббревиатура
-182,AG,Abkürzung,акционерное общество (Aktiengesellschaft),аббревиатура
-183,usw.,Abkürzung,и так далее (und so weiter),аббревиатура
-184,z. B.,Abkürzung,например (zum Beispiel),аббревиатура
-185,bzw.,Abkürzung,или / соответственно (beziehungsweise),аббревиатура
-186,d. h.,Abkürzung,то есть (das heißt),аббревиатура
-187,ca.,Abkürzung,около / приблизительно (circa),аббревиатура
-188,Nr.,Abkürzung,номер (Nummer),аббревиатура
-189,Str.,Abkürzung,улица (Straße),аббревиатура
-190,Tel.,Abkürzung,телефон (Telefon),аббревиатура
-191,PLZ,Abkürzung,почтовый индекс (Postleitzahl),аббревиатура
-192,MwSt.,Abkürzung,НДС (Mehrwertsteuer),аббревиатура
-193,Kfz,Abkürzung,автотранспортное средство (Kraftfahrzeug),аббревиатура
-194,Lkw,Abkürzung,грузовик (Lastkraftwagen),аббревиатура
-195,Pkw,Abkürzung,легковой автомобиль (Personenkraftwagen),аббревиатура
-196,ÖPNV,Abkürzung,общественный транспорт (öffentlicher Personennahverkehr),аббревиатура
-197,Azubi,Abkürzung,ученик (проф. обучение) (Auszubildende(r)),аббревиатура
-198,WG,Abkürzung,"квартира, снимаемая вскладчину (Wohngemeinschaft)",аббревиатура
-199,ggf.,Abkürzung,при необходимости (gegebenenfalls),аббревиатура
+0,ggf.,Abkürzung,при необходимости (gegebenenfalls),аббревиатура
+1,WG,Abkürzung,"квартира, снимаемая вскладчину (Wohngemeinschaft)",аббревиатура
+2,Azubi,Abkürzung,ученик (проф. обучение) (Auszubildende(r)),аббревиатура
+3,ÖPNV,Abkürzung,общественный транспорт (öffentlicher Personennahverkehr),аббревиатура
+4,Pkw,Abkürzung,легковой автомобиль (Personenkraftwagen),аббревиатура
+5,Lkw,Abkürzung,грузовик (Lastkraftwagen),аббревиатура
+6,Kfz,Abkürzung,автотранспортное средство (Kraftfahrzeug),аббревиатура
+7,MwSt.,Abkürzung,НДС (Mehrwertsteuer),аббревиатура
+8,PLZ,Abkürzung,почтовый индекс (Postleitzahl),аббревиатура
+9,Tel.,Abkürzung,телефон (Telefon),аббревиатура
+10,Str.,Abkürzung,улица (Straße),аббревиатура
+11,Nr.,Abkürzung,номер (Nummer),аббревиатура
+12,ca.,Abkürzung,около / приблизительно (circa),аббревиатура
+13,d. h.,Abkürzung,то есть (das heißt),аббревиатура
+14,bzw.,Abkürzung,или / соответственно (beziehungsweise),аббревиатура
+15,z. B.,Abkürzung,например (zum Beispiel),аббревиатура
+16,usw.,Abkürzung,и так далее (und so weiter),аббревиатура
+17,AG,Abkürzung,акционерное общество (Aktiengesellschaft),аббревиатура
+18,GmbH,Abkürzung,общество с ограниченной ответственностью (Gesellschaft mit beschränkter Haftung),аббревиатура
+19,EU,Abkürzung,Европейский союз (Europäische Union),аббревиатура
+20,etwaig,Adjektiv,возможный / случайный,прилагательное
+21,insofern,Adverb,в этом отношении,наречие
+22,wenngleich,Konjunktion,хотя,союз
+23,zufolge,Präposition,согласно,предлог
+24,geradezu,Adverb,прямо-таки,наречие
+25,schlechthin,Adverb,вообще / как таковой,наречие
+26,mithin,Adverb,следовательно,наречие
+27,gleichwohl,Adverb,тем не менее,наречие
+28,vorsätzlich,Adjektiv,умышленный,прилагательное
+29,ausschlaggebend,Adjektiv,решающий,прилагательное
+30,eigenmächtig,Adjektiv,самовольный,прилагательное
+31,nachvollziehbar,Adjektiv,понятный / обоснованный,прилагательное
+32,zweckmäßig,Adjektiv,целесообразный,прилагательное
+33,unerlässlich,Adjektiv,обязательный / необходимый,прилагательное
+34,hinterfragen,Verb,подвергать сомнению,глагол
+35,erörtern,Verb,обсуждать,глагол
+36,abwägen,Verb,взвешивать,глагол
+37,bewerkstelligen,Verb,осуществить / справиться,глагол
+38,einräumen,Verb,признавать / предоставлять,глагол
+39,unterbinden,Verb,пресекать,глагол
+40,beimessen,Verb,придавать (значение),глагол
+41,veranlassen,Verb,распорядиться / побудить,глагол
+42,erwägen,Verb,обдумывать / рассматривать,глагол
+43,beanstanden,Verb,предъявлять претензию,глагол
+44,der Widerspruch,Substantiv,противоречие / возражение,существительное
+45,die Wechselwirkung,Substantiv,взаимодействие,существительное
+46,der Sachverhalt,Substantiv,обстоятельства дела,существительное
+47,die Verhältnismäßigkeit,Substantiv,соразмерность,существительное
+48,die Zuständigkeit,Substantiv,компетенция / подведомственность,существительное
+49,die Gewährleistung,Substantiv,гарантия,существительное
+50,der Vorbehalt,Substantiv,оговорка,существительное
+51,die Fahrlässigkeit,Substantiv,неосторожность / халатность,существительное
+52,die Befugnis,Substantiv,полномочие,существительное
+53,die Abwägung,Substantiv,взвешивание (доводов),существительное
+54,die Gepflogenheit,Substantiv,обычай / привычка,существительное
+55,die Rechtsprechung,Substantiv,судебная практика / правосудие,существительное
+56,sämtliche,Pronomen,все без исключения,местоимение
+57,indem,Konjunktion,"тем, что (способ действия)",союз
+58,sofern,Konjunktion,если / поскольку,союз
+59,aufgrund,Präposition,на основании / из-за,предлог
+60,bislang,Adverb,до сих пор,наречие
+61,dennoch,Adverb,всё же,наречие
+62,keineswegs,Adverb,ни в коем случае,наречие
+63,ohnehin,Adverb,и так / всё равно,наречие
+64,ausreichend,Adjektiv,достаточный,прилагательное
+65,vielfältig,Adjektiv,разнообразный,прилагательное
+66,umstritten,Adjektiv,спорный,прилагательное
+67,zuverlässig,Adjektiv,надёжный,прилагательное
+68,vorläufig,Adjektiv,предварительный / временный,прилагательное
+69,erheblich,Adjektiv,значительный,прилагательное
+70,zunehmen,Verb,увеличиваться,глагол
+71,überzeugen,Verb,убеждать,глагол
+72,verursachen,Verb,вызывать / причинять,глагол
+73,durchsetzen,Verb,добиваться / проводить (решение),глагол
+74,beurteilen,Verb,оценивать,глагол
+75,ermöglichen,Verb,делать возможным,глагол
+76,verzichten,Verb,отказываться,глагол
+77,gewährleisten,Verb,обеспечивать / гарантировать,глагол
+78,berücksichtigen,Verb,учитывать,глагол
+79,beeinflussen,Verb,влиять,глагол
+80,der Eindruck,Substantiv,впечатление,существительное
+81,das Verhalten,Substantiv,поведение,существительное
+82,die Einschränkung,Substantiv,ограничение,существительное
+83,der Aufwand,Substantiv,затраты (усилий),существительное
+84,die Bedingung,Substantiv,условие,существительное
+85,die Untersuchung,Substantiv,исследование / расследование,существительное
+86,der Zusammenhang,Substantiv,взаимосвязь,существительное
+87,die Behörde,Substantiv,ведомство / орган власти,существительное
+88,die Nachhaltigkeit,Substantiv,устойчивость (экологическая),существительное
+89,die Herausforderung,Substantiv,вызов / трудная задача,существительное
+90,die Auswirkung,Substantiv,последствие / влияние,существительное
+91,die Voraussetzung,Substantiv,предпосылка / условие,существительное
+92,niemand,Pronomen,никто,местоимение
+93,damit,Konjunktion,чтобы,союз
+94,obwohl,Konjunktion,хотя,союз
+95,während,Präposition,во время,предлог
+96,unterwegs,Adverb,в пути,наречие
+97,ziemlich,Adverb,довольно,наречие
+98,allerdings,Adverb,однако,наречие
+99,trotzdem,Adverb,тем не менее,наречие
+100,selbstständig,Adjektiv,самостоятельный,прилагательное
+101,gefährlich,Adjektiv,опасный,прилагательное
+102,ehrlich,Adjektiv,честный,прилагательное
+103,zufrieden,Adjektiv,довольный,прилагательное
+104,möglich,Adjektiv,возможный,прилагательное
+105,wichtig,Adjektiv,важный,прилагательное
+106,teilnehmen,Verb,участвовать,глагол
+107,bestätigen,Verb,подтверждать,глагол
+108,unterstützen,Verb,поддерживать,глагол
+109,vergleichen,Verb,сравнивать,глагол
+110,verbessern,Verb,улучшать,глагол
+111,vermeiden,Verb,избегать,глагол
+112,sich bewerben,Verb,подавать заявление (на работу),глагол
+113,sich erinnern,Verb,вспоминать,глагол
+114,vorschlagen,Verb,предлагать,глагол
+115,entscheiden,Verb,решать,глагол
+116,das Gesetz,Substantiv,закон,существительное
+117,die Verantwortung,Substantiv,ответственность,существительное
+118,die Möglichkeit,Substantiv,возможность,существительное
+119,der Nachteil,Substantiv,недостаток,существительное
+120,der Vorteil,Substantiv,преимущество,существительное
+121,die Meinung,Substantiv,мнение,существительное
+122,die Ausbildung,Substantiv,профессиональное обучение,существительное
+123,die Bewerbung,Substantiv,заявление о приёме на работу,существительное
+124,der Vertrag,Substantiv,договор,существительное
+125,die Umwelt,Substantiv,окружающая среда,существительное
+126,die Gesellschaft,Substantiv,общество,существительное
+127,die Entscheidung,Substantiv,решение,существительное
+128,jemand,Pronomen,кто-то,местоимение
+129,deshalb,Adverb,поэтому,наречие
+130,weil,Konjunktion,потому что,союз
+131,ohne,Präposition,без,предлог
+132,gestern,Adverb,вчера,наречие
+133,bald,Adverb,скоро,наречие
+134,manchmal,Adverb,иногда,наречие
+135,oft,Adverb,часто,наречие
+136,pünktlich,Adjektiv,пунктуальный,прилагательное
+137,freundlich,Adjektiv,дружелюбный,прилагательное
+138,müde,Adjektiv,усталый,прилагательное
+139,krank,Adjektiv,больной,прилагательное
+140,teuer,Adjektiv,дорогой,прилагательное
+141,billig,Adjektiv,дешёвый,прилагательное
+142,bekommen,Verb,получать,глагол
+143,verstehen,Verb,понимать,глагол
+144,erklären,Verb,объяснять,глагол
+145,vergessen,Verb,забывать,глагол
+146,helfen,Verb,помогать,глагол
+147,warten,Verb,ждать,глагол
+148,fahren,Verb,ехать,глагол
+149,bezahlen,Verb,платить,глагол
+150,kaufen,Verb,покупать,глагол
+151,arbeiten,Verb,работать,глагол
+152,die Gesundheit,Substantiv,здоровье,существительное
+153,der Schlüssel,Substantiv,ключ,существительное
+154,die Erfahrung,Substantiv,опыт,существительное
+155,der Termin,Substantiv,назначенная встреча / приём,существительное
+156,die Rechnung,Substantiv,счёт,существительное
+157,das Geschenk,Substantiv,подарок,существительное
+158,der Urlaub,Substantiv,отпуск,существительное
+159,die Reise,Substantiv,поездка / путешествие,существительное
+160,das Wetter,Substantiv,погода,существительное
+161,der Bahnhof,Substantiv,вокзал,существительное
+162,die Wohnung,Substantiv,квартира,существительное
+163,die Arbeit,Substantiv,работа,существительное
+164,ich,Pronomen,я,местоимение
+165,und,Konjunktion,и,союз
+166,in,Präposition,в,предлог
+167,mit,Präposition,с,предлог
+168,immer,Adverb,всегда,наречие
+169,jetzt,Adverb,сейчас,наречие
+170,hier,Adverb,здесь,наречие
+171,heute,Adverb,сегодня,наречие
+172,schön,Adjektiv,красивый,прилагательное
+173,alt,Adjektiv,старый,прилагательное
+174,neu,Adjektiv,новый,прилагательное
+175,klein,Adjektiv,маленький,прилагательное
+176,groß,Adjektiv,большой,прилагательное
+177,gut,Adjektiv,хороший,прилагательное
+178,wohnen,Verb,жить (проживать),глагол
+179,trinken,Verb,пить,глагол
+180,essen,Verb,есть (пищу),глагол
+181,sehen,Verb,видеть,глагол
+182,sagen,Verb,сказать,глагол
+183,machen,Verb,делать,глагол
+184,kommen,Verb,приходить,глагол
+185,gehen,Verb,идти,глагол
+186,haben,Verb,иметь,глагол
+187,sein,Verb,быть,глагол
+188,der Freund,Substantiv,друг,существительное
+189,die Schule,Substantiv,школа,существительное
+190,das Brot,Substantiv,хлеб,существительное
+191,das Wasser,Substantiv,вода,существительное
+192,die Stadt,Substantiv,город,существительное
+193,das Jahr,Substantiv,год,существительное
+194,die Zeit,Substantiv,время,существительное
+195,der Tag,Substantiv,день,существительное
+196,das Kind,Substantiv,ребёнок,существительное
+197,der Mann,Substantiv,мужчина / муж,существительное
+198,die Frau,Substantiv,женщина / жена,существительное
+199,das Haus,Substantiv,дом,существительное
