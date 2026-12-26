@@ -1,0 +1,24 @@
+Materials/
+old/
+__pycache__/
+_archive.keep/
+side_programms/
+win_transfer/
+Hilfe-Datei platform├╝bergreifend zu organisieren.txt
+Day 031 - Flash-Cards App - Capstone Project
+data/old/
+modules/old/
+*.ods/
+.idea/
+.pytest_cache/
+.ruff_cache/
+.venv/
+Materials/
+fullscreen_debug.log
+gemini_prompt.txt
+pytest.ini
+TODO.md
+packets.txt
+filelist.
+_win_transfer
+

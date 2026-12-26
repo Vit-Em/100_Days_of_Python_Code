@@ -1,0 +1,5 @@
+# python PoT_34aGWO.py  (Tkinter comes with Python; Linux: python3-tk)
+pandas
+pyphen
+icecream
+# tests: pip install pytest && python -m pytest

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+_logs/
+bin/
+.buildozer/
+.ruff_cache/
+.scannerwork/
+*.apk
+*.aab
+
+.env
+.idea/
+.vscode/
+
+build_apk.log

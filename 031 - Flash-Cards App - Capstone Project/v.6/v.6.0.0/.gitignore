@@ -1,0 +1,40 @@
+# Gradle and Build
+.gradle/
+build/
+
+# IDE Settings
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# Local Environment (MUST NOT BE COMMITTED)
+local.properties
+
+# Signing keys (MUST NOT BE COMMITTED)
+*.jks
+*.keystore
+keystore.properties
+
+# Convenience link to the source files outside the project
+/dictionaries
+
+# Android Specific
+captures/
+.externalNativeBuild
+.cxx/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Log files
+_logs/
+*.log
+# Working notes and tool files: not published
+CLAUDE.md
+.claude/
+materials/
+TODO.md
+test_logs_smartphone/
+build_demo_debug.log

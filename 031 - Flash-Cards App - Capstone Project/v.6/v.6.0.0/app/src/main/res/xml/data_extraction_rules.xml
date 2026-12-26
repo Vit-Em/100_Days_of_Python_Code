@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: the learning progress is saved, the dictionary file is not (the APK carries it). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="dictionaries.db" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="dictionaries.db" />
+    </device-transfer>
+</data-extraction-rules>

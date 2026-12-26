@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- System bar colours come from enableEdgeToEdge() in MainActivity (transparent bars, app draws behind them). -->
+    <style name="Theme.FlashCardsMobile" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <!-- The app has its own Day/Night switch; stop MIUI/system "force dark" from inverting it
+             (it turned the black drawer text white on a white drawer). -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.FlashCardsMobile</item>
+    </style>
+</resources>

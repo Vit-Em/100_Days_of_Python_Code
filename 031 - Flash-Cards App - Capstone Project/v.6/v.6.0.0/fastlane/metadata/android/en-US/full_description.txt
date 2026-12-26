@@ -1,0 +1,32 @@
+Learn German and English vocabulary fast, playfully and offline. FlashCards shows a word and you decide: known — swipe the card away; not known — flip it and read the translation. All translations are in Russian.
+
+HOW IT WORKS
+• Tap the card to flip it and see the translation.
+• Swipe right for "Known", swipe left for "Unknown".
+• Unknown words come back more often, known ones less.
+• The last 50 words you answered in this session come back 3 more times (after about 10, 40 and 150 cards) until they are firmly learned.
+
+THREE DICTIONARIES
+• German → Russian: 6,800 words (7,284 cards)
+• British English → Russian: 7,230 words (10,763 cards)
+• American English → Russian: 110,203 words (144,321 cards)
+• Part of speech on every card
+Use the dictionaries in any combination. Words come in packs of 500, the most frequent first.
+
+LEVELS AND PROGRESS
+• 101 levels from "Tabula Rasa" to "Professor of Linguistics" (tongue in cheek), each with its own badge.
+• The arc around the badge fills with every point and shows how close the next badge is.
+• Badge collection: there are 101. Collect them all and show them off to your friends.
+• Four short games double as knowledge checks that open the next levels.
+• The progress screen shows charts: bars by day and language — known or learned words, session time or your reaction time — for 7 days, 30 days or all time.
+• Session time (one study round) and your average reaction time per card are always in view at the bottom of the main screen.
+
+COMFORT
+• Day and night mode, always available
+• App in English, German and Russian
+• Automatic card flip with adjustable speed
+• Optional challenge timer: a time bar that adapts to your speed
+• Share a screenshot of your progress with friends in one tap
+
+PRIVACY
+No ads, no sign-up, no internet. Your progress stays on your phone. You can erase your activity data in the app at any time.

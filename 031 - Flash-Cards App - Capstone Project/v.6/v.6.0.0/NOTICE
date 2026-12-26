@@ -1,0 +1,30 @@
+FlashCards (v.6, Android)
+Copyright (c) 2025-2026 Vitali Emelianov
+
+Licences
+- Source code: MIT licence (see LICENSE).
+- Dictionaries (dictionaries.db: the complete database and the open demo of De_Ru, British_en, American_en; words,
+  translations, parts of speech, levels, abbreviations): open data under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Attribution: "FlashCards dictionaries, Vitali Emelianov, CC BY 4.0".
+- Graphics (app icon, badges, direction icons): own work of the author.
+
+Data used to build the dictionaries (only word lists and counts were used; the data was changed)
+- Leipzig Corpora Collection (Wortschatz Leipzig, Leipzig University, https://wortschatz.uni-leipzig.de),
+  CC BY 4.0. Corpora: eng_news_2025, eng-uk_web-public_2018, eng-uk_web_2002, eng-de_web_2014, deu_news_2025,
+  deu_mixed-typical_2011, deu-de_web_2021, deu-at_web_2023.
+  D. Goldhahn, T. Eckart, U. Quasthoff: Building Large Monolingual Dictionaries at the Leipzig Corpora
+  Collection: From 100 to 200 Languages. LREC 2012.
+  Commercial use confirmed in writing by Wortschatz Leipzig, 15 December 2026.
+- Google Books Ngram, American English, version 20200217, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  J.-B. Michel et al.: Quantitative Analysis of Culture Using Millions of Digitized Books. Science, 2011.
+- Tatoeba, German sentences, CC BY 2.0 FR, https://creativecommons.org/licenses/by/2.0/fr/, https://tatoeba.org
+  (only word counts; no sentences are included in the app).
+- Wikidata (abbreviations), CC0.
+- spaCy (Explosion), MIT licence: part-of-speech tagging (a tool; not included in the app).
+
+Software included in the app
+- AndroidX, Jetpack Compose, Material Components and icons, Room, Kotlin, kotlinx.coroutines:
+  Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+- Font Lato Black (app/src/main/res/font/lato_black.ttf, unmodified, badge captions): Copyright (c) 2011-2015 by tyPoland
+  Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name "Lato". SIL Open Font License 1.1, http://scripts.sil.org/OFL
+  (full text: OFL_Lato.txt in the project root).

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Kivy / Buildozer
+.buildozer/
+bin/
+*.apk
+*.aab
+buildozer.spec.bak
+
+# Logs & Debug
+_logs/
+*.log
+.ruff_cache/
+.scannerwork/
+
+# Local Settings & Secrets
+.env
+tempt/
+screenshots/
+materials/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# written by the app at run time
+/user_settings.json

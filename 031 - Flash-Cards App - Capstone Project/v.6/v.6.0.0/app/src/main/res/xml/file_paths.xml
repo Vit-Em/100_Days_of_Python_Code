@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the screenshot cache folder is shareable via FileProvider. -->
+<paths>
+    <cache-path name="screenshots" path="screenshots/" />
+</paths>
