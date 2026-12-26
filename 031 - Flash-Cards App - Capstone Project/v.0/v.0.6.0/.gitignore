@@ -31,3 +31,6 @@ materials/
 .vscode/
 *.swp
 *.swo
+
+# written by the app at run time
+/user_settings.json

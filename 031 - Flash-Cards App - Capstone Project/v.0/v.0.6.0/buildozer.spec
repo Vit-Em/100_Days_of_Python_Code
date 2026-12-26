@@ -26,7 +26,7 @@ source.exclude_dirs = tests, bin, venv, .venv, .gemini, _logs, _archive.keep, .r
 # (list) Application requirements
 # CRITICAL: We need openssl and certifi for HTTPS requests to work on Android
 # Optimized: Removed sub-dependencies managed by requests/p4a
-# side_programs/icecream_logger.py is imported by main.py and modules/: icecream and its pure-Python dependencies
+# side_programs/icecream_logger.py is imported by Flash_Cards_v.0.6.0.py and modules/: icecream and its pure-Python dependencies
 requirements = python3,kivy==2.3.0,kivymd==1.2.0,openssl,pillow,filetype,icecream==2.1.8,colorama,pygments,executing,asttokens
 
 # (str) Supported orientation (landscape, portrait or all)
