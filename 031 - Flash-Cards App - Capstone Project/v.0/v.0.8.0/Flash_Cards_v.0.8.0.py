@@ -1,4 +1,4 @@
-# Flash_Cards_main_v8.py
+# Flash_Cards_v.0.8.0.py
 from modules import gui
 
 

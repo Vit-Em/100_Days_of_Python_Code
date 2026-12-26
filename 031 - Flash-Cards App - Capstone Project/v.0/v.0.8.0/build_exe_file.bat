@@ -19,7 +19,7 @@ echo Building FlashCards (ONE-FILE mode)...
 echo ========================================
 echo.
 
-pyinstaller --clean Flash_Cards_main_v8.spec
+pyinstaller --clean Flash_Cards_v.0.8.0.spec
 
 if errorlevel 1 (
     echo.
@@ -38,7 +38,7 @@ REM Copy data and help to dist folder
 xcopy /E /I /Y /Q "data" "dist\data" >nul
 xcopy /E /I /Y /Q "help" "dist\help" >nul
 
-echo [OK] Flash_Cards_main_v8.exe (ONE FILE)
+echo [OK] Flash_Cards_v.0.8.0.exe (ONE FILE)
 echo [OK] data folder
 echo [OK] help folder
 
@@ -49,7 +49,7 @@ echo.
 echo Your application is in: dist\
 echo.
 echo Structure:
-echo   Flash_Cards_main_v8.exe  (single file)
+echo   Flash_Cards_v.0.8.0.exe  (single file)
 echo   data\
 echo   help\
 echo ========================================

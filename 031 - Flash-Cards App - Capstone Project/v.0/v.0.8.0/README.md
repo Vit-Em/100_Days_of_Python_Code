@@ -38,8 +38,8 @@ The application saves practice statistics and offers a modern, modular architect
 
 ```
 Flashcards/
-├── Flash_Cards_main_v8.py                      # Main module: program entry point
-├── Flash_Cards_main_v8.spec                    # PyInstaller spec (Windows EXE)
+├── Flash_Cards_v.0.8.0.py                      # Main module: program entry point
+├── Flash_Cards_v.0.8.0.spec                    # PyInstaller spec (Windows EXE)
 ├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Folder for individual modules
 │   ├── gui.py                                  # GUI module: Tkinter window, Canvas, Buttons, etc.
@@ -75,7 +75,7 @@ Flashcards/
 ```
 
 ### Modules (Refactored Architecture)
-*   **Flash_Cards_main_v8.py**: Starts the application and connects the modules
+*   **Flash_Cards_v.0.8.0.py**: Starts the application and connects the modules
 *   **modules/gui.py**: Main GUI module with modular design
 *   **modules/flashcard_config.py**: Central configuration of all constants and settings
 *   **modules/flashcard_text_renderer.py**: Dynamic text rendering with automatic font size adjustment
@@ -136,7 +136,7 @@ Flashcards/
 
 2. **Start application**:
    ```bash
-   python Flash_Cards_main_v8.py
+   python Flash_Cards_v.0.8.0.py
    ```
 
 3. **Select dictionaries**: Use checkboxes to combine different dictionaries:
@@ -267,8 +267,8 @@ Die Anwendung speichert Übungsstatistiken und bietet eine moderne, modulare Arc
 
 ```
 Flashcards/
-├── Flash_Cards_main_v8.py                      # Hauptmodul: Startpunkt des Programms
-├── Flash_Cards_main_v8.spec                    # PyInstaller spec (Windows EXE)
+├── Flash_Cards_v.0.8.0.py                      # Hauptmodul: Startpunkt des Programms
+├── Flash_Cards_v.0.8.0.spec                    # PyInstaller spec (Windows EXE)
 ├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Ordner für die einzelnen Module
 │   ├── gui.py                                  # GUI-Modul: Tkinter-Fenster, Canvas, Buttons, etc.
@@ -304,7 +304,7 @@ Flashcards/
 ```
 
 ### Module (Refactored Architecture)
-*   **Flash_Cards_main_v8.py**: Startet die Anwendung und verbindet die Module
+*   **Flash_Cards_v.0.8.0.py**: Startet die Anwendung und verbindet die Module
 *   **modules/gui.py**: Haupt-GUI-Modul mit modularem Design
 *   **modules/flashcard_config.py**: Zentrale Konfiguration aller Konstanten und Einstellungen
 *   **modules/flashcard_text_renderer.py**: Dynamisches Text-Rendering mit automatischer Schriftgrößenanpassung
@@ -363,11 +363,11 @@ Flashcards/
 
 2. **Anwendung starten**:
    ```bash
-   python Flash_Cards_main_v8.py
+   python Flash_Cards_v.0.8.0.py
    
    or in one command line
    
-   cd <project folder> && source .venv/bin/activate && python3 Flash_Cards_main_v8.py
+   cd <project folder> && source .venv/bin/activate && python3 Flash_Cards_v.0.8.0.py
    
    ```
 
@@ -467,8 +467,8 @@ Dieses Projekt ist unter der [MIT Lizenz](https://opensource.org/licenses/MIT) l
 
 ```
 Flashcards/
-├── Flash_Cards_main_v8.py                      # Главный модуль: точка запуска программы
-├── Flash_Cards_main_v8.spec                    # PyInstaller spec (Windows EXE)
+├── Flash_Cards_v.0.8.0.py                      # Главный модуль: точка запуска программы
+├── Flash_Cards_v.0.8.0.spec                    # PyInstaller spec (Windows EXE)
 ├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Папка для отдельных модулей
 │   ├── gui.py                                  # GUI-модуль: Tkinter-окно, Canvas, кнопки и т.д.
@@ -504,7 +504,7 @@ Flashcards/
 ```
 
 ### Модули (Рефакторенная архитектура)
-*   **Flash_Cards_main_v8.py**: Запускает приложение и связывает модули
+*   **Flash_Cards_v.0.8.0.py**: Запускает приложение и связывает модули
 *   **modules/gui.py**: Главный GUI-модуль с модульным дизайном
 *   **modules/flashcard_config.py**: Центральная конфигурация всех констант и настроек
 *   **modules/flashcard_text_renderer.py**: Динамический рендеринг текста с автоматической настройкой размера шрифта
@@ -563,7 +563,7 @@ Flashcards/
 
 2. **Запустить приложение**:
    ```bash
-   python Flash_Cards_main_v8.py
+   python Flash_Cards_v.0.8.0.py
    ```
 
 3. **Выбрать словари**: Используйте чекбоксы для комбинирования различных словарей:

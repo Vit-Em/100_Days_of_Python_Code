@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 a = Analysis(
-    ['Flash_Cards_main_v8.py'],
+    ['Flash_Cards_v.0.8.0.py'],
     pathex=[],
     binaries=[],
     datas=[('images', 'images')],
@@ -28,7 +28,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Flash_Cards_main_v8',
+    name='Flash_Cards_v.0.8.0',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
