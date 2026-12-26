@@ -55,7 +55,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.flashcards.ui.MainColorDark
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.util.Constants
 import com.flashcards.util.LevelSystem
@@ -66,6 +65,8 @@ import com.flashcards.util.lastDays
 import kotlin.math.ceil
 import kotlin.math.log10
 import kotlin.math.pow
+import com.flashcards.ui.appFooter
+import com.flashcards.ui.RightDark
 
 /**
  * Chart score per day: "Known" answers, words newly mastered, session minutes or mean reaction seconds.
@@ -88,14 +89,12 @@ private enum class Score(
     ),
 }
 
-private val FooterStripColor = Color(0xFF212121)
-
 /** Range chips: days shown (0 = all days since the first learning day). */
 private val RANGES = listOf(7 to "range_7", 30 to "range_30", 0 to "range_all")
 
 /** Badge palette: GER app green (lighter in night mode for contrast), GBR badge blue, USA badge red. */
 private fun languageColors(dark: Boolean) = listOf(
-    if (dark) MainColorDark else Color(0xFF3C6E4F),
+    if (dark) RightDark else Color(0xFF527D5D),
     Color(0xFF3F7FD0),
     Color(0xFFE5533D),
 )
@@ -127,13 +126,13 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
     // scores[day][series]
     val scores = remember(days, perApp) { days.map { d -> series.map { viewModel.dayScore(d, it) } } }
     fun activeOf(day: List<ProgressStore.DayScore?>) = day.filterIndexed { i, _ -> shown[i] }.filterNotNull()
-    fun text(v: Double) = score.format.format(v)
+    fun text(v: Double) = String.format(loc.locale, score.format, v)
 
     val values = scores.map { day -> day.map { score.of(listOfNotNull(it)) } }
     val period = scores.flatMap(::activeOf)
     val known = period.sumOf { it.known }
     val answered = known + period.sumOf { it.unknown }
-    val correct = if (answered > 0) " · ${known * 100 / answered}% ${loc.getString("correct")}" else ""
+    val correct = if (answered > 0) " · ${loc.percent(known * 100 / answered)} ${loc.getString("correct")}" else ""
     val summary = "${loc.getString("today")}: ${text(score.of(activeOf(scores.last())))} · " +
         "${loc.getString("period")}: ${text(score.of(period))}$correct"
 
@@ -142,12 +141,12 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Constants.COLOR_FRONT)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
                     .statusBarsPadding() // green header continues behind the status bar
                     .height(64.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(loc.getString("progress_title"), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.Black, modifier = Modifier.padding(start = 16.dp))
+                Text(loc.getString("progress_title"), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.padding(start = 16.dp))
             }
 
             Column(
@@ -197,7 +196,7 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
                     values = values,
                     stacked = score.additive,
                     active = shown,
-                    colors = if (perApp) listOf(Constants.COLOR_BACK) else colors,
+                    colors = if (perApp) listOf(colors[0]) else colors,
                     labels = days.map { "${it.substring(8, 10)}.${it.substring(5, 7)}" },
                     selected = selectedDay,
                     onSelect = { selectedDay = it },
@@ -230,7 +229,7 @@ fun statsScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, onClose
             Spacer(
                 Modifier
                     .fillMaxWidth()
-                    .background(FooterStripColor)
+                    .background(appFooter())
                     .windowInsetsBottomHeight(WindowInsets.navigationBars),
             )
         }

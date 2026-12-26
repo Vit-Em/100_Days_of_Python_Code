@@ -17,7 +17,7 @@ class Flashcard(
     val defPart: String = "",
     val acronym: Int = 0, // 0, or the step (3 = B1, 4 = B2, 5 = C1) below which the card is hidden
     val level: Int = 0, // newest white list level 1..5 = A1..C1; 0 = not in a white list
-    val profane: Int = 0, // 1 = strong language (swear words, rude entries): shown only when the switch "Strong language" is on and Google Play reports an adult
+    val profane: Int = 0, // 1 = strong language (swear words, rude entries): shown only when the switch "Strong language" is on and the user has declared 18+
     val expansion: Expansion? = null, // only acronym cards and abbreviation-deck cards that lists.csv explains (game "What is it about?")
 ) {
     /** Key of the saved weight: word + translation, so it survives dictionary updates ('*' may come and go). */

@@ -1,5 +1,6 @@
 package com.flashcards.ui.composables
 
+import com.flashcards.ui.LatoBlack
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import com.flashcards.ui.BadgeOutline
 import com.flashcards.ui.MainColorLight
 import kotlin.math.cos
 import kotlin.math.sin
@@ -123,7 +125,7 @@ fun levelBadge(
             contentDescription = levelTitle,
             modifier = Modifier
                 .height(if (onBack != null) 110.dp else 150.dp) // smaller while a game runs: more room for the game
-                .aspectRatio(512f / 600f)
+                .aspectRatio(512f / 525f)
                 .clickable(onClickLabel = loc.getString("collection_title"), role = Role.Button, onClick = onClick)
                 .semantics { stateDescription = pointsText }
                 .graphicsLayer { rotationY = animatedRotation } // the arc flips with the badge
@@ -134,12 +136,15 @@ fun levelBadge(
         )
 
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 8.dp)) {
+            // The art carries no text: the name is ordinary Text in every language, in the font of the level number.
+            if (!compact) {
+                Text(
+                    text = levelTitle.substringBefore(" (").uppercase(),
+                    fontFamily = LatoBlack, fontWeight = FontWeight.Black, fontSize = 14.sp, textAlign = TextAlign.Center,
+                )
+            }
             if (!compact && tierTitle.isNotEmpty()) {
                 Text(text = tierTitle, fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-            }
-            // The English name is already drawn into the badge art.
-            if (!compact && language != "en") {
-                Text(text = levelTitle, fontSize = 16.sp, textAlign = TextAlign.Center)
             }
             if (onBack != null) {
                 TextButton(onClick = onBack, enabled = backEnabled) { Text(loc.getString("btn_ok"), fontSize = 16.sp, fontWeight = FontWeight.Bold) }
@@ -184,7 +189,7 @@ private fun DrawScope.levelArc(progress: Float, pulse: Float, color: Color) {
     drawCircle(Color.White, radius = stroke * 0.3f, center = head)
 }
 
-private val ArcTrack = Color(0xFF2B2F3A) // the badges' outline colour
+private val ArcTrack = BadgeOutline // the badges' outline colour (guide 383B3E)
 private const val NUMBER_GAP = 19f // degrees on each side of the level number
 
 /** Badge artwork per level; index == level (0..100). Source: materials/img_assets/Badges. */

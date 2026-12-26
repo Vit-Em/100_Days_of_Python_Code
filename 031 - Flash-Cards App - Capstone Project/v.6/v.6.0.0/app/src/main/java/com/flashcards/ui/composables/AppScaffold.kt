@@ -7,6 +7,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
 import com.flashcards.util.Speaker
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import com.flashcards.util.Metrics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,6 +88,8 @@ fun appScaffold(
     var choice by rememberSaveable { mutableIntStateOf(ResultChoice.RESULTS) }
     var showResults by rememberSaveable { mutableStateOf(false) }
     var summarySeen by rememberSaveable { mutableStateOf(false) } // the summary of a finished game, before the choice
+    // Test log: does a tap on the pill reach the app? (a tap that is missing here never arrived)
+    val pickChoice: (Int) -> Unit = { choice = it; Metrics.log("result_choice", it, "summarySeen=$summarySeen") }
     val resultNow = game?.finished == true || mastersWord?.finished == true || abbr?.finished == true
     LaunchedEffect(resultNow) {
         if (!resultNow) {
@@ -126,25 +131,25 @@ fun appScaffold(
             if (d != null) {
                 mastersWordArea(
                     d, viewModel.mastersWordRecords(), viewModel.mastersWordLevel(), mastersWordPrefs.mastersWordTimeMs, viewModel.localizationManager,
-                    choice, { choice = it }, showResults, viewModel::mastersWordSelect, viewModel::mastersWordTimeOut,
+                    choice, pickChoice, showResults, viewModel::mastersWordSelect, viewModel::mastersWordTimeOut,
                     { viewModel.mastersWordAskAnswered(true) }, { viewModel.endGame() }, { viewModel.mastersWordAskAnswered(false) },
                     !summarySeen, viewModel::mastersWordMoreTime, dVerdict,
                     Modifier.fillMaxSize(),
                 ) { viewModel.userPreferences.value.haptics }
             } else if (a != null) {
                 abbrArea(
-                    a, viewModel.localizationManager, viewModel.abbrClass(), viewModel.abbrDict(), choice, { choice = it }, showResults,
+                    a, viewModel.localizationManager, viewModel.abbrClass(), viewModel.abbrDict(), choice, pickChoice, showResults,
                     abbrAnswers, viewModel::abbrHint, viewModel::abbrReveal, !summarySeen, aVerdict, Modifier.fillMaxSize(),
                 )
             } else if (running != null) {
-                gameArea(running, viewModel.localizationManager, unlocked, viewModel::answerGame, choice, { choice = it }, showResults, { showResults = it }, !summarySeen, Modifier.fillMaxSize()) { viewModel.userPreferences.value.haptics }
+                gameArea(running, viewModel.localizationManager, unlocked, viewModel::answerGame, choice, pickChoice, showResults, { showResults = it }, !summarySeen, Modifier.fillMaxSize()) { viewModel.userPreferences.value.haptics }
             }
             if (showResults && resultNow) {
                 val loc = viewModel.localizationManager
                 resultOverlay(if (mastersWord != null) mastersWordRows(viewModel.mastersWordRecords(), loc) else if (abbr != null) abbrRows(abbr?.results.orEmpty(), loc) else game?.answers.orEmpty().map { answerRow(it, loc) })
             }
             }
-            val onOk: (() -> Unit)? = if (running != null || d != null || a != null) { { if (resultNow && !summarySeen) summarySeen = true else if (a != null && !a.finished) viewModel.abbrSubmit(abbrAnswers.toList()) else if (showResults) showResults = false else when (choice) { ResultChoice.RESULTS -> showResults = true; ResultChoice.AGAIN -> viewModel.restartGame(); else -> viewModel.endGame() } } } else null
+            val onOk: (() -> Unit)? = if (running != null || d != null || a != null) { { Metrics.log("result_ok", choice, "resultNow=$resultNow summarySeen=$summarySeen showResults=$showResults"); if (resultNow && !summarySeen) summarySeen = true else if (a != null && !a.finished) viewModel.abbrSubmit(abbrAnswers.toList()) else if (showResults) showResults = false else when (choice) { ResultChoice.RESULTS -> showResults = true; ResultChoice.AGAIN -> viewModel.restartGame(); else -> viewModel.endGame() } } } else null
             badgeArea(viewModel, levelSystem, onOpenCollection, onBack = onOk, backEnabled = running?.finished == true || (d != null && (d.finished || d.selected != null)) || a != null, compact = keyboard && onOk != null)
         }
         }
@@ -160,6 +165,7 @@ private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOp
     val prefs = viewModel.userPreferences.collectAsState()
     val language by remember { derivedStateOf { prefs.value.language } }
     val loc = viewModel.localizationManager
+    val context = LocalContext.current
 
     // Name from the left edge, the three dictionary flags next to it, "Games" and the menu at the right edge.
     val title = remember(language) { loc.getString("app_title") }
@@ -168,7 +174,7 @@ private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOp
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (isLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = Color.Black)
+                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimaryContainer)
                 } else {
                     Text(
                         text = title,
@@ -176,8 +182,16 @@ private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOp
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        color = Color.Black,
-                        modifier = Modifier.weight(1f, fill = false),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        // Test builds only: a long press on the name makes the dictionary on the screen ready for Master's Word and "What is it about?" (see debugReadyForGames); nothing is drawn.
+                        modifier = Modifier.weight(1f, fill = false).pointerInput(Unit) {
+                            detectTapGestures(onLongPress = {
+                                if (Metrics.isTestBuild(context)) {
+                                    viewModel.debugReadyForGames()
+                                    Toast.makeText(context, "Ready for games", Toast.LENGTH_SHORT).show()
+                                }
+                            })
+                        },
                     )
                 }
                 flagIcon(R.drawable.ic_direction_de_ru, loc.getString("dict_de"), "German" in activeSources, { viewModel.toggleDictionary("German") }, 27.dp)
@@ -187,13 +201,13 @@ private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOp
         },
         actions = {
             TextButton(onClick = onOpenGames) {
-                Text(games, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, color = Color.Black)
+                Text(games, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, color = MaterialTheme.colorScheme.onPrimaryContainer)
             }
             IconButton(onClick = onOpenDrawer) {
-                Icon(Icons.Default.MoreVert, contentDescription = loc.getString("settings"), tint = Color.Black)
+                Icon(Icons.Default.MoreVert, contentDescription = loc.getString("settings"), tint = MaterialTheme.colorScheme.onPrimaryContainer)
             }
         },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Constants.COLOR_FRONT),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     )
 }
 
@@ -250,7 +264,7 @@ private fun speakerButton(viewModel: FlashcardViewModel, modifier: Modifier) {
             Icons.AutoMirrored.Outlined.VolumeUp,
             contentDescription = loc.getString("tts_speak"),
             modifier = Modifier.size(48.dp),
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f), // quiet: it helps, it must not distract from the training
+            tint = MaterialTheme.colorScheme.onSurfaceVariant, // guide: 5C635E day / A3A8A0 night; visible, not loud
         )
     }
 }

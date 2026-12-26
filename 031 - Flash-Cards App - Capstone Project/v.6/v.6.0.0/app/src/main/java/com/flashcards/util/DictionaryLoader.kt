@@ -53,6 +53,15 @@ class DictionaryLoader(context: Context) {
         }
     }
 
+    private var countsCache: Map<Int, DictionaryCounts>? = null
+
+    /** Different words and cards of the three dictionaries (ids 0 to 2) of the installed database: the numbers in the Help text (full database or demo). */
+    suspend fun counts(): Map<Int, DictionaryCounts> = countsCache ?: withContext(Dispatchers.IO) {
+        dictionaries.values.filter { it.id in 0..2 }.associate {
+            it.id to DictionaryCounts(dao().distinctWords(it.id * ID_STEP, (it.id + 1) * ID_STEP), it.cards)
+        }
+    }.also { countsCache = it }
+
     /** Parts of speech; cards share these strings instead of holding copies. */
     private val partsOfSpeech by lazy { dao().partsOfSpeech() }
     private val speech by lazy { partsOfSpeech.associate { it.id to it.text } }
@@ -250,3 +259,6 @@ fun CardEntity.toFlashcard(sourceId: String, speech: Map<Int, String>, multiPos:
         expansion = expansion,
         profane = profane,
     )
+
+/** Different words and cards of one dictionary. */
+data class DictionaryCounts(val words: Int, val cards: Int)

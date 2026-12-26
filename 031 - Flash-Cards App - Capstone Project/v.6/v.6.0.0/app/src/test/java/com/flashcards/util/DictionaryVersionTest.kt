@@ -5,7 +5,7 @@ import java.nio.ByteBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The three version numbers of the dictionary database cannot drift apart (see CLAUDE.md, dictionary numbers). */
+/** The three version numbers of the dictionary database cannot drift apart (see README, developer section). */
 class DictionaryVersionTest {
     private fun header(path: String) = ByteArray(64).also { bytes -> File(path).inputStream().use { it.read(bytes) } }
 

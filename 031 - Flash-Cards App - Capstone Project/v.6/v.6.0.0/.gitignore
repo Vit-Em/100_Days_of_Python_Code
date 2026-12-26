@@ -31,3 +31,10 @@ Thumbs.db
 # Log files
 _logs/
 *.log
+# Working notes and tool files: not published
+CLAUDE.md
+.claude/
+materials/
+TODO.md
+test_logs_smartphone/
+build_demo_debug.log

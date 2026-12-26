@@ -57,13 +57,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.flashcards.ui.MainColorLight
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.games.GameCatalog
 import com.flashcards.games.GameLevelRules
 import com.flashcards.games.GameKind
 import com.flashcards.games.GameState
 import com.flashcards.util.LocalizationManager
+import androidx.compose.foundation.BorderStroke
+import com.flashcards.ui.answerRightText
+import com.flashcards.ui.answerWrongText
 
 /** "Games" dialog: pick the game and the dictionary (one tap each). Only the active dictionaries are offered. */
 @Composable
@@ -175,14 +177,14 @@ fun gameArea(
             flash = null
         }
         Column(modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(loc.getString(GameCatalog.nameKey(state.kind), state.language), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(loc.getString(GameCatalog.nameKey(state.kind)), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             Text(
                 "${state.index + 1} / ${state.total}",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = when (flash) {
-                    true -> Color(0xFF2E7D32)
-                    false -> Color(0xFFC62828)
+                    true -> answerRightText()
+                    false -> answerWrongText()
                     null -> Color.Unspecified
                 },
             )
@@ -234,8 +236,10 @@ fun gameArea(
                 modifier = Modifier
                     .fillMaxWidth(0.8f)
                     .fillMaxHeight(0.6f),
-                colors = CardDefaults.cardColors(containerColor = MainColorLight),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp), // the shadow comes from swipeShadows
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
             ) {
                 Column(
                     modifier = Modifier
@@ -245,13 +249,13 @@ fun gameArea(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     // One card = one pair, no flip, no tap: the word and what is proposed for it, both visible at once.
-                    Text(question.card.word, fontSize = 34.sp, color = Color.Black, textAlign = TextAlign.Center)
+                    Text(question.card.word, fontSize = 34.sp, color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center)
                     // The part of speech of the word is the answer of the second game: it stays hidden there.
                     if (state.kind == GameKind.TRANSLATION) {
-                        Text(question.card.wordPart, fontSize = 14.sp, fontStyle = FontStyle.Italic, color = Color.Black.copy(alpha = 0.75f), textAlign = TextAlign.Center)
+                        Text(question.card.wordPart, fontSize = 14.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f), textAlign = TextAlign.Center)
                     }
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp).fillMaxWidth(0.5f), color = Color.Black.copy(alpha = 0.25f))
-                    Text(question.shown, fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = Color.Black, textAlign = TextAlign.Center)
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp).fillMaxWidth(0.5f), color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.25f))
+                    Text(question.shown, fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center)
                 }
             }
         }

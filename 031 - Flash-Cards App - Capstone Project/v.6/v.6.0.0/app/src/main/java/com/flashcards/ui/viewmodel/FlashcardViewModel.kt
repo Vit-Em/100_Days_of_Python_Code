@@ -20,6 +20,7 @@ import com.flashcards.games.ModeState
 import com.flashcards.games.PartOfSpeechModule
 import com.flashcards.util.AgeCheck
 import com.flashcards.util.AgeCheckResult
+import com.flashcards.util.AgeTexts
 import com.flashcards.util.CardVisibility
 import com.flashcards.util.Constants
 import com.flashcards.util.DeckWindow
@@ -86,7 +87,7 @@ class FlashcardViewModel(
     private val extendedPickBufferSize = 12
     private var refillJob: Job? = null
     private var acronymWeight = 0.0 // sum of ExtendedPick.weight of the acronym list: the two layers are mixed in the proportion of their weights
-    /** What Google Play reported about the age (in memory only, never saved): the switch "Strong language" works only for ADULT. */
+    /** What the user declared about the age (in memory only; the declaration itself is kept by AgeCheck): the switch "Strong language" works only for ADULT. */
     private val _age = MutableStateFlow<AgeCheckResult?>(null)
     val ageState: StateFlow<AgeCheckResult?> = _age.asStateFlow()
     private val _ageBusy = MutableStateFlow(false)
@@ -148,12 +149,20 @@ class FlashcardViewModel(
     private fun applyFocus() {
         val p = rawPrefs.forDict(focus())
         if (p != _userPreferences.value) _userPreferences.value = p
+        refreshStats()
+    }
+
+    /** The footer counters follow the focus dictionary, like the badge (decision of the author: per active dictionary). */
+    private fun refreshStats() {
+        val st = statsByDict[focus()] ?: SessionStats()
+        if (st != _stats.value) _stats.value = st
     }
 
     private val _activeSources = MutableStateFlow<Set<String>>(emptySet())
     val activeSources: StateFlow<Set<String>> = _activeSources.asStateFlow()
 
-    private val reactionTimes = mutableListOf<Double>()
+    private val reactionTimes = mutableMapOf<String, MutableList<Double>>() // per base dictionary
+    private val statsByDict = mutableMapOf<String, SessionStats>()
     private var cardLoadTime: Long = 0
     val sessionStartTime = System.currentTimeMillis()
     private var sessionLogged = sessionStartTime // session time is in the daily log up to here
@@ -241,6 +250,8 @@ class FlashcardViewModel(
     }
 
     fun toggleDictionary(name: String) {
+        // During a game or a check the dictionary stays: the badge, the result and "again" belong to the dictionary of the run.
+        if (gameSession != null || mastersWordRun != null || abbrRun != null) { Metrics.log("toggle_blocked", 1, name); return }
         val current = _activeSources.value.toMutableSet()
         if (current.remove(name)) deactivate(name) else { current.add(name); lastToggled = name }
         _activeSources.value = current
@@ -498,18 +509,25 @@ class FlashcardViewModel(
     fun updateAbbreviations(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateAbbreviations(enabled) }
     fun updateProfanity(enabled: Boolean) = viewModelScope.launch { settingsRepository.updateProfanity(enabled) }
 
-    /** The saved choice is on, but Google Play has not been asked in this session yet. */
+    /** The saved choice is on, but the age has not been checked in this session yet (a declared 18+ answers at once). */
     fun wantsAgeCheck(): Boolean = rawPrefs.profanity && _age.value == null
 
-    /** Asks Google Play for the age range (it may show its own prompt); only the category is kept and logged, never the age. */
+    /** Words and cards of the installed dictionaries, for the Help text. */
+    suspend fun dictionaryCounts() = dictionaryLoader.counts()
+
+    /** Asks the user to declare 18+ (a dialog; asked once, the answer stays on the phone); only the category is logged. */
     fun checkAge(activity: android.app.Activity, source: String = "button") {
         if (_ageBusy.value) return
         _ageBusy.value = true
         _ageTries.value += 1
         val started = System.currentTimeMillis()
-        AgeCheck.check(activity) { result, reason ->
+        val texts = AgeTexts(
+            localizationManager.getString("profanity"), localizationManager.getString("age_confirm_text"),
+            localizationManager.getString("age_confirm_yes"), localizationManager.getString("age_confirm_no"),
+        )
+        AgeCheck.check(activity, texts) { result, reason ->
             viewModelScope.launch {
-                kotlinx.coroutines.delay((600 - (System.currentTimeMillis() - started)).coerceAtLeast(0)) // Google may answer in ms: keep "asking" visible, so a tap is seen
+                kotlinx.coroutines.delay((600 - (System.currentTimeMillis() - started)).coerceAtLeast(0)) // the answer may come at once: keep the waiting line visible for a moment, so a tap is seen
                 _ageBusy.value = false
                 _age.value = result
                 Metrics.log("age_check", 1, "${result.name} $reason try=${_ageTries.value} source=$source")
@@ -518,7 +536,7 @@ class FlashcardViewModel(
         }
     }
 
-    /** Debug builds only: pretend that Google Play gave this answer (the real API answers only for an app installed from Play). */
+    /** Debug builds only: pretend that the user gave this answer (a stored declaration is not cleared). */
     fun debugSetAge(result: AgeCheckResult?) {
         _age.value = result
         Metrics.log("age_check", 1, "DEBUG ${result?.name ?: "reset"}")
@@ -584,7 +602,8 @@ class FlashcardViewModel(
 
         val reactionMs = (System.currentTimeMillis() - cardLoadTime)
             .takeIf { cardLoadTime > 0 && it < Constants.REACTION_TIME_THRESHOLD_SEC * 1000L }
-        reactionMs?.let { reactionTimes.add(it / 1000.0) }
+        val times = reactionTimes.getOrPut(dict) { mutableListOf() }
+        reactionMs?.let { times.add(it / 1000.0) }
 
         val before = card.weight
         val factor = if (isKnown) Constants.WEIGHT_DECREASE_FACTOR else Constants.WEIGHT_INCREASE_FACTOR
@@ -593,12 +612,13 @@ class FlashcardViewModel(
         val mastered = before > Constants.MASTERED_WEIGHT && card.weight <= Constants.MASTERED_WEIGHT
         if (!training) progress.recordDay(dayKey(), Constants.baseDict(card.sourceId), isKnown, mastered, reactionMs)
 
-        val s = _stats.value
-        if (!training) _stats.value = s.copy(
+        // Footer counters count practice answers too (they only give no points and no daily log entry); kept per dictionary.
+        val s = statsByDict[dict] ?: SessionStats()
+        statsByDict[dict] = s.copy(
             viewed = s.viewed + 1,
             known = s.known + if (isKnown) 1 else 0,
             unknown = s.unknown + if (isKnown) 0 else 1,
-            mrt = if (reactionTimes.isNotEmpty()) reactionTimes.average() else 0.0,
+            mrt = if (times.isNotEmpty()) times.average() else 0.0,
         )
         if (isKnown && !training) viewModelScope.launch { settingsRepository.incrementTotalKnownCount(dict) }
 
@@ -980,6 +1000,15 @@ class FlashcardViewModel(
 
     /** "Play again" of the result screen: a new run of the same kind (a failed check is repeated with other words). */
     fun restartGame() {
+        val before = listOf<Any?>(gameSession, mastersWordRun, abbrRun)
+        try { restartGameNow() } finally {
+            val after = listOf<Any?>(gameSession, mastersWordRun, abbrRun)
+            val started = before.indices.any { before[it] !== after[it] }
+            Metrics.log("game_restart", if (started) 1 else 0, "exam=$gameIsExam dict=$gameDict focus=${focus()}")
+        }
+    }
+
+    private fun restartGameNow() {
         val due = gameIsExam && examPlan() != null // a failed check is repeated
         if (mastersWordRun != null) {
             if (due) startExam() else startMastersWord(mastersWordDict, mastersWordLevel, mastersWordPos)
@@ -1041,6 +1070,7 @@ class FlashcardViewModel(
             progress.clear()
             round.clear()
             reactionTimes.clear()
+            statsByDict.clear()
             _stats.value = SessionStats()
             settingsRepository.resetTotalKnownCount()
             val active = _activeSources.value

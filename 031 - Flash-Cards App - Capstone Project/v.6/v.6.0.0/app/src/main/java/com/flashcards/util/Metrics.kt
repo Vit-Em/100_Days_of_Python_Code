@@ -59,6 +59,12 @@ object Metrics {
         log("session_start", sinceStart(), "ms from the process start to Activity.onCreate; ${Build.MANUFACTURER} ${Build.MODEL} sdk${Build.VERSION.SDK_INT}")
     }
 
+    /** A debug or staging build (phone tests; never the published one): the test helpers may work. */
+    fun isTestBuild(context: Context): Boolean {
+        val name = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
+        return (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0 || name.endsWith("-staging")
+    }
+
     /** Which build runs (package, version, debuggable, ABI): the first lines of every log say what was tested. */
     fun logBuild(context: Context) {
         val info = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()

@@ -51,10 +51,10 @@ import com.flashcards.games.AbbrResult
 import com.flashcards.games.AbbrState
 import com.flashcards.games.GameLevelRules
 import com.flashcards.games.ModeState
-import com.flashcards.ui.MainColorLight
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.util.LocalizationManager
 import java.util.Locale
+import androidx.compose.foundation.BorderStroke
 
 /**
  * The game "What is it about?" in the card area: the task in words, the shown name, an input field per answer with a clear hint
@@ -99,7 +99,7 @@ fun abbrArea(
         }
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(loc.getString("game_abbr") + "  ·  " + loc.getString("abbr_class$cls"), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Text("${state.index + 1} / ${state.total}  ·  ${loc.getString("abbr_points")}: ${points(state.score)}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("${state.index + 1} / ${state.total}  ·  ${loc.getString("abbr_points")}: ${points(loc, state.score)}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Row(modifier = Modifier.fillMaxWidth(0.92f), verticalAlignment = Alignment.CenterVertically) {
                 Text(loc.getString("abbr_how"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f), modifier = Modifier.weight(1f))
                 Text(loc.getString("abbr_context"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
@@ -117,12 +117,14 @@ fun abbrArea(
                 )
                 Card(
                     modifier = Modifier.fillMaxWidth(0.92f),
-                    colors = CardDefaults.cardColors(containerColor = MainColorLight),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
                 ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(question.shown, fontSize = 24.sp, color = Color.Black, textAlign = TextAlign.Center)
-                        if (question.note.isNotBlank()) Text(question.note, fontSize = 14.sp, fontStyle = FontStyle.Italic, color = Color.Black.copy(alpha = 0.75f), textAlign = TextAlign.Center)
+                        Text(question.shown, fontSize = 24.sp, color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center)
+                        if (question.note.isNotBlank()) Text(question.note, fontSize = 14.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f), textAlign = TextAlign.Center)
                     }
                 }
                 question.fields.forEachIndexed { i, field ->
@@ -165,7 +167,7 @@ private fun abbrResult(state: AbbrState, loc: LocalizationManager, choice: Int, 
     if (showResults) return
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(loc.getString("game_result"), fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-        Text("${points(state.score)} / ${points(state.maxScore)}", fontSize = 48.sp, fontWeight = FontWeight.Bold)
+        Text("${points(loc, state.score)} / ${points(loc, state.maxScore)}", fontSize = 48.sp, fontWeight = FontWeight.Bold)
         Text(loc.getString("abbr_points"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
         examVerdictLine(loc, exam, state.total)
         Row(
@@ -176,7 +178,7 @@ private fun abbrResult(state: AbbrState, loc: LocalizationManager, choice: Int, 
     }
 }
 
-private fun points(x: Double): String = if (x == Math.rint(x)) x.toInt().toString() else String.format(Locale.US, "%.2f", x)
+private fun points(loc: LocalizationManager, x: Double): String = if (x == Math.rint(x)) x.toInt().toString() else loc.number(x, 2)
 
 /** The list at the end, as in every game: the asked name and what was typed (green = right, red = wrong). */
 fun abbrRows(results: List<AbbrResult>, loc: LocalizationManager): List<ResultRow> = results.map { r ->

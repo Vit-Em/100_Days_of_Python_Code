@@ -1,5 +1,6 @@
 package com.flashcards.util
 
+import android.util.Log
 import android.content.Context
 import org.json.JSONObject
 
@@ -78,7 +79,7 @@ class LevelSystem(private val context: Context) {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("LevelSystem", "The level table could not be read", e)
         }
     }
 

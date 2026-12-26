@@ -35,10 +35,6 @@ object Constants {
     /** After this many answered words of the current part, the window moves one part ahead. */
     const val ADVANCE_AFTER = 301
 
-    // --- COLORS ---
-    val COLOR_FRONT = Color(0xFFB0DFCB)
-    val COLOR_BACK = Color(0xFF8FBCA8)
-
     // --- CARD LOGIC ---
     const val WEIGHT_MIN = 0.1
     const val WEIGHT_MAX = 10.0

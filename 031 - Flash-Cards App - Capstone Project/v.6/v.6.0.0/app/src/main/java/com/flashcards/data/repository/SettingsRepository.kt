@@ -45,9 +45,9 @@ data class UserPreferences(
     val challengeTimer: Boolean = false,
     /** A short tick when a swipe crosses its threshold (no permission needed; can be switched off). */
     val haptics: Boolean = true,
-    /** Acronym cards and the abbreviation decks are mixed in; works from B1 (level 40), off by default, switched on by hand. */
+    /** Acronym cards and the abbreviation decks are mixed in; works from level 1 (every card opens at its own CEFR step), off by default, switched on by hand. */
     val abbreviations: Boolean = false,
-    /** The user's choice of the switch "Strong language"; it works only while Google Play reports an adult (the ViewModel checks that). */
+    /** The user's choice of the switch "Strong language"; it works only after the user has declared 18+ (the ViewModel checks that). */
     val profanity: Boolean = false,
     /** Chosen speech voice per dictionary id ("German", ...); a missing entry = the automatic choice. */
     val voices: Map<String, String> = emptyMap(),

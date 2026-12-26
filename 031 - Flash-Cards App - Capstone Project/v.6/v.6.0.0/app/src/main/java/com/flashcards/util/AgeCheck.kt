@@ -3,40 +3,47 @@ package com.flashcards.util
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import com.google.android.play.agesignals.AgeSignalsAccessRequest
-import com.google.android.play.agesignals.AgeSignalsManagerFactory
-import com.google.android.play.agesignals.AgeSignalsRequest
-import com.google.android.play.agesignals.model.AgeSignalsStatus
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** What Google Play said about the age of the user (plan A31). Nothing but this category is kept, and only in memory. */
-enum class AgeCheckResult { ADULT, NOT_ADULT, NOT_SHARED, VERIFICATION_REQUIRED, ERROR }
+/** The age category of the user. Only ADULT opens the switch "Strong language"; the other values keep it locked. */
+enum class AgeCheckResult { ADULT, NOT_ADULT, NOT_SHARED, ERROR }
+
+/** Texts of the confirmation dialog, in the language chosen in the app. */
+class AgeTexts(val title: String, val message: String, val yes: String, val no: String)
 
 /**
- * The switch "Strong language" opens only for a user whom Google Play reports as 18 or older (Play Age Signals API, beta).
- * The age is used for nothing else (policy of the API): no storing, no logging of the range, no analytics.
+ * The switch "Strong language" opens after the user declares that they are 18 or older. Nothing is verified or sent anywhere:
+ * the app has no network and no Google library (Play Age Signals is non-free and blocks F-Droid). The declaration stays on the phone.
  */
 object AgeCheck {
-    const val ADULT_FROM = 18
+    private const val FILE = "age_declaration"
+    private const val KEY = "adult"
 
-    /** The age range reaches 18+: [ageLower] is the lower bound of the range Play reports (null = not shared). */
-    fun isAdult(ageLower: Int?): Boolean = ageLower != null && ageLower >= ADULT_FROM
+    /** The answer of the dialog: true = 18 or older, false = no, null = dialog dismissed (nothing declared). */
+    fun resultOf(declaredAdult: Boolean?): AgeCheckResult = when (declaredAdult) {
+        true -> AgeCheckResult.ADULT
+        false -> AgeCheckResult.NOT_ADULT
+        null -> AgeCheckResult.NOT_SHARED
+    }
 
-    /** Asks Play (it may show its own consent prompt) and calls [onResult] on the main thread with the category and a short technical reason (never the age); every failure is an [AgeCheckResult], nothing is thrown. */
-    fun check(activity: Activity, onResult: (AgeCheckResult, String) -> Unit) {
+    /** Calls [onResult] on the main thread with the category and a short technical reason; every failure is an [AgeCheckResult], nothing is thrown. */
+    fun check(activity: Activity, texts: AgeTexts, onResult: (AgeCheckResult, String) -> Unit) {
         try {
-            val manager = AgeSignalsManagerFactory.create(activity.applicationContext)
-            manager.requestAgeSignalsAccess(AgeSignalsAccessRequest.builder().setActivity(activity).build())
-                .addOnSuccessListener { access ->
-                    when (access.ageSignalsStatus()) {
-                        AgeSignalsStatus.SHARED ->
-                            manager.checkAgeSignals(AgeSignalsRequest.builder().build())
-                                .addOnSuccessListener { r -> onResult(if (isAdult(r.ageLower())) AgeCheckResult.ADULT else AgeCheckResult.NOT_ADULT, "checked") }
-                                .addOnFailureListener { onResult(AgeCheckResult.ERROR, "check failed: $it") }
-                        AgeSignalsStatus.VERIFICATION_REQUIRED -> onResult(AgeCheckResult.VERIFICATION_REQUIRED, "verification required")
-                        else -> onResult(AgeCheckResult.NOT_SHARED, "not shared")
-                    }
+            val prefs = activity.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            if (prefs.getBoolean(KEY, false)) {
+                onResult(AgeCheckResult.ADULT, "declared earlier")
+                return
+            }
+            MaterialAlertDialogBuilder(activity)
+                .setTitle(texts.title)
+                .setMessage(texts.message)
+                .setPositiveButton(texts.yes) { _, _ ->
+                    prefs.edit().putBoolean(KEY, true).apply()
+                    onResult(resultOf(true), "declared")
                 }
-                .addOnFailureListener { onResult(AgeCheckResult.ERROR, "access failed: $it") }
+                .setNegativeButton(texts.no) { _, _ -> onResult(resultOf(false), "declared under 18") }
+                .setOnCancelListener { onResult(resultOf(null), "dialog dismissed") }
+                .show()
         } catch (e: Exception) {
             onResult(AgeCheckResult.ERROR, "exception: $e")
         }

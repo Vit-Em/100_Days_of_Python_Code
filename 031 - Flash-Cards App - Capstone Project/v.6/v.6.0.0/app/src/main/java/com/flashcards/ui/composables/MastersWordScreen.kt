@@ -60,14 +60,19 @@ import com.flashcards.games.MastersWordState
 import com.flashcards.games.MastersWordTiming
 import com.flashcards.games.GameLevelRules
 import com.flashcards.games.ModeState
-import com.flashcards.ui.MainColorLight
 import com.flashcards.ui.components.rememberTick
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.util.LocalizationManager
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.foundation.BorderStroke
+import com.flashcards.ui.answerRightText
+import com.flashcards.ui.answerWrongText
 
-private val MastersWordGreen = Color(0xFF3F6B2A) // the true translation in the results
-private val MastersWordRed = Color(0xFF9B1C1C) // the traps in the results
+private val MastersWordGreen: Color // the true translation in the results
+    @Composable @ReadOnlyComposable get() = answerRightText()
+private val MastersWordRed: Color // the traps in the results
+    @Composable @ReadOnlyComposable get() = answerWrongText()
 private val MastersWordAmber = Color(0xFFB26A00) // the last quarter of the time
 
 /**
@@ -151,18 +156,20 @@ fun mastersWordArea(
 
         Card(
             modifier = Modifier.fillMaxWidth(0.92f).weight(1f, fill = false),
-            colors = CardDefaults.cardColors(containerColor = MainColorLight),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
         ) {
             Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(question.card.word, fontSize = 28.sp, color = Color.Black, textAlign = TextAlign.Center)
-                if (!state.posMode) Text(question.card.wordPart, fontSize = 14.sp, fontStyle = FontStyle.Italic, color = Color.Black.copy(alpha = 0.75f), textAlign = TextAlign.Center)
+                Text(question.card.word, fontSize = 28.sp, color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center)
+                if (!state.posMode) Text(question.card.wordPart, fontSize = 14.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f), textAlign = TextAlign.Center)
                 Spacer(Modifier.height(6.dp))
                 LinearProgressIndicator(
                     progress = { fraction },
                     modifier = Modifier.fillMaxWidth().height(4.dp),
-                    color = if (fraction < 0.25f) MastersWordAmber else Color(0xFF3C6E4F),
-                    trackColor = Color.Black.copy(alpha = 0.12f),
+                    color = if (fraction < 0.25f) MastersWordAmber else answerRightText(),
+                    trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f),
                 )
                 Spacer(Modifier.height(8.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -175,12 +182,12 @@ fun mastersWordArea(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                             color = when {
                                 selected -> MaterialTheme.colorScheme.onPrimary
-                                else -> Color.Black
+                                else -> MaterialTheme.colorScheme.onPrimaryContainer
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(50))
-                                .background(if (selected) MaterialTheme.colorScheme.primary else Color.Black.copy(alpha = 0.06f))
+                                .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer)
                                 .heightIn(min = choiceHeight)
                                 .selectable(selected = selected, role = Role.RadioButton, onClick = { onSelect(i) })
                                 .wrapContentHeight(Alignment.CenterVertically)
@@ -223,7 +230,7 @@ private fun askTimeDialog(loc: LocalizationManager, mastersWordTimeMs: Long, onM
     AlertDialog(
         onDismissRequest = onKeep,
         title = { Text(loc.getString("masters_word_ask_title")) },
-        text = { Text(loc.getString("masters_word_time") + ": " + loc.getString("masters_word_seconds").format(mastersWordTimeMs / 1000.0)) },
+        text = { Text(loc.getString("masters_word_time") + ": " + loc.format("masters_word_seconds", mastersWordTimeMs / 1000.0)) },
         confirmButton = { TextButton(onClick = onMore) { Text(loc.getString("masters_word_ask_more")) } },
         dismissButton = {
             Row {
@@ -332,7 +339,7 @@ fun mastersWordSetup(viewModel: FlashcardViewModel, dict: String, onStart: (Int,
                 Text(loc.getString("masters_word_time"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     TextButton(onClick = { viewModel.setMastersWordTime(prefs.mastersWordTimeMs - MastersWordTiming.STEP_MS) }, enabled = prefs.mastersWordTimeMs > MastersWordTiming.MIN_MS) { Text("−", fontSize = 24.sp) }
-                    Text(loc.getString("masters_word_seconds").format(prefs.mastersWordTimeMs / 1000.0), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(loc.format("masters_word_seconds", prefs.mastersWordTimeMs / 1000.0), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     TextButton(onClick = { viewModel.setMastersWordTime(prefs.mastersWordTimeMs + MastersWordTiming.STEP_MS) }, enabled = prefs.mastersWordTimeMs < MastersWordTiming.MAX_MS) { Text("+", fontSize = 24.sp) }
                 }
                 if (!enough) Text(loc.getString("masters_word_need").format(MastersWordGame.POOL, hard), fontSize = 14.sp, color = MastersWordRed)

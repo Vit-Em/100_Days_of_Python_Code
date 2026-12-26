@@ -73,6 +73,10 @@ interface DictionaryDao {
     @Query("SELECT * FROM card WHERE id BETWEEN :from AND :to ORDER BY id")
     fun cards(from: Int, to: Int): List<CardEntity>
 
+    /** Different words of the cards with an id from [from] up to (not including) [to]: the "words" of the Help text. */
+    @Query("SELECT COUNT(DISTINCT word) FROM card WHERE id >= :from AND id < :to")
+    fun distinctWords(from: Int, to: Int): Int
+
     @Query("SELECT id, word, translation FROM card WHERE id BETWEEN :from AND :to")
     fun cardKeys(from: Int, to: Int): List<CardKey>
 

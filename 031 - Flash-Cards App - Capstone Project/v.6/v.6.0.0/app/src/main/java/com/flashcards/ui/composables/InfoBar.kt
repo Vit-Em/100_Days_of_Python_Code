@@ -53,8 +53,8 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-
-private val FooterColor = Color(0xFF212121)
+import com.flashcards.ui.MilkDark
+import com.flashcards.ui.appFooter
 
 @Composable
 fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
@@ -63,12 +63,12 @@ fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    Surface(modifier = Modifier.fillMaxWidth(), color = FooterColor) {
+    Surface(modifier = Modifier.fillMaxWidth(), color = appFooter()) {
         Column {
         timeBar(viewModel)
         Row(
             modifier = Modifier
-                .navigationBarsPadding() // dark footer continues behind the navigation bar
+                .navigationBarsPadding() // footer continues behind the navigation bar
                 .height(64.dp)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -81,10 +81,10 @@ fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
                 },
                 modifier = Modifier
                     .size(44.dp)
-                    .background(Color.Gray.copy(alpha = 0.5f), CircleShape)
+                    .background(MilkDark.copy(alpha = 0.14f), CircleShape)
                     .clip(CircleShape),
             ) {
-                Icon(Icons.Filled.Share, contentDescription = loc.getString("share_screenshot"), tint = Color.White)
+                Icon(Icons.Filled.Share, contentDescription = loc.getString("share_screenshot"), tint = MilkDark)
             }
 
             // Tapping the stats opens the progress chart.
@@ -105,7 +105,7 @@ fun infoBar(viewModel: FlashcardViewModel, onOpenStats: () -> Unit) {
                 Icon(
                     Icons.Filled.KeyboardArrowUp,
                     contentDescription = null, // the row itself is announced as "Show progress"
-                    tint = Color.White,
+                    tint = MilkDark,
                     modifier = Modifier.width(44.dp),
                 )
             }
@@ -128,7 +128,7 @@ private fun clockLine(sessionStart: Long, loc: LocalizationManager) {
     val s = (now - sessionStart) / 1000
     footerText(
         "${format.format(Date(now))} | ${loc.getString("stat_session")}: " +
-            "%02d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60),
+            "%02d:%02d:%02d".format(java.util.Locale.ROOT, s / 3600, s / 60 % 60, s % 60),
         bold = true,
     )
 }
@@ -137,7 +137,7 @@ private fun clockLine(sessionStart: Long, loc: LocalizationManager) {
 @Composable
 private fun statsLines(viewModel: FlashcardViewModel, loc: LocalizationManager) {
     val stats by viewModel.stats.collectAsState()
-    footerText("${loc.getString("stat_mrt")}: %.2fs".format(stats.mrt))
+    footerText("${loc.getString("stat_mrt")}: ${loc.number(stats.mrt, 2)} ${loc.getString("unit_s")}")
     footerText(
         "${loc.getString("stat_viewed")}: ${stats.viewed} | " +
             "${loc.getString("stat_known")}: ${stats.known} | " +
@@ -149,7 +149,7 @@ private fun statsLines(viewModel: FlashcardViewModel, loc: LocalizationManager) 
 private fun footerText(text: String, bold: Boolean = false) {
     Text(
         text = text,
-        color = Color.White,
+        color = MilkDark,
         fontSize = 12.sp,
         lineHeight = 15.sp,
         maxLines = 1,

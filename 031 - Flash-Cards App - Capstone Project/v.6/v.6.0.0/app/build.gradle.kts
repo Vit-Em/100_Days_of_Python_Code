@@ -12,8 +12,8 @@ plugins {
  * The dictionaries come as one ready database: <data>/v.6/db/databases/dictionaries.db (built by
  * dictionaries_and_tools/tools/v.6/build_db.py), shipped as the asset databases/dictionaries.db and opened by Room
  * with createFromAsset. <data> is, in this order: environment variable FLASHCARDS_DATA, flashcards.data in
- * local.properties. Without either, the 150-cards sample in src/dictionaries/sample_db is used: debug and staging
- * work with it, release does not build (see the check below).
+ * local.properties. Without either, the open database in src/dictionaries/sample_db is used (the one a clean clone,
+ * GitHub and F-Droid build).
  */
 val dataDir: String? = System.getenv("FLASHCARDS_DATA")
     ?: rootProject.file("local.properties").takeIf { it.exists() }
@@ -25,7 +25,7 @@ require(File(dictionariesDir, "databases/dictionaries.db").exists()) {
 }
 
 // The version of the database file, of Room and of DictionaryLoader must be the same. A change of the content without a new
-// version would leave an app that is updated over an old install with the old copy of the file (rule in CLAUDE.md).
+// version would leave an app that is updated over an old install with the old copy of the file (see README, developer section).
 run {
     fun number(path: String, regex: String): Int = Regex(regex).find(file(path).readText())?.groupValues?.get(1)?.toInt()
         ?: throw GradleException("$path: no version number found")
@@ -35,20 +35,13 @@ run {
     val inFile = ByteBuffer.wrap(header, 60, 4).int // user_version: bytes 60..63 of an SQLite file
     check(room == loader && room == inFile) {
         "Database version mismatch: Room $room, DictionaryLoader $loader, $dictionariesDir/databases/dictionaries.db $inFile. " +
-            "Raise them together (CLAUDE.md, dictionary numbers) and rebuild the database with build_db.py."
+            "Raise them together (README, developer section) and rebuild the database with build_db.py."
     }
 }
 
-// A release with the sample would ship 150 cards per dictionary.
-gradle.taskGraph.whenReady {
-    val release = allTasks.firstOrNull {
-        it.project == project && it.name.endsWith("Release") &&
-            (it.name.startsWith("assemble") || it.name.startsWith("bundle") || it.name.startsWith("package"))
-    }
-    if (usesSampleDictionaries && release != null) {
-        throw GradleException("Dictionaries are not connected: set FLASHCARDS_DATA or flashcards.data in local.properties (${release.path}).")
-    }
-}
+// Without FLASHCARDS_DATA the build ships the open dictionaries.db that lives in the repository (src/dictionaries/sample_db):
+// this is what a clean clone and F-Droid build. A private full database is linked with FLASHCARDS_DATA / flashcards.data.
+if (usesSampleDictionaries) logger.warn("Dictionaries: the open database from src/dictionaries/sample_db is used (FLASHCARDS_DATA is not set).")
 
 android {
     namespace = "com.flashcards.mobile"
@@ -67,6 +60,19 @@ android {
         getByName("main").assets.srcDir(dictionariesDir)
     }
 
+    // Own distribution (GitHub, Obtainium): keystore.properties in the project root (storeFile, storePassword, keyAlias,
+    // keyPassword; never committed). Without the file (F-Droid, a clean clone) release stays unsigned.
+    val keystoreFile = rootProject.file("keystore.properties")
+    val keystore = Properties().apply { if (keystoreFile.exists()) keystoreFile.inputStream().use(::load) }
+    signingConfigs {
+        if (keystoreFile.exists()) create("release") {
+            storeFile = file(keystore.getProperty("storeFile"))
+            storePassword = keystore.getProperty("storePassword")
+            keyAlias = keystore.getProperty("keyAlias")
+            keyPassword = keystore.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -75,6 +81,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
         // Release-speed build for testing on a phone without the Play signing key.
         create("staging") {
@@ -120,7 +127,6 @@ dependencies {
 
     // Settings Persistence: DataStore
     implementation(libs.datastore.preferences)
-    implementation(libs.play.age.signals) // profanity switch: age range from Google Play (plan A31)
 
     // Dictionaries: Room over the prepackaged dictionaries.db
     implementation(libs.androidx.room.runtime)

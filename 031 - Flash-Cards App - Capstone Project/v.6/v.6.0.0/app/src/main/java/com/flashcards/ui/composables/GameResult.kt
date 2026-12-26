@@ -31,6 +31,9 @@ import androidx.compose.ui.text.withStyle
 import com.flashcards.games.Answered
 import com.flashcards.games.GameState
 import com.flashcards.util.LocalizationManager
+import androidx.compose.runtime.ReadOnlyComposable
+import com.flashcards.ui.answerRightText
+import com.flashcards.ui.answerWrongText
 
 /** The three choices of the result pill. The pill only chooses; the OK button under the badge runs the choice. */
 object ResultChoice {
@@ -40,8 +43,10 @@ object ResultChoice {
     val labelKeys = listOf("game_results", "game_again", "game_close")
 }
 
-internal val ResultGreen = Color(0xFF3F6B2A) // dark salad-green: answered right
-internal val ResultRed = Color(0xFF9B1C1C) // dark red: answered wrong
+internal val ResultGreen: Color // answered right (palette green, contrast-safe text version)
+    @Composable @ReadOnlyComposable get() = answerRightText()
+internal val ResultRed: Color // answered wrong
+    @Composable @ReadOnlyComposable get() = answerWrongText()
 
 /** The verdict of a knowledge check: [need] right answers were needed; [title] is the name of the new level when it was passed. */
 class ExamVerdict(val need: Int, val passed: Boolean, val title: String?)

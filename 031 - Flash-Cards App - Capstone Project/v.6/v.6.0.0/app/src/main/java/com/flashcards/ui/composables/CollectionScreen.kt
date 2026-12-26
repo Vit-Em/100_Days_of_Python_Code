@@ -1,5 +1,7 @@
 package com.flashcards.ui.composables
 
+import androidx.compose.ui.text.style.TextAlign
+import com.flashcards.ui.LatoBlack
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -41,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.util.Constants
 import com.flashcards.util.LevelSystem
+import com.flashcards.ui.appFooter
 
 /** All 101 badges by tier: earned ones in colour, the others as silhouettes. Opened by tapping the badge. */
 @Composable
@@ -52,24 +55,24 @@ fun collectionScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, on
     val silhouette = ColorFilter.tint(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.18f))
     val tiers = (0..LevelSystem.MAX_LEVEL).groupBy { levelSystem.getTierTitle(it, prefs.language) }
 
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainer) { // sage page: the badges' white rings stand out
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Constants.COLOR_FRONT)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
                     .statusBarsPadding()
                     .height(64.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onClose) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = loc.getString("back"), tint = Color.Black)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = loc.getString("back"), tint = MaterialTheme.colorScheme.onPrimaryContainer)
                 }
                 Text(
                     "${loc.getString("collection_title")}  ${level + 1} / ${LevelSystem.MAX_LEVEL + 1}",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
 
@@ -88,13 +91,22 @@ fun collectionScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, on
                     levels.forEach { l ->
                         item(key = l) {
                             val earned = l <= level
-                            Image(
-                                painter = painterResource(BADGES[l]),
-                                // Names stay secret until earned.
-                                contentDescription = if (earned) levelSystem.getLevelTitle(l, prefs.language) else loc.getString("badge_locked"),
-                                colorFilter = if (earned) null else silhouette,
-                                modifier = Modifier.fillMaxWidth().aspectRatio(512f / 600f),
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Image(
+                                    painter = painterResource(BADGES[l]),
+                                    // Names stay secret until earned.
+                                    contentDescription = if (earned) levelSystem.getLevelTitle(l, prefs.language) else loc.getString("badge_locked"),
+                                    colorFilter = if (earned) null else silhouette,
+                                    modifier = Modifier.fillMaxWidth().aspectRatio(512f / 525f),
+                                )
+                                // The art carries no text; a locked badge keeps the room and shows no name.
+                                Text(
+                                    text = if (earned) levelSystem.getLevelTitle(l, prefs.language).substringBefore(" (").uppercase() else "",
+                                    fontFamily = LatoBlack, fontWeight = FontWeight.Black, fontSize = 10.sp, lineHeight = 11.sp,
+                                    textAlign = TextAlign.Center, minLines = 2, maxLines = 3,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -102,7 +114,7 @@ fun collectionScreen(viewModel: FlashcardViewModel, levelSystem: LevelSystem, on
             Spacer(
                 Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF212121))
+                    .background(appFooter())
                     .windowInsetsBottomHeight(WindowInsets.navigationBars),
             )
         }

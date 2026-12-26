@@ -58,6 +58,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.net.Uri
@@ -70,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flashcards.ui.viewmodel.FlashcardViewModel
 import com.flashcards.util.AgeCheckResult
+import com.flashcards.util.DictionaryCounts
 import com.flashcards.util.LevelSystem
 import com.flashcards.util.Metrics
 import com.flashcards.util.findActivity
@@ -143,8 +145,9 @@ fun settingsDrawerContent(
         ) {
             if (helpMode) {
                 LaunchedEffect(Unit) { Metrics.log("help_shown", 1) } // diagnostic: help bug, remove when fixed
+                val counts by produceState<Map<Int, DictionaryCounts>?>(null) { value = viewModel.dictionaryCounts() } // numbers of the installed database
                 Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                    Text(text = loc.getString("about_text"), fontSize = 14.sp)
+                    Text(text = loc.withDictionaryNumbers(loc.getString("about_text"), counts), fontSize = 14.sp)
                     // The games: the same texts as the Rules window of the game list (written once in locales.json).
                     Text(loc.getString("help_games_title"), fontSize = 14.sp, modifier = Modifier.padding(top = 16.dp))
                     GameCatalog.all.forEach { game ->
@@ -203,17 +206,16 @@ fun settingsDrawerContent(
                         viewModel.updateAbbreviations(it)
                     }
 
-                    // Strong language (plan A31): off and locked until Google Play reports an adult (18+); the choice is kept, the check is repeated at every start.
+                    // Strong language (plan A31): off and locked until the user declares 18+ in a dialog (AgeCheck: asked once, the answer stays on the phone); the choice of the switch is kept.
                     val age by viewModel.ageState.collectAsState()
                     val ageBusy by viewModel.ageBusy.collectAsState()
                     val adult = age == AgeCheckResult.ADULT
                     val ageActivity = LocalContext.current.findActivity()
-                    // One line BEFORE the switch (the menu must not grow): the short answer of Google Play and a small "Check" button.
+                    // One line BEFORE the switch (the menu must not grow): the state of the declaration and a small "Confirm" button.
                     if (!adult) {
                         val note = when (age) {
                             AgeCheckResult.NOT_ADULT -> "profanity_not_adult"
                             AgeCheckResult.NOT_SHARED -> "profanity_not_shared"
-                            AgeCheckResult.VERIFICATION_REQUIRED -> "profanity_verify"
                             AgeCheckResult.ERROR -> "profanity_error"
                             else -> "profanity_locked"
                         }
@@ -236,7 +238,7 @@ fun settingsDrawerContent(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.Autorenew, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                             Text(text = loc.getString("flip_rate"), modifier = Modifier.weight(1f).padding(start = 16.dp))
-                            Text(text = if (userPreferences.autoFlip) "${userPreferences.flipRate}s" else "0", fontSize = 12.sp)
+                            Text(text = if (userPreferences.autoFlip) "${userPreferences.flipRate} ${loc.getString("unit_s")}" else "0", fontSize = 12.sp)
                         }
                         Slider(
                             // One control: 0 = auto-flip off, 1..10 = seconds per card.
@@ -281,7 +283,7 @@ fun settingsDrawerContent(
 
                         listOf("adult" to AgeCheckResult.ADULT, "under 18" to AgeCheckResult.NOT_ADULT, "not shared" to AgeCheckResult.NOT_SHARED, "reset" to null).forEach { (label, answer) ->
                             Text(
-                                text = "[debug] Google age answer: $label",
+                                text = "[debug] age answer: $label",
                                 fontSize = 14.sp,
                                 color = sectionColor,
                                 modifier = Modifier

@@ -39,12 +39,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flashcards.data.model.Flashcard
 import com.flashcards.util.CardBack
-import com.flashcards.ui.MainColorDark
-import com.flashcards.ui.MainColorLight
 import kotlin.math.abs
-
-private val ShadowRed = Color(0xFFC62828) // unknown (left)
-private val ShadowGreen = Color(0xFF00C853) // known (right): vivid green; the dark ones sank into the grey shadow
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.BorderStroke
+import com.flashcards.ui.answerRight
+import com.flashcards.ui.answerWrong
 
 /**
  * The card's own shadow, only recoloured (the card itself has no shadow any more): from the middle of the card to the left it is
@@ -53,6 +52,8 @@ private val ShadowGreen = Color(0xFF00C853) // known (right): vivid green; the d
  */
 @Composable
 fun swipeShadows(offset: () -> Float, reach: Float) {
+    val wrong = answerWrong()
+    val right = answerRight()
     Box(Modifier.fillMaxWidth(0.8f).fillMaxHeight(0.6f)) {
         for (side in listOf(-1f, 1f)) {
             Box(
@@ -62,7 +63,7 @@ fun swipeShadows(offset: () -> Float, reach: Float) {
                     .fillMaxHeight()
                     .graphicsLayer {
                         val p = (side * offset() / reach).coerceIn(0f, 1f)
-                        val color = (if (side < 0f) ShadowRed else ShadowGreen).copy(alpha = 0.7f + 0.3f * p)
+                        val color = (if (side < 0f) wrong else right).copy(alpha = 0.7f + 0.3f * p)
                         shadowElevation = 10.dp.toPx()
                         // Outer corners round like the card's, the corners at the middle straight.
                         shape = if (side < 0f) RoundedCornerShape(12.dp, 0.dp, 0.dp, 12.dp) else RoundedCornerShape(0.dp, 12.dp, 12.dp, 0.dp)
@@ -163,8 +164,10 @@ fun flashcardComponent(
                 }
                 // Help text: tap flips, second tap skips without scoring.
                 .clickable { if (isFlipped) onSkip() else onFlip() },
-            colors = CardDefaults.cardColors(containerColor = if (showBack) MainColorDark else MainColorLight),
+            colors = CardDefaults.cardColors(containerColor = if (showBack) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primaryContainer),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp), // the shadow comes from swipeShadows
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -183,7 +186,7 @@ fun flashcardComponent(
                         Text(
                             text = line,
                             fontSize = if (showBack) 24.sp else 34.sp,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(top = if (i > 0) 6.dp else 0.dp),
                         )
@@ -192,7 +195,7 @@ fun flashcardComponent(
                         text = if (foreign) card.wordPart else card.defPart,
                         fontSize = 14.sp,
                         fontStyle = FontStyle.Italic,
-                        color = Color.Black.copy(alpha = 0.75f),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 8.dp),
                     )
