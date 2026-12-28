@@ -6,6 +6,8 @@ The first modular version: three dictionaries to choose from, weighted picks by 
 
 ![Program window](images/FlashcardsHilfe_front_view.png)
 
+![Demo animation](images/v0_5_0.webp)
+
 ## Run
 
 ```bash
@@ -23,7 +25,7 @@ Start it from this folder (images and statistics are found relative to it).
 - **✅** counts the word as known and shows the next card.
 - **Timer** between the buttons: seconds spent on the current card. **Counters:** unknown left, known right.
 - **Weighted choice:** frequent words come up more often (column `Weight`).
-- **Statistics:** on closing the window one line goes to `data/achievements.csv` (date, time, right, wrong, average reaction time up to ✅; "Übungsdauer" stays `N/A` in this version).
+- **Statistics**, for the learner's self-check: on closing the window one line goes to `data/achievements.csv` (written by `modules/statistics.py`): `Datum, Zeit, Übungsdauer, Richtig, Falsch, Durchschnittliche Reaktionszeit`, i.e. date, time, duration of practice, right, wrong and the average reaction time (from showing the card to pressing ✅). The duration is not calculated in this version: it stays `N/A`.
 - **Help:** the link "Hilfe / Help / Справка" above the card opens `help/FlashcardsHilfe.html` (German, Russian, English; screenshots embedded).
 
 ## Dictionaries
@@ -35,7 +37,9 @@ Start it from this folder (images and statistics are found relative to it).
 3. `$FLASHCARDS_DEMO/v.0/v.0.5.0/data/`
 4. `031/demo_dictionaries/v.0/v.0.5.0/data/` — the public demo, 200 cards each
 
-Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (`--full` for the full ones). Sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0). The first experiments used the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC); these materials are no longer part of the project.
+Each simple dictionary is a CSV file (Comma Separated Values) holding two "word + part of speech" pairs (German and Russian, British and Russian, or American and Russian) and the weight of the foreign word in the draw.
+The full and the demo set are written by `obvious_tools/make_dictionaries_v0.py` (in the working project it lives in `031/dictionaries_and_tools/tools/obvious_tools/`; `--full` for the full set). The weight comes from the frequencies in the sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a lightweight showcase list, written by hand, with checked translations (CC BY-SA 4.0).
+The first experiments used the word lists of Matthias Buchmeier, the Oxford 5000 list and the American National Corpus (ANC); these materials are no longer part of the project.
 
 ## Files
 
@@ -46,7 +50,6 @@ Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (`--full` f
 | `modules/data_handler.py` | finds the dictionary set and reads the CSV files |
 | `modules/card_logic.py` | weighted choice of the next card |
 | `modules/statistics.py` | writes `data/achievements.csv` |
-| `modules/translation_api.py` | the former online translation (Wiktionary/Google); a stub today: called at start, answers with nothing, no network |
 | `images/` | card sides, buttons (PNG and SVG sources), help screenshot |
 | `help/FlashcardsHilfe.html` | help, DE/RU/EN |
 

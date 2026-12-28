@@ -6,6 +6,8 @@ Die erste modulare Version: drei Wörterbücher zur Auswahl, gewichtete Auswahl 
 
 ![Programmfenster](images/FlashcardsHilfe_front_view.png)
 
+![Demo-Animation](images/v0_5_0.webp)
+
 ## Start
 
 ```bash
@@ -23,7 +25,7 @@ Aus diesem Ordner starten (Bilder und Statistik werden relativ dazu gefunden).
 - **✅** zählt das Wort als bekannt und zeigt die nächste Karte.
 - **Timer** zwischen den Knöpfen: Sekunden für die aktuelle Karte. **Zähler:** links unbekannt, rechts bekannt.
 - **Gewichtete Auswahl:** häufige Wörter kommen öfter dran (Spalte `Weight`).
-- **Statistik:** beim Schließen des Fensters kommt eine Zeile in `data/achievements.csv` (Datum, Uhrzeit, richtig, falsch, durchschnittliche Reaktionszeit bis ✅; „Übungsdauer“ bleibt in dieser Version `N/A`).
+- **Statistik** zur Selbstkontrolle: beim Schließen des Fensters kommt eine Zeile in `data/achievements.csv` (geschrieben von `modules/statistics.py`): `Datum, Zeit, Übungsdauer, Richtig, Falsch, Durchschnittliche Reaktionszeit`, also Datum, Uhrzeit, Übungsdauer, richtig, falsch und die durchschnittliche Reaktionszeit (vom Anzeigen der Karte bis zum Druck auf ✅). Die Übungsdauer wird in dieser Version nicht berechnet: sie bleibt `N/A`.
 - **Hilfe:** der Link „Hilfe / Help / Справка“ über der Karte öffnet `help/FlashcardsHilfe.html` (Deutsch, Russisch, Englisch; Screenshots eingebettet).
 
 ## Wörterbücher
@@ -35,7 +37,9 @@ Aus diesem Ordner starten (Bilder und Statistik werden relativ dazu gefunden).
 3. `$FLASHCARDS_DEMO/v.0/v.0.5.0/data/`
 4. `031/demo_dictionaries/v.0/v.0.5.0/data/` — die öffentliche Demo, je 200 Karten
 
-Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für die vollen). Quellen: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). Die deutsche Demo (`De_Ru.csv`, 200 Wörter: je 36 pro Niveau A1–C1 und 20 Abkürzungen) ist eine handgeschriebene Liste mit geprüften Übersetzungen (CC BY 4.0). Die ersten Versuche liefen mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC); diese Materialien gehören nicht mehr zum Projekt.
+Jedes einfache Wörterbuch ist eine CSV-Datei (Comma Separated Values) mit zwei Paaren „Wort + Wortart“ (deutsch und russisch, britisch und russisch oder amerikanisch und russisch) und dem Gewicht des fremdsprachigen Wortes bei der Auswahl.
+Den vollen und den Demo-Satz schreibt `obvious_tools/make_dictionaries_v0.py` (im Arbeitsprojekt liegt es in `031/dictionaries_and_tools/tools/obvious_tools/`; `--full` für den vollen Satz). Das Gewicht stammt aus den Häufigkeiten in den Quellen: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). Die deutsche Demo (`De_Ru.csv`, 200 Wörter: je 36 pro Niveau A1–C1 und 20 Abkürzungen) ist eine abgespeckte Präsentationsliste, von Hand geschrieben, mit geprüften Übersetzungen (CC BY-SA 4.0).
+Die ersten Versuche liefen mit den Wortlisten von Matthias Buchmeier, der Oxford-5000-Liste und dem American National Corpus (ANC); diese Materialien gehören nicht mehr zum Projekt.
 
 ## Dateien
 
@@ -46,7 +50,6 @@ Beide Sätze schreibt `031/obvious_tools/make_dictionaries_v0.py` (`--full` für
 | `modules/data_handler.py` | findet den Wörterbuchsatz und liest die CSV-Dateien |
 | `modules/card_logic.py` | gewichtete Auswahl der nächsten Karte |
 | `modules/statistics.py` | schreibt `data/achievements.csv` |
-| `modules/translation_api.py` | die frühere Online-Übersetzung (Wiktionary/Google); heute ein Platzhalter: wird beim Start aufgerufen, liefert nichts, ohne Netz |
 | `images/` | Kartenseiten, Knöpfe (PNG und SVG-Quellen), Screenshot der Hilfe |
 | `help/FlashcardsHilfe.html` | Hilfe, DE/RU/EN |
 
