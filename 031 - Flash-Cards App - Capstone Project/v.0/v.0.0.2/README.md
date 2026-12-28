@@ -6,6 +6,8 @@ The root of the project: the first flash-card program after the course capstone.
 
 ![Program window](images/FlashcardsHilfe_front_view.png)
 
+![Demo animation](images/v0_0_2.webp)
+
 ## Run
 
 ```bash
@@ -35,7 +37,8 @@ One file, `De_Ru.csv`, columns `Weight,Word_1,Part_1,Word_2,Part_2` (renamed on 
 3. `$FLASHCARDS_DEMO/v.0/v.0.0.2/data/`
 4. `031/demo_dictionaries/v.0/v.0.0.2/data/` — the public demo, 200 cards
 
-Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (`--full` for the full one). Sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0).
+CSV (Comma Separated Values) was chosen as the format for this simple dictionary: it holds two "word + part of speech" pairs (German and Russian) and the weight of the German word in the draw.
+The full and the demo set are written by `obvious_tools/make_dictionaries_v0.py` (in the working project it lives in `031/dictionaries_and_tools/tools/obvious_tools/`; `--full` for the full set). The weight comes from the frequencies in the sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0), Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a lightweight showcase list, written by hand, with checked translations (CC BY-SA 4.0).
 
 ## Files
 
