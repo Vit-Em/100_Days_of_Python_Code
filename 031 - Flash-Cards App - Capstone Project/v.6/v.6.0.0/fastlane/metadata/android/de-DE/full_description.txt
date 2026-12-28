@@ -7,11 +7,11 @@ SO FUNKTIONIERT ES
 • Die letzten 50 Wörter, die du in dieser Sitzung beantwortet hast, kommen noch 3-mal wieder (nach etwa 10, 40 und 150 Karten), bis sie sicher sitzen.
 
 DREI WÖRTERBÜCHER
-• Deutsch → Russisch: 6.800 Wörter (7.284 Karten)
-• Britisches Englisch → Russisch: 7.230 Wörter (10.763 Karten)
-• Amerikanisches Englisch → Russisch: 110.203 Wörter (144.321 Karten)
+• Deutsch → Russisch: 200 Wörter (200 Karten)
+• Britisches Englisch → Russisch: 200 Wörter (200 Karten)
+• Amerikanisches Englisch → Russisch: 200 Wörter (200 Karten)
 • Wortart auf jeder Karte
-Die Wörterbücher sind in jeder Kombination nutzbar. Die Wörter kommen in Paketen zu 500, die häufigsten zuerst.
+Die Wörterbücher sind in jeder Kombination nutzbar. Diese offene Version enthält eine Demo mit 200 Karten je Wörterbuch (Datenlizenz CC BY-SA 4.0). Die Grafiken hat der Autor mit einem KI-Bildgenerator erstellt.
 
 STUFEN UND FORTSCHRITT
 • 101 Stufen von „Tabula Rasa“ bis „Professor der Linguistik“ (scherzhaft), jede mit eigenem Abzeichen.

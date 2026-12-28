@@ -51,7 +51,7 @@ android {
         applicationId = "com.flashcards.mobile"
         minSdk = 24
         targetSdk = 36
-        versionCode = 602 // raise with every Play upload
+        versionCode = 603 // raise with every Play upload
         versionName = "6.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

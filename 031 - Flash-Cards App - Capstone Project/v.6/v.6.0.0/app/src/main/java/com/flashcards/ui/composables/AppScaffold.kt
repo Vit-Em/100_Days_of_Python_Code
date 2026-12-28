@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,6 +52,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,6 +79,7 @@ fun appScaffold(
     onOpenDrawer: () -> Unit,
     onOpenStats: () -> Unit,
     onOpenCollection: () -> Unit,
+    onOpenAbout: () -> Unit,
 ) {
     var showGamePicker by rememberSaveable { mutableStateOf(false) }
     if (showGamePicker) gamePicker(viewModel) { showGamePicker = false }
@@ -99,7 +105,7 @@ fun appScaffold(
         }
     }
     Scaffold(
-        topBar = { topBar(viewModel, onOpenDrawer, onOpenGames = { showGamePicker = true }) },
+        topBar = { topBar(viewModel, onOpenDrawer, onOpenGames = { showGamePicker = true }, onOpenAbout = onOpenAbout) },
         bottomBar = { infoBar(viewModel, onOpenStats) },
     ) { innerPadding ->
         // The keyboard shrinks this box (the footer under it is already counted in innerPadding), so nothing hides under the keyboard.
@@ -159,7 +165,7 @@ fun appScaffold(
 /** Static part: redraws only on language, dictionary or loading changes. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOpenGames: () -> Unit) {
+private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOpenGames: () -> Unit, onOpenAbout: () -> Unit) {
     val isLoading by viewModel.isLoading.collectAsState()
     val activeSources by viewModel.activeSources.collectAsState()
     val prefs = viewModel.userPreferences.collectAsState()
@@ -176,23 +182,35 @@ private fun topBar(viewModel: FlashcardViewModel, onOpenDrawer: () -> Unit, onOp
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimaryContainer)
                 } else {
-                    Text(
-                        text = title,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        // Test builds only: a long press on the name makes the dictionary on the screen ready for Master's Word and "What is it about?" (see debugReadyForGames); nothing is drawn.
-                        modifier = Modifier.weight(1f, fill = false).pointerInput(Unit) {
-                            detectTapGestures(onLongPress = {
-                                if (Metrics.isTestBuild(context)) {
-                                    viewModel.debugReadyForGames()
-                                    Toast.makeText(context, "Ready for games", Toast.LENGTH_SHORT).show()
-                                }
-                            })
-                        },
-                    )
+                    val aboutDesc = loc.getString("about_app_open_desc")
+                    Box(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .heightIn(min = 48.dp) // touch target
+                            .semantics { role = Role.Button; contentDescription = aboutDesc }
+                            // Tap: the About window (plan 34). Test builds only: a long press makes the dictionary ready for the games (see debugReadyForGames).
+                            .pointerInput(onOpenAbout) {
+                                detectTapGestures(
+                                    onTap = { onOpenAbout() },
+                                    onLongPress = {
+                                        if (Metrics.isTestBuild(context)) {
+                                            viewModel.debugReadyForGames()
+                                            Toast.makeText(context, "Ready for games", Toast.LENGTH_SHORT).show()
+                                        }
+                                    },
+                                )
+                            },
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Text(
+                            text = title,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                    }
                 }
                 flagIcon(R.drawable.ic_direction_de_ru, loc.getString("dict_de"), "German" in activeSources, { viewModel.toggleDictionary("German") }, 27.dp)
                 flagIcon(R.drawable.ic_direction_gb_ru, loc.getString("dict_gb"), "British" in activeSources, { viewModel.toggleDictionary("British") }, 27.dp)

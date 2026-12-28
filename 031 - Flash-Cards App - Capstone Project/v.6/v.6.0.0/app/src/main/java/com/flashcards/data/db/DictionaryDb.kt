@@ -55,6 +55,13 @@ data class ExpansionEntity(
     @ColumnInfo(name = "short_ru") val shortRu: String?,
 )
 
+/**
+ * Identity of the file (tools/special_tools/db_meta.py): format, version, license, credit, content_sha256 and, in a release build,
+ * the base64 signature of the release key. Not part of the dictionary content, so the hash does not cover it.
+ */
+@Entity(tableName = "meta")
+data class MetaEntity(@PrimaryKey val name: String, val value: String)
+
 /** Id and level of one white list row (the light index of the extended pick). */
 data class WhiteLevel(@ColumnInfo(name = "card_id") val cardId: Int, val level: Int)
 
@@ -69,6 +76,9 @@ interface DictionaryDao {
 
     @Query("SELECT * FROM part_of_speech")
     fun partsOfSpeech(): List<PartOfSpeechEntity>
+
+    @Query("SELECT * FROM meta")
+    fun meta(): List<MetaEntity>
 
     @Query("SELECT * FROM card WHERE id BETWEEN :from AND :to ORDER BY id")
     fun cards(from: Int, to: Int): List<CardEntity>
@@ -105,8 +115,8 @@ interface DictionaryDao {
 }
 
 @Database(
-    entities = [DictionaryEntity::class, PartOfSpeechEntity::class, CardEntity::class, WhiteListEntity::class, ExpansionEntity::class],
-    version = 13,
+    entities = [DictionaryEntity::class, PartOfSpeechEntity::class, CardEntity::class, WhiteListEntity::class, ExpansionEntity::class, MetaEntity::class],
+    version = 14,
     exportSchema = false,
 )
 abstract class DictionaryDb : RoomDatabase() {

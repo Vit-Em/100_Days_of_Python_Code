@@ -515,6 +515,9 @@ class FlashcardViewModel(
     /** Words and cards of the installed dictionaries, for the Help text. */
     suspend fun dictionaryCounts() = dictionaryLoader.counts()
 
+    /** Hash and signature of the installed dictionaries.db (About window, on request). */
+    suspend fun verifyDictionary() = dictionaryLoader.verify()
+
     /** Asks the user to declare 18+ (a dialog; asked once, the answer stays on the phone); only the category is logged. */
     fun checkAge(activity: android.app.Activity, source: String = "button") {
         if (_ageBusy.value) return
@@ -1047,6 +1050,10 @@ class FlashcardViewModel(
         _unlocked.value = null
         _game.value = null
     }
+
+    /** A game or a knowledge check is on and not finished; the About window restarts it when it is closed. */
+    fun gameInProgress(): Boolean =
+        _game.value?.finished == false || _duel.value?.finished == false || _abbr.value?.finished == false
 
     /**
      * Reset of all statistics (settings, two confirmations). A backup copy of the progress comes first; if it fails, nothing is

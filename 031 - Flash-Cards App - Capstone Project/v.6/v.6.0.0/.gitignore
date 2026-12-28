@@ -38,3 +38,12 @@ materials/
 TODO.md
 test_logs_smartphone/
 build_demo_debug.log
+
+# Build outputs and secrets: never published (added 28.12.2026)
+*.apk
+*.aab
+*.p12
+.env
+.env.*
+client_secret*.json
+*_API.json
