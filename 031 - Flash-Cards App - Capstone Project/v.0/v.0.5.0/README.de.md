@@ -4,8 +4,6 @@
 
 Die erste modulare Version: drei Wörterbücher zur Auswahl, gewichtete Auswahl nach Worthäufigkeit und Lernstatistik. Ein Desktop-Programm mit Tkinter.
 
-![Programmfenster](images/FlashcardsHilfe_front_view.png)
-
 ![Demo-Animation](images/v0_5_0.webp)
 
 ## Start
