@@ -4,8 +4,6 @@
 
 The first modular version: three dictionaries to choose from, weighted picks by word frequency and learning statistics. A desktop Tkinter program.
 
-![Program window](images/FlashcardsHilfe_front_view.png)
-
 ![Demo animation](images/v0_5_0.webp)
 
 ## Run
