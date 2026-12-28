@@ -1,633 +1,220 @@
-# Flash Cards v8 - Multi-Purpose Learning Tool
+# Flash Cards v.0.8.0: a multi-purpose learning tool
 
-> **Dictionaries live outside the code.** The app takes the full set (`$FLASHCARDS_DATA/v.0/v.0.8.0/data/` or `031/dictionaries_and_tools/dictionaries/…`, private) if it is there, otherwise the public demo (`031/demo_dictionaries/v.0/v.0.8.0/data/`): three dictionaries of 200 cards each (German-Russian, British English-Russian, American English-Russian) and a 200-card demo `custom_dict.csv` with deliberately unreal questions and answers (the real exam dictionary is private; use your own file, same columns). Word counts named below describe the full dictionaries; `Text_constants_*` columns are missing in the demo, the defaults are used.
-> Both sets are written by `031/obvious_tools/make_dictionaries_v0.py` (CC BY 4.0 demo; `--full` for the private one).
+![Demo animation](images/v0_8_0.webp)
+
+*[Русский](README.ru.md) · [Deutsch](README.de.md)*
+
+> **Dictionaries live outside the code.** The app takes the full set (`$FLASHCARDS_DATA/v.0/v.0.8.0/data/` or `031/dictionaries_and_tools/dictionaries/…`, private) if it is there, otherwise the public demo (`031/demo_dictionaries/v.0/v.0.8.0/data/`): three dictionaries of 200 cards each (German-Russian, British English-Russian, American English-Russian) and a joke demo file `custom_dict.csv` of 200 cards with deliberately unreal questions and answers (the real exam dictionary is private; use your own file with the same columns). The word counts named below describe the full dictionaries; the `Text_constants_*` columns are missing in the demo, the defaults are used.
+> Both sets are written by `obvious_tools/make_dictionaries_v0.py` (in the working project: `031/dictionaries_and_tools/tools/obvious_tools/`; the demo is CC BY 4.0, `--full` writes the private set).
 > Do not run Docker or Buildozer for this version: it is a desktop Tkinter program and needs neither.
 
 ## Description
 
-**Flash Cards v8** is a **multi-purpose learning program** with **4 different dictionaries** for flexible and comprehensive language learning experiences. The application supports learning German, English, and custom vocabulary with Russian translations.
+**Motivation.** This program was my first attempt to adapt the FlashCards algorithm to a flexible professional learning process for Russian-speaking learners. It is also the first version developed especially to be compiled into a stand-alone application for Windows users (and, in principle, for Apple macOS users; only the Windows files, `Flash_Cards_v.0.8.0.spec` and `build_exe_file.bat`, are included). The build tools are not part of this package: install them with pip or uv in your IDE if needed.
 
-### 🎯 Multi-Purpose Design
+**Flash Cards v.0.8.0** is a **multi-purpose learning program** with **4 different dictionaries** for a flexible and comprehensive learning process supported by language training. The application supports learning German, English and your own professional vocabulary with Russian translations.
+
+### 🎯 Multi-purpose design
 The program can be used for various learning purposes:
-- **General Language Education** (German, English)
-- **Specialized Learning** (Law, Medicine, Technology, etc.)
-- **Exam Preparation** (B1, B2, C1 levels)
-- **Professional Development** (Business English, Technical terminology)
+- **General language education** (German, English)
+- **Specialised learning** (you are free to choose law, medicine, technology and so on, and to create your own special dictionary)
+- **Exam preparation** (levels B1, B2, C1)
+- **Professional development** (business English, technical and legal terminology)
 
-### 📚 4 Dictionaries Available:
-- **🇩🇪 German Words** (German-Russian) - B1 level
-- **🇬🇧 British English Words** (English-Russian) - B1-C1 level
-- **🇺🇸 American English Words** (English-Russian) - Comprehensive
-- **⚖️ Custom Dictionary** (German Law Terms) - Specialized legal vocabulary
+### 📚 4 dictionaries to choose from
+- **🇩🇪 German words** (German-Russian), level B1
+- **🇬🇧 British English words** (English-Russian), levels B1-C1
+- **🇺🇸 American English words** (English-Russian), comprehensive
+- **⚖️ Custom dictionary** (German law terms): specialised legal terminology for security service personnel
 
-### ✨ Flexible Combinations
-All 4 dictionaries can be selected **independently** and used in **any combinations** to create personalized learning programs.
+### ✨ Flexible combinations
+All 4 dictionaries are ordinary tables that you can edit or update with everyday office tools, without touching the program. They are selected in the program **independently** and can be used in **any combination** to create personalised learning programs.
 
-### 🚀 Performance & Intelligence Features
-- **O(1) Progressive Loading**: Fast startup with intelligent batch loading
-- **Dynamic Dictionary Activation**: Real-time dictionary switching without restart
-- **Intelligent Text Wrapping**: German hyphenation with pixel-based width calculation
-- **Dynamic Content Weighting**: Complex definitions appear more frequently
-- **Stabilized Font Sizing**: Consistent, readable text rendering
-- **Small dependency list**: six packages (see Installation)
+### 🚀 Performance and an "intelligent algorithm"
+- **O(1) progressive loading:** fast start with intelligent batch loading
+- **Dynamic dictionary activation:** switch dictionaries in real time, without a restart
+- **Intelligent text wrapping:** German hyphenation with pixel-based width calculation
+- **Dynamic content weighting:** complex definitions appear more often
+- **Stabilised font sizes:** consistent, readable text
+- **A short dependency list:** three packages (see Installation)
 
-The application saves practice statistics and offers a modern, modular architecture with improved performance and user-friendliness.
+The application saves practice statistics and has a modern, modular architecture with better performance and usability.
 
-## Project Structure
+## Project structure
 
 ```
-Flashcards/
+v.0.8.0/
 ├── Flash_Cards_v.0.8.0.py                      # Main module: program entry point
 ├── Flash_Cards_v.0.8.0.spec                    # PyInstaller spec (Windows EXE)
 ├── build_exe_file.bat                          # builds the EXE on Windows
 ├── modules/                                    # Folder for individual modules
-│   ├── gui.py                                  # GUI module: Tkinter window, Canvas, Buttons, etc.
-│   ├── flashcard_config.py                     # Configuration: All constants and settings
-│   ├── flashcard_text_renderer.py              # Text rendering: Dynamic font sizes and text wrapping
-│   ├── flashcard_dictionary_manager.py         # Dictionary manager: Loading and managing dictionaries
+│   ├── gui.py                                  # GUI module: Tkinter window, Canvas, buttons, etc.
+│   ├── flashcard_config.py                     # Configuration: all constants and settings
+│   ├── flashcard_text_renderer.py              # Text rendering: dynamic font sizes and text wrapping
+│   ├── flashcard_dictionary_manager.py         # Dictionary manager: loading and managing dictionaries
 │   ├── flashcard_progressive_loader.py         # Progressive loading system for O(1) performance
-│   ├── flashcard_card_display.py               # Card display: Rendering flashcard front and back
-│   ├── flashcard_timer_manager.py              # Timer manager: Reaction time measurement
+│   ├── flashcard_card_display.py               # Card display: rendering the front and back of a card
+│   ├── flashcard_timer_manager.py              # Timer manager: reaction time measurement
 │   ├── flashcard_checkbox_factory.py           # Checkbox factory: DRY checkbox creation
-│   ├── statistics.py                           # Statistics module: Save, load, calculate statistics
-│   ├── data_handler.py                         # Data module: Load and save vocabulary data (CSV)
-│   ├── card_logic.py                           # Module for card logic: Selection, display, flipping
-│   ├── translation_api.py                      # API module: Translation API integration
+│   ├── statistics.py                           # Statistics module: save, load, calculate
+│   ├── data_handler.py                         # Data module: load and save vocabulary data (CSV)
+│   ├── card_logic.py                           # Card logic: selection, display, flipping
 │   ├── tracing.py                              # Central tracing utility
 │   └── __init__.py                             # Makes 'modules' an importable package
 ├── data/                                       # Folder for data
 │   └── achievements.csv                        # Learning statistics for self-control and motivation
 ├── images/                                     # Folder for images
-│   ├── card_front.png                          # Front side of flashcard
-│   ├── card_back.png                           # Back side of flashcard
+│   ├── card_front.png                          # Front side of a card
+│   ├── card_back.png                           # Back side of a card
 │   ├── right.png                               # "I know" button
 │   ├── wrong.png                               # "I don't know" button
 │   ├── GER-RUS_icon.png                        # Icon for German words
 │   ├── ENG-RUS_icon.png                        # Icon for British English words
 │   ├── USA-RUS_icon.png                        # Icon for American English words
-│   ├── LAW_icon.png                            # Icon for Custom Dictionary
+│   ├── LAW_icon.png                            # Icon for the custom dictionary
 │   └── Program_icon.png                        # Program icon
 ├── help/                                       # Folder for help files
-│   └── FlashcardsHilfe.html                    # Help file in HTML format
+│   └── FlashcardsHilfe_v080.html                    # Help file in HTML format
 ├── requirements.txt                            # Python dependencies
 └── README.md                                   # Project description
 ```
 
-### Modules (Refactored Architecture)
-*   **Flash_Cards_v.0.8.0.py**: Starts the application and connects the modules
-*   **modules/gui.py**: Main GUI module with modular design
-*   **modules/flashcard_config.py**: Central configuration of all constants and settings
-*   **modules/flashcard_text_renderer.py**: Dynamic text rendering with automatic font size adjustment
-*   **modules/flashcard_dictionary_manager.py**: Dictionary management and loading
-*   **modules/flashcard_card_display.py**: Card rendering for front and back
-*   **modules/flashcard_timer_manager.py**: Timer management for reaction time measurement
+### Modules
+*   **Flash_Cards_v.0.8.0.py**: starts the application and connects the modules
+*   **modules/gui.py**: the main GUI module with a modular design
+*   **modules/flashcard_config.py**: central configuration of all constants and settings
+*   **modules/flashcard_text_renderer.py**: dynamic text rendering with automatic font size adjustment
+*   **modules/flashcard_dictionary_manager.py**: dictionary management and loading
+*   **modules/flashcard_card_display.py**: card rendering for the front and the back
+*   **modules/flashcard_timer_manager.py**: timer management for reaction time measurement
 *   **modules/flashcard_checkbox_factory.py**: DRY checkbox creation
-*   **modules/statistics.py**: Save and manage learning statistics
-*   **modules/data_handler.py**: Load and save CSV data
-*   **modules/card_logic.py**: Card logic for weighted selection
-*   **modules/translation_api.py**: API integration for translations
+*   **modules/statistics.py**: saving and managing learning statistics
+*   **modules/data_handler.py**: loading and saving CSV data
+*   **modules/card_logic.py**: card logic for weighted selection
 
 ### Data
 *   **De_Ru.csv**: German vocabulary (German-Russian)
 *   **British_en.csv**: British English vocabulary (English-Russian)
 *   **American_en.csv**: American English vocabulary (English-Russian)
-*   **custom_dict.csv**: Custom dictionary (e.g., legal terminology). This file now supports complex, multi-line content and uses a tab (`\t`) delimiter. It must be processed with the `preprocess_dictionaries.py` script after any changes.
-*   **data/achievements.csv**: Learning statistics and progress data
+*   **custom_dict.csv**: custom dictionary (e.g. legal terminology). It supports complex, multi-line content and uses a tab (`\t`) as the delimiter. After any change it must be processed with the script `preprocess_dictionaries.py`.
+*   **data/achievements.csv**: learning statistics and progress data
 
 ### Images
-*   **images/card_front.png**: Front side of flashcard
-*   **images/card_back.png**: Back side of flashcard
-*   **images/right.png**: "I know" button
-*   **images/wrong.png**: "I don't know" button
-*   **images/GER-RUS_icon.png**: Icon for German words
-*   **images/ENG-RUS_icon.png**: Icon for British English words
-*   **images/USA-RUS_icon.png**: Icon for American English words
-*   **images/LAW_icon.png**: Icon for Custom Dictionary
-*   **images/Program_icon.png**: Program icon
+*   **images/card_front.png**, **images/card_back.png**: front and back of a card
+*   **images/right.png**, **images/wrong.png**: the "I know" and "I don't know" buttons
+*   **images/GER-RUS_icon.png**, **ENG-RUS_icon.png**, **USA-RUS_icon.png**: icons for German, British and American words
+*   **images/LAW_icon.png**: icon for the custom dictionary
+*   **images/Program_icon.png**: program icon
 
-### Help Files
-*   **help/FlashcardsHilfe.html**: Help file in HTML format
+### Help files
+*   **help/FlashcardsHilfe_v080.html**: help file in HTML format (German, Russian, English)
 
 ## Installation
 
 1. **Install Python 3.12+** (recommended)
-2. **Create virtual environment**:
+2. **Create a virtual environment**:
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate  # Linux/Mac
    # or
    .venv\Scripts\activate     # Windows
    ```
-3. **Install dependencies**:
+3. **Install the dependencies**:
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements.txt   # or with uv: uv pip install -r requirements.txt
    ```
-   
-   `requirements.txt`: pandas, requests, beautifulsoup4, deep-translator (the former online translation, a stub today), pyphen (German hyphenation), icecream (tracing). Tkinter comes with Python (Linux: `python3-tk`).
+
+   `requirements.txt`: pandas, pyphen (German hyphenation), icecream (tracing). The libraries for the network (requests, beautifulsoup4, deep-translator) are gone: the program works fully offline (the former online translation module lives in the private tools). Tkinter comes with Python (Linux: `python3-tk`).
 
 ## Usage
 
-1. **Pre-process Custom Dictionary (if modified)**:
-   If you have made changes to `custom_dict.csv`, you must run the pre-processing script to ensure optimal performance. This script analyzes the text and calculates the best way to display it.
+1. **Pre-process the custom dictionary (if you changed it)**:
+   After any change of `custom_dict.csv` run the pre-processing script. It analyses the text and calculates the best way to display it.
    ```bash
    python ../../obvious_tools/preprocess_dictionaries.py
    ```
+   (In the working project the script lives in `031/dictionaries_and_tools/tools/obvious_tools/`.)
 
-2. **Start application**:
+2. **Start the application**:
    ```bash
    python Flash_Cards_v.0.8.0.py
    ```
 
-3. **Select dictionaries**: Use checkboxes to combine different dictionaries:
-   - 🇩🇪 **Deutsch** (German Words)
-   - 🇬🇧 **British** (British English Words)
-   - 🇺🇸 **American** (American English Words)
-   - ⚖️ **custom dict** (Custom Dictionary)
+3. **Select dictionaries**: use the checkboxes to combine different dictionaries:
+   - 🇩🇪 **Deutsch** (German words)
+   - 🇬🇧 **British** (British English words)
+   - 🇺🇸 **American** (American English words)
+   - ⚖️ **custom dict** (custom dictionary)
 
-4. **Learn**: Use "I know" and "I don't know" buttons to mark your progress
+4. **Learn**: use the "I know" and "I don't know" buttons to mark your progress.
 
-5. **Statistics**: Learning statistics are automatically saved
+5. **Statistics**: your learning statistics are saved automatically.
 
-## Performance Improvements
+## Performance improvements
 
-### 🚀 O(1) Progressive Loading
-- **Fast Startup**: Loads only 1,000 entries initially (instead of the whole dictionary at once)
-- **Background Loading**: Continuous learning without interruption
-- **Memory Efficient**: Only active dictionaries consume memory
-- **Dynamic Activation**: Switch dictionaries without restart
+### 🚀 O(1) progressive loading
+- **Fast start:** only 1,000 entries are loaded at first, not the whole dictionary
+- **Background loading:** a new batch of 1,000 entries every 180 seconds, up to 10,000 entries per dictionary in memory, so learning is never interrupted
+- **Memory efficient:** only active dictionaries use memory
+- **Dynamic activation:** switch dictionaries without a restart
 
-### 🧠 Intelligent Content Weighting
-- **Complex Definitions**: Constitutional law concepts appear 4-6x more frequently
-- **Content Analysis**: Automatic detection of important legal terminology
-- **Balanced Learning**: Important concepts get more exposure
-- **Dynamic Application**: Weights calculated in real-time
+### 🧠 Intelligent content weighting
+- **Complex definitions:** the longer or more structured the answer, the higher the weight of its card (up to about six times the basic weight)
+- **Content analysis:** length, number of words, enumerations and paragraph signs, and typical legal terms are detected automatically
+- **Balanced learning:** important concepts get more exposure
+- **Dynamic application:** the weights are calculated while the dictionary is loaded
 
-### 📝 Advanced Text Rendering
-- **German Hyphenation**: Proper word breaking using Pyphen library
-- **Pixel-Based Wrapping**: Consistent line lengths regardless of word length
-- **Stabilized Fonts**: Consistent, readable text rendering
-- **Multiline Alignment**: Proper vertical spacing for complex definitions
+### 📝 Advanced text rendering
+- **German hyphenation:** proper word breaking with the Pyphen library
+- **Pixel-based wrapping:** consistent line lengths regardless of word length
+- **Stabilised fonts:** consistent, readable text
+- **Multi-line alignment:** proper vertical spacing for complex definitions
 
-## New Features in v8
+## New features in v.0.8.0
 
-### ✅ Advanced Custom Dictionary Support
-- **Complex Text Handling**: Full support for multi-line paragraphs, lists, and complex structures within the `custom_dict.csv`. This allows for detailed and rich content, such as legal texts or technical definitions.
-- **New CSV Format**: The `custom_dict.csv` now uses a tab (`\t`) delimiter to reliably handle complex text containing commas and semicolons.
+### ✅ Advanced custom dictionary support
+- **Complex text:** full support for multi-line paragraphs, lists and complex structures in `custom_dict.csv`, so detailed content such as legal texts or technical definitions is possible.
+- **New CSV format:** `custom_dict.csv` uses a tab (`\t`) as the delimiter, to handle complex text with commas and semicolons reliably.
 
-### ✅ Pre-processing for Performance
-- **`preprocess_dictionaries.py` Utility**: A new tool that analyzes the `custom_dict.csv` and pre-calculates the optimal font size and layout for each card.
-- **Runtime Performance Boost**: By pre-calculating rendering parameters, the main application avoids expensive on-the-fly calculations, resulting in a smoother and faster user experience.
+### ✅ Pre-processing for performance
+- **`preprocess_dictionaries.py`:** a tool that analyses `custom_dict.csv` and pre-calculates the optimal font size and layout of every card.
+- **Faster at run time:** with the rendering parameters calculated in advance, the application avoids expensive on-the-fly calculations and runs smoother and faster.
 
-### ✅ Progressive Loading System
-- **`flashcard_progressive_loader.py`**: A new module that implements a sophisticated progressive loading system.
-- **O(1) Startup Time**: The application starts instantly, regardless of the size of the dictionaries.
-- **Dynamic Content Discovery**: The loader periodically discovers and loads new content in the background, ensuring a varied and seamless learning experience.
-- **Memory Efficiency**: Only active dictionaries consume memory, and the loader manages memory usage by loading batches of entries.
+### ✅ Progressive loading system
+- **`flashcard_progressive_loader.py`:** a new module with a progressive loading system.
+- **O(1) start-up time:** the application starts at once, regardless of the size of the dictionaries.
+- **Dynamic content discovery:** the loader finds and loads new content in the background, so the learning stays varied and seamless.
+- **Memory efficiency:** only active dictionaries use memory; the loader works in batches of entries.
 
-### ✅ Enhanced Tracing
-- **`tracing.py`**: A central tracing utility for debugging and monitoring the application's behavior.
-- **Conditional Tracing**: Tracing can be enabled or disabled via an environment variable, providing detailed insights into the application's internal state without cluttering the output in production.
+### ✅ Enhanced tracing
+- **`tracing.py`:** a central tracing utility for debugging and monitoring the behaviour of the application.
+- **Conditional tracing:** it can be switched on or off with an environment variable, so there are detailed insights without cluttering the output in normal use.
 
+## Features from the v.0.6.x line
 
-## New Features in v6
-
-### ✅ Modular Architecture
-- **DRY & SOLID principles** implemented
-- **Functional file names** instead of generic names
+### ✅ Modular architecture
+- **DRY and SOLID principles** implemented
+- **Functional file names** instead of generic ones
 - **Central configuration** of all constants
 - **Modular components** for better maintainability
 
-### ✅ Extended Dictionary Support
-- **4 dictionaries** to choose from (German, British, American, Custom)
-- **Independent checkbox selection** - all combinations possible
-- **Custom Dictionary** for special areas (e.g., legal terminology)
-- **Dynamic dictionary activation** - real-time switching without restart
+### ✅ Extended dictionary support
+- **4 dictionaries** to choose from (German, British, American, custom)
+- **Independent checkbox selection:** all combinations are possible
+- **Custom dictionary** for special areas (e.g. legal terminology)
+- **Dynamic dictionary activation:** real-time switching without a restart
 
-### ✅ Performance & Intelligence
-- **O(1) Progressive Loading**: Fast startup with intelligent batch loading
-- **Dynamic Content Weighting**: Complex definitions appear 4-6x more frequently
-- **Background Loading**: Continuous learning without interruption
-- **Memory Optimization**: Only loads active dictionaries
-
-### ✅ Advanced Text Rendering
-- **Intelligent text wrapping** with German hyphenation using Pyphen
-- **Pixel-based width calculation** for consistent line lengths
-- **Stabilized font sizes** for consistent learning experience
-- **Multiline alignment** with proper vertical spacing
-
-### ✅ Dynamic Content Weighting System
-- **Intelligent Weighting**: Complex definitions get 4-6x higher weights
-- **Content Analysis**: Length, structure, and legal terminology detection
-- **Balanced Learning**: Important concepts appear more frequently
-- **Automatic Application**: Weights calculated and applied dynamically
-
-### ✅ Technical Improvements
+### ✅ Technical improvements
 - **Timer management** for reaction time measurement
 - **Error handling** and stability
-- **Small dependency list** (six packages, including Pyphen)
-- **Virtual environment** for isolated installation
-- **Progressive loading system** with background threading
+- **A short dependency list** (three packages, including Pyphen)
+- **A virtual environment** for an isolated installation
+- **Progressive loading** with background threading
 
 ## Origin of the word lists
 
-The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford dictionary and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0). The demo dictionaries in `data/` are built only from the open sources; the original materials are not part of this repository.
+The first research and experiments of this project ran locally with the word lists of Matthias Buchmeier, the Oxford 5000 list and the American National Corpus (ANC). Those materials were removed and replaced by open sources: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) and Tatoeba (CC BY 2.0 FR). The German demo (`De_Ru.csv`, 200 words: 36 per level A1–C1 and 20 abbreviations) is a hand-written list with checked translations (CC BY 4.0). The demo dictionaries are built only from the open sources; the original materials are not part of this repository.
 
 ## License
 
 This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
-
----
-
-# Flashcard-Anwendung v8 - Multi-Purpose Lernwerkzeug
-
-## Beschreibung
-
-**Flash Cards v8** ist ein **multi-purpose Lernprogramm** mit **4 verschiedenen Wörterbüchern** für flexible und umfassende Sprachlern-Erfahrungen. Die Anwendung unterstützt das Erlernen von deutschen, englischen und benutzerdefinierten Vokabeln mit russischen Übersetzungen.
-
-### 🎯 Multi-Purpose Design
-Das Programm kann für verschiedene Lernzwecke eingesetzt werden:
-- **Allgemeine Sprachausbildung** (Deutsch, Englisch)
-- **Fachspezifisches Lernen** (Recht, Medizin, Technik, etc.)
-- **Prüfungsvorbereitung** (B1, B2, C1 Niveau)
-- **Berufliche Weiterbildung** (Business English, Fachterminologie)
-
-### 📚 4 Wörterbücher zur Auswahl:
-- **🇩🇪 Deutsche Wörter** (Deutsch-Russisch) - B1 Niveau
-- **🇬🇧 Britische Englische Wörter** (Englisch-Russisch) - B1-C1 Niveau
-- **🇺🇸 Amerikanische Englische Wörter** (Englisch-Russisch) - Umfassend
-- **⚖️ Benutzerdefiniertes Wörterbuch** (Custom Dictionary) - Flexibel anpassbar
-
-### ✨ Flexible Kombinationen
-Alle 4 Wörterbücher können **unabhängig voneinander** ausgewählt und in **beliebigen Kombinationen** verwendet werden, um personalisierte Lernprogramme zu erstellen.
-
-Die Anwendung speichert Übungsstatistiken und bietet eine moderne, modulare Architektur mit verbesserter Performance und Benutzerfreundlichkeit.
-
-## Projektstruktur
-
-```
-Flashcards/
-├── Flash_Cards_v.0.8.0.py                      # Hauptmodul: Startpunkt des Programms
-├── Flash_Cards_v.0.8.0.spec                    # PyInstaller spec (Windows EXE)
-├── build_exe_file.bat                          # builds the EXE on Windows
-├── modules/                                    # Ordner für die einzelnen Module
-│   ├── gui.py                                  # GUI-Modul: Tkinter-Fenster, Canvas, Buttons, etc.
-│   ├── flashcard_config.py                     # Konfiguration: Alle Konstanten und Einstellungen
-│   ├── flashcard_text_renderer.py              # Text-Rendering: Dynamische Schriftgrößen und Textumbruch
-│   ├── flashcard_dictionary_manager.py         # Wörterbuch-Manager: Laden und Verwalten der Wörterbücher
-│   ├── flashcard_progressive_loader.py         # Progressives Ladesystem für O(1) Performance
-│   ├── flashcard_card_display.py               # Karten-Anzeige: Rendering der Flashcard-Front- und Rückseite
-│   ├── flashcard_timer_manager.py              # Timer-Manager: Reaktionszeit-Messung
-│   ├── flashcard_checkbox_factory.py           # Checkbox-Factory: DRY Checkbox-Erstellung
-│   ├── statistics.py                           # Statistik-Modul: Speichern, Laden, Berechnen von Statistiken
-│   ├── data_handler.py                         # Daten-Modul: Laden und Speichern der Vokabeldaten (CSV)
-│   ├── card_logic.py                           # Modul für die Kartenlogik: Auswahl, Anzeigen, Umdrehen
-│   ├── translation_api.py                      # API-Modul: Übersetzungs-API Integration
-│   ├── tracing.py                              # Zentrales Tracing-Dienstprogramm
-│   └── __init__.py                             # Macht 'modules' zu einem importierbaren Paket
-├── data/                                       # Ordner für die Daten
-│   └── achievements.csv                        # Lernstatistik für Selbstkontrolle und Motivation
-├── images/                                     # Ordner für die Bilder
-│   ├── card_front.png                          # Vorderseite von Flashkarte
-│   ├── card_back.png                           # Rückseite von Flashkarte
-│   ├── right.png                               # "Ich weiß"-Knopf
-│   ├── wrong.png                               # "Ich weiß nicht"-Knopf
-│   ├── GER-RUS_icon.png                        # Icon für Deutsche Wörter
-│   ├── ENG-RUS_icon.png                        # Icon für Britische Englische Wörter
-│   ├── USA-RUS_icon.png                        # Icon für Amerikanische Englische Wörter
-│   ├── LAW_icon.png                            # Icon für Custom Dictionary
-│   └── Program_icon.png                        # Programm-Icon
-├── help/                                       # Ordner für die Hilfedateien
-│   └── FlashcardsHilfe.html                    # Hilfedatei im HTML Format
-├── requirements.txt                            # Python-Abhängigkeiten
-└── README.md                                   # Projektbeschreibung
-```
-
-### Module (Refactored Architecture)
-*   **Flash_Cards_v.0.8.0.py**: Startet die Anwendung und verbindet die Module
-*   **modules/gui.py**: Haupt-GUI-Modul mit modularem Design
-*   **modules/flashcard_config.py**: Zentrale Konfiguration aller Konstanten und Einstellungen
-*   **modules/flashcard_text_renderer.py**: Dynamisches Text-Rendering mit automatischer Schriftgrößenanpassung
-*   **modules/flashcard_dictionary_manager.py**: Wörterbuch-Management und -Laden
-*   **modules/flashcard_card_display.py**: Karten-Rendering für Front- und Rückseite
-*   **modules/flashcard_timer_manager.py**: Timer-Management für Reaktionszeit-Messung
-*   **modules/flashcard_checkbox_factory.py**: DRY Checkbox-Erstellung
-*   **modules/statistics.py**: Lernstatistiken speichern und verwalten
-*   **modules/data_handler.py**: CSV-Daten laden und speichern
-*   **modules/card_logic.py**: Kartenlogik für gewichtete Auswahl
-*   **modules/translation_api.py**: API-Integration für Übersetzungen
-
-### Daten
-*   **De_Ru.csv**: deutsche Vokabeln (Deutsch-Russisch)
-*   **British_en.csv**: britische englische Vokabeln (Englisch-Russisch)
-*   **American_en.csv**: amerikanische englische Vokabeln (Englisch-Russisch)
-*   **custom_dict.csv**: Benutzerdefiniertes Wörterbuch (z.B. Rechtsterminologie). Diese Datei unterstützt jetzt komplexe, mehrzeilige Inhalte und verwendet einen Tabulator (`\t`) als Trennzeichen. Sie muss nach jeder Änderung mit dem Skript `preprocess_dictionaries.py` verarbeitet werden.
-*   **data/achievements.csv**: Lernstatistiken und Fortschrittsdaten
-
-### Bilder
-*   **images/card_front.png**: Vorderseite der Flashcard
-*   **images/card_back.png**: Rückseite der Flashcard
-*   **images/right.png**: "Ich weiß"-Button
-*   **images/wrong.png**: "Ich weiß nicht"-Button
-*   **images/GER-RUS_icon.png**: Icon für deutsche Wörter
-*   **images/ENG-RUS_icon.png**: Icon für britische englische Wörter
-*   **images/USA-RUS_icon.png**: Icon für amerikanische englische Wörter
-*   **images/LAW_icon.png**: Icon für Custom Dictionary
-*   **images/Program_icon.png**: Programm-Icon
-
-### Hilfedateien
-*   **help/FlashcardsHilfe.html**: Hilfedatei im HTML Format
-
-## Installation
-
-1. **Python 3.12+ installieren** (empfohlen)
-2. **Virtuelle Umgebung erstellen**:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate  # Linux/Mac
-   # oder
-   .venv\Scripts\activate     # Windows
-   ```
-3. **Abhängigkeiten installieren**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Verwendung
-
-1. **Benutzerdefiniertes Wörterbuch vorverarbeiten (falls geändert)**:
-   Wenn Sie Änderungen an `custom_dict.csv` vorgenommen haben, müssen Sie das Vorverarbeitungsskript ausführen, um eine optimale Leistung zu gewährleisten. Dieses Skript analysiert den Text und berechnet die beste Art, ihn anzuzeigen.
-   ```bash
-   python ../../obvious_tools/preprocess_dictionaries.py
-   ```
-
-2. **Anwendung starten**:
-   ```bash
-   python Flash_Cards_v.0.8.0.py
-   
-   or in one command line
-   
-   cd <project folder> && source .venv/bin/activate && python3 Flash_Cards_v.0.8.0.py
-   
-   ```
-
-3. **Wörterbücher auswählen**: Verwende die Checkboxen um verschiedene Wörterbücher zu kombinieren:
-   - 🇩🇪 **Deutsch** (Deutsche Wörter)
-   - 🇬🇧 **British** (Britische Englische Wörter)
-   - 🇺🇸 **American** (Amerikanische Englische Wörter)
-   - ⚖️ **custom dict** (Benutzerdefiniertes Wörterbuch)
-
-4. **Lernen**: Verwende die "Ich weiß" und "Ich weiß nicht" Buttons um deinen Fortschritt zu markieren
-
-5. **Statistiken**: Die Lernstatistiken werden automatisch gespeichert
-
-## Neue Features in v8
-
-### ✅ Erweiterte Unterstützung für benutzerdefinierte Wörterbücher
-- **Verarbeitung komplexer Texte**: Volle Unterstützung für mehrzeilige Absätze, Listen und komplexe Strukturen innerhalb der `custom_dict.csv`. Dies ermöglicht detaillierte und reichhaltige Inhalte, wie z.B. juristische Texte oder technische Definitionen.
-- **Neues CSV-Format**: Die `custom_dict.csv` verwendet nun ein Tabulator-Trennzeichen (`\t`), um komplexe Texte, die Kommas und Semikolons enthalten, zuverlässig zu verarbeiten.
-
-### ✅ Vorverarbeitung zur Leistungssteigerung
-- **`preprocess_dictionaries.py`-Dienstprogramm**: Ein neues Werkzeug, das die `custom_dict.csv` analysiert und die optimale Schriftgröße und das Layout für jede Karte vorab berechnet.
-- **Laufzeit-Leistungssteigerung**: Durch die Vorabberechnung der Rendering-Parameter vermeidet die Hauptanwendung teure On-the-fly-Berechnungen, was zu einer flüssigeren und schnelleren Benutzererfahrung führt.
-
-### ✅ Progressives Ladesystem
-- **`flashcard_progressive_loader.py`**: Ein neues Modul, das ein ausgeklügeltes progressives Ladesystem implementiert.
-- **O(1) Startzeit**: Die Anwendung startet sofort, unabhängig von der Größe der Wörterbücher.
-- **Dynamische Inhaltsentdeckung**: Der Lader entdeckt und lädt regelmäßig neue Inhalte im Hintergrund, was eine abwechslungsreiche und nahtlose Lernerfahrung gewährleistet.
-- **Speichereffizienz**: Nur aktive Wörterbücher verbrauchen Speicher, und der Lader verwaltet die Speichernutzung durch das Laden von Eintragsstapeln.
-
-### ✅ Verbessertes Tracing
-- **`tracing.py`**: Ein zentrales Tracing-Dienstprogramm zur Fehlersuche und Überwachung des Anwendungsverhaltens.
-- **Bedingtes Tracing**: Das Tracing kann über eine Umgebungsvariable aktiviert oder deaktiviert werden und liefert detaillierte Einblicke in den internen Zustand der Anwendung, ohne die Ausgabe in der Produktion zu überladen.
-
-
-## Neue Features in v6
-
-### ✅ Modulare Architektur
-- **DRY & SOLID Prinzipien** implementiert
-- **Funktionale Dateinamen** statt generischer Namen
-- **Zentrale Konfiguration** aller Konstanten
-- **Modulare Komponenten** für bessere Wartbarkeit
-
-### ✅ Erweiterte Wörterbuch-Unterstützung
-- **4 Wörterbücher** zur Auswahl (Deutsch, Britisch, Amerikanisch, Custom)
-- **Unabhängige Checkbox-Auswahl** - alle Kombinationen möglich
-- **Custom Dictionary** für spezielle Bereiche (z.B. Rechtsterminologie)
-- **Performance-Optimierung** (American Dictionary auf 1.000 Einträge begrenzt)
-
-### ✅ Verbesserte Benutzeroberfläche
-- **Icon-basierte Checkboxen** für bessere Erkennbarkeit
-- **Stabilisierte Schriftgrößen** für konsistente Lernerfahrung
-- **Intelligenter Textumbruch** mit deutscher Silbentrennung für lange Phrasen
-- **Programm-Icon** im Fenster
-
-### ✅ Technische Verbesserungen
-- **Timer-Management** für Reaktionszeit-Messung
-- **Fehlerbehandlung** und Stabilität
-- **Kurze Abhängigkeitsliste** (sechs Pakete, inklusive Pyphen)
-- **Virtuelle Umgebung** für isolierte Installation
-- **Erweiterte Textdarstellung** mit pixel-basiertem Umbruch und deutscher Silbentrennung
-
-## Herkunft der Wortlisten
-
-Die ersten Untersuchungen und Experimente dieses Projekts liefen lokal mit den Wortlisten von Matthias Buchmeier, dem Oxford-Wörterbuch und dem American National Corpus (ANC). Diese Materialien wurden entfernt und durch offene Quellen ersetzt: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) und Tatoeba (CC BY 2.0 FR). Die deutsche Demo (`De_Ru.csv`, 200 Wörter: je 36 pro Niveau A1–C1 und 20 Abkürzungen) ist eine handgeschriebene Liste mit geprüften Übersetzungen (CC BY 4.0). Die Demo-Wörterbücher in `data/` entstehen nur aus den offenen Quellen; die ursprünglichen Materialien gehören nicht zu diesem Repository.
-
-## Lizenz
-
-Dieses Projekt ist unter der [MIT Lizenz](https://opensource.org/licenses/MIT) lizenziert.
-
----
-
-# Приложение для карточек v8 - Многоцелевой инструмент обучения
-
-## Описание
-
-**Flash Cards v8** - это **многоцелевая обучающая программа** с **4 различными словарями** для гибкого и всестороннего языкового обучения. Приложение поддерживает изучение немецких, английских и пользовательских словарей с русскими переводами.
-
-### 🎯 Многоцелевой дизайн
-Программа может использоваться для различных целей обучения:
-- **Общее языковое образование** (Немецкий, Английский)
-- **Специализированное обучение** (Право, Медицина, Техника, и т.д.)
-- **Подготовка к экзаменам** (B1, B2, C1 уровень)
-- **Профессиональное развитие** (Деловой английский, Специальная терминология)
-
-### 📚 4 словаря на выбор:
-- **🇩🇪 Немецких слов** (Немецко-Русский) - B1 уровень
-- **🇬🇧 Британских английских слов** (Англо-Русский) - B1-C1 уровень
-- **🇺🇸 Американских английских слов** (Англо-Русский) - Всеобъемлющий
-- **⚖️ Пользовательский словарь** (Custom Dictionary) - Гибко настраиваемый
-
-### ✨ Гибкие комбинации
-Все 4 словаря могут быть выбраны **независимо друг от друга** и использованы в **любых комбинациях** для создания персонализированных программ обучения.
-
-Приложение сохраняет статистику обучения и предлагает современную модульную архитектуру с улучшенной производительностью и удобством использования.
-
-## Структура проекта
-
-```
-Flashcards/
-├── Flash_Cards_v.0.8.0.py                      # Главный модуль: точка запуска программы
-├── Flash_Cards_v.0.8.0.spec                    # PyInstaller spec (Windows EXE)
-├── build_exe_file.bat                          # builds the EXE on Windows
-├── modules/                                    # Папка для отдельных модулей
-│   ├── gui.py                                  # GUI-модуль: Tkinter-окно, Canvas, кнопки и т.д.
-│   ├── flashcard_config.py                     # Конфигурация: Все константы и настройки
-│   ├── flashcard_text_renderer.py              # Рендеринг текста: Динамические размеры шрифтов и перенос текста
-│   ├── flashcard_dictionary_manager.py         # Менеджер словарей: Загрузка и управление словарями
-│   ├── flashcard_progressive_loader.py         # Система прогрессивной загрузки для производительности O(1)
-│   ├── flashcard_card_display.py               # Отображение карт: Рендеринг лицевой и обратной стороны карточек
-│   ├── flashcard_timer_manager.py              # Менеджер таймера: Измерение времени реакции
-│   ├── flashcard_checkbox_factory.py           # Фабрика чекбоксов: DRY создание чекбоксов
-│   ├── statistics.py                           # Модуль статистики: Сохранение, загрузка, вычисление статистики
-│   ├── data_handler.py                         # Модуль данных: Загрузка и сохранение данных словаря (CSV)
-│   ├── card_logic.py                           # Модуль для логики карточек: Выбор, отображение, переворачивание
-│   ├── translation_api.py                      # API-модуль: Интеграция API переводов
-│   ├── tracing.py                              # Центральная утилита трассировки
-│   └── __init__.py                             # Делает 'modules' импортируемым пакетом
-├── data/                                       # Папка для данных
-│   └── achievements.csv                        # Статистика обучения для самоконтроля и мотивации
-├── images/                                     # Папка для изображений
-│   ├── card_front.png                          # Лицевая сторона карточки
-│   ├── card_back.png                           # Обратная сторона карточки
-│   ├── right.png                               # Кнопка "Я знаю"
-│   ├── wrong.png                               # Кнопка "Я не знаю"
-│   ├── GER-RUS_icon.png                        # Иконка для немецких слов
-│   ├── ENG-RUS_icon.png                        # Иконка для британских английских слов
-│   ├── USA-RUS_icon.png                        # Иконка для американских английских слов
-│   ├── LAW_icon.png                            # Иконка для Custom Dictionary
-│   └── Program_icon.png                        # Иконка программы
-├── help/                                       # Папка для файлов справки
-│   └── FlashcardsHilfe.html                    # Файл справки в формате HTML
-├── requirements.txt                            # Python зависимости
-└── README.md                                   # Описание проекта
-```
-
-### Модули (Рефакторенная архитектура)
-*   **Flash_Cards_v.0.8.0.py**: Запускает приложение и связывает модули
-*   **modules/gui.py**: Главный GUI-модуль с модульным дизайном
-*   **modules/flashcard_config.py**: Центральная конфигурация всех констант и настроек
-*   **modules/flashcard_text_renderer.py**: Динамический рендеринг текста с автоматической настройкой размера шрифта
-*   **modules/flashcard_dictionary_manager.py**: Управление словарями и загрузка
-*   **modules/flashcard_card_display.py**: Рендеринг карт для лицевой и обратной стороны
-*   **modules/flashcard_timer_manager.py**: Управление таймером для измерения времени реакции
-*   **modules/flashcard_checkbox_factory.py**: DRY создание чекбоксов
-*   **modules/statistics.py**: Сохранение и управление статистикой обучения
-*   **modules/data_handler.py**: Загрузка и сохранение CSV данных
-*   **modules/card_logic.py**: Логика карт для взвешенного выбора
-*   **modules/translation_api.py**: API интеграция для переводов
-
-### Данные
-*   **De_Ru.csv**: немецких слов (Немецко-Русский)
-*   **British_en.csv**: британских английских слов (Англо-Русский)
-*   **American_en.csv**: американских английских слов (Англо-Русский)
-*   **custom_dict.csv**: Пользовательский словарь (например, правовая терминология). Этот файл теперь поддерживает сложный, многострочный контент и использует табуляцию (`\t`) в качестве разделителя. Он должен быть обработан с помощью скрипта `preprocess_dictionaries.py` после любых изменений.
-*   **data/achievements.csv**: Статистика обучения и данные о прогрессе
-
-### Изображения
-*   **images/card_front.png**: Лицевая сторона карточки
-*   **images/card_back.png**: Обратная сторона карточки
-*   **images/right.png**: Кнопка "Я знаю"
-*   **images/wrong.png**: Кнопка "Я не знаю"
-*   **images/GER-RUS_icon.png**: Иконка для немецких слов
-*   **images/ENG-RUS_icon.png**: Иконка для британских английских слов
-*   **images/USA-RUS_icon.png**: Иконка для американских английских слов
-*   **images/LAW_icon.png**: Иконка для Custom Dictionary
-*   **images/Program_icon.png**: Иконка программы
-
-### Файлы справки
-*   **help/FlashcardsHilfe.html**: Файл справки в формате HTML
-
-## Установка
-
-1. **Установить Python 3.12+** (рекомендуется)
-2. **Создать виртуальное окружение**:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate  # Linux/Mac
-   # или
-   .venv\Scripts\activate     # Windows
-   ```
-3. **Установить зависимости**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Использование
-
-1. **Предварительная обработка пользовательского словаря (если он был изменен)**:
-   Если вы внесли изменения в `custom_dict.csv`, вы должны запустить скрипт предварительной обработки для обеспечения оптимальной производительности. Этот скрипт анализирует текст и вычисляет наилучший способ его отображения.
-   ```bash
-   python ../../obvious_tools/preprocess_dictionaries.py
-   ```
-
-2. **Запустить приложение**:
-   ```bash
-   python Flash_Cards_v.0.8.0.py
-   ```
-
-3. **Выбрать словари**: Используйте чекбоксы для комбинирования различных словарей:
-   - 🇩🇪 **Deutsch** (Немецкие слова)
-   - 🇬🇧 **British** (Британские английские слова)
-   - 🇺🇸 **American** (Американские английские слова)
-   - ⚖️ **custom dict** (Пользовательский словарь)
-
-4. **Обучение**: Используйте кнопки "Я знаю" и "Я не знаю" для отметки вашего прогресса
-
-5. **Статистика**: Статистика обучения сохраняется автоматически
-
-## Новые функции в v8
-
-### ✅ Расширенная поддержка пользовательских словарей
-- **Обработка сложных текстов**: Полная поддержка многострочных абзацев, списков и сложных структур в `custom_dict.csv`. Это позволяет использовать подробный и насыщенный контент, такой как юридические тексты или технические определения.
-- **Новый формат CSV**: `custom_dict.csv` теперь использует табуляцию (`\t`) в качестве разделителя для надежной обработки сложных текстов, содержащих запятые и точки с запятой.
-
-### ✅ Предварительная обработка для повышения производительности
-- **Утилита `preprocess_dictionaries.py`**: Новый инструмент, который анализирует `custom_dict.csv` и предварительно рассчитывает оптимальный размер шрифта и макет для каждой карточки.
-- **Повышение производительности во время выполнения**: Благодаря предварительному расчету параметров рендеринга основное приложение избегает дорогостоящих вычислений «на лету», что приводит к более плавной и быстрой работе пользователя.
-
-### ✅ Система прогрессивной загрузки
-- **`flashcard_progressive_loader.py`**: Новый модуль, реализующий сложную систему прогрессивной загрузки.
-- **Время запуска O(1)**: Приложение запускается мгновенно, независимо от размера словарей.
-- **Динамическое обнаружение контента**: Загрузчик периодически обнаруживает и загружает новый контент в фоновом режиме, обеспечивая разнообразный и беспроблемный процесс обучения.
-- **Эффективность памяти**: Память потребляют только активные словари, а загрузчик управляет использованием памяти, загружая пакеты записей.
-
-### ✅ Улучшенная трассировка
-- **`tracing.py`**: центральная утилита трассировки для отладки и мониторинга поведения приложения.
-- **Условная трассировка**: трассировку можно включить или отключить с помощью переменной среды, что дает подробное представление о внутреннем состоянии приложения, не загромождая вывод в рабочей среде.
-
-
-## Новые функции в v6
-
-### ✅ Модульная архитектура
-- **DRY & SOLID принципы** реализованы
-- **Функциональные имена файлов** вместо общих имен
-- **Центральная конфигурация** всех констант
-- **Модульные компоненты** для лучшей поддерживаемости
-
-### ✅ Расширенная поддержка словарей
-- **4 словаря** на выбор (Немецкий, Британский, Американский, Custom)
-- **Независимый выбор чекбоксов** - все комбинации возможны
-- **Custom Dictionary** для специальных областей (например, правовая терминология)
-- **Оптимизация производительности** (Американский словарь ограничен 1,000 записями)
-
-### ✅ Улучшенный пользовательский интерфейс
-- **Чекбоксы на основе иконок** для лучшего распознавания
-- **Стабилизированные размеры шрифтов** для последовательного обучения
-- **Интеллектуальный перенос текста** с немецкой расстановкой переносов для длинных фраз
-- **Иконка программы** в окне
-
-### ✅ Технические улучшения
-- **Управление таймером** для измерения времени реакции
-- **Обработка ошибок** и стабильность
-- **Короткий список зависимостей** (шесть пакетов, включая Pyphen)
-- **Виртуальное окружение** для изолированной установки
-- **Расширенный рендеринг текста** с пиксельным переносом и немецкой расстановкой переносов
-
-## Происхождение словарей
-
-Первые исследования и эксперименты проекта проводились локально с материалами Маттиаса Бухмайера (Matthias Buchmeier), словарём Oxford и American National Corpus (ANC). Эти материалы удалены и заменены открытыми источниками: Leipzig Corpora Collection (CC BY 4.0), Google Books Ngram (CC BY 3.0) и Tatoeba (CC BY 2.0 FR). Немецкое демо (`De_Ru.csv`, 200 слов: по 36 на уровни A1–C1 и 20 аббревиатур) — список, составленный вручную, с проверенными переводами (CC BY 4.0). Демо-словари в `data/` построены только на открытых источниках; исходные материалы в репозиторий не входят.
-
-## Лицензия
-
-Этот проект лицензирован в соответствии с [лицензией MIT](https://opensource.org/licenses/MIT).
