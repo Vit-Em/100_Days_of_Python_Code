@@ -4,8 +4,6 @@
 
 The root of the project: the first flash-card program after the course capstone. One window, one German→Russian dictionary, a ❌ and a ✅.
 
-![Program window](images/FlashcardsHilfe_front_view.png)
-
 ![Demo animation](images/v0_0_2.webp)
 
 ## Run

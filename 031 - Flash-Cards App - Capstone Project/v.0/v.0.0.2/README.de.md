@@ -4,8 +4,6 @@
 
 Die Wurzel des Projekts: das erste Sprachkarten-Programm nach der Abschlussaufgabe des Kurses. Ein Fenster, ein Wörterbuch Deutsch→Russisch, ein ❌ und ein ✅.
 
-![Programmfenster](images/FlashcardsHilfe_front_view.png)
-
 ![Demo-Animation](images/v0_0_2.webp)
 
 ## Start
