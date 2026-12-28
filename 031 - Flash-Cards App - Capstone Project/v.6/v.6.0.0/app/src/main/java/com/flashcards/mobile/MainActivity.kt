@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.flashcards.data.repository.SettingsRepository
+import com.flashcards.ui.composables.aboutDialog
 import com.flashcards.ui.composables.appScaffold
 import com.flashcards.ui.composables.collectionScreen
 import com.flashcards.ui.composables.settingsDrawerContent
@@ -116,6 +117,7 @@ fun flashcardApp(
     var isHelpMode by rememberSaveable { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) }
     var showCollection by rememberSaveable { mutableStateOf(false) }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
 
     Box {
         // RTL wrapper makes the drawer slide in from the right edge (January notes item 4).
@@ -140,6 +142,7 @@ fun flashcardApp(
                                     }
                                 },
                                 onSwitchMode = { isHelpMode = it },
+                                onOpenAbout = { scope.launch { drawerState.close() }; showAbout = true },
                             )
                         }
                     }
@@ -152,6 +155,7 @@ fun flashcardApp(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
                         onOpenStats = { viewModel.flushProgress("stats"); showStats = true },
                         onOpenCollection = { viewModel.flushProgress("collection"); showCollection = true },
+                        onOpenAbout = { showAbout = true },
                     )
                 }
             }
@@ -171,6 +175,16 @@ fun flashcardApp(
             exit = slideOutVertically { it },
         ) {
             collectionScreen(viewModel, levelSystem, onClose = { showCollection = false })
+        }
+        if (showAbout) {
+            aboutDialog(
+                viewModel = viewModel,
+                onOpenHelp = { isHelpMode = true; scope.launch { drawerState.open() } },
+                onDismiss = {
+                    showAbout = false
+                    if (viewModel.gameInProgress()) viewModel.restartGame() // plan 34: the round starts again, nothing is counted
+                },
+            )
         }
     }
 }

@@ -7,11 +7,11 @@ HOW IT WORKS
 • The last 50 words you answered in this session come back 3 more times (after about 10, 40 and 150 cards) until they are firmly learned.
 
 THREE DICTIONARIES
-• German → Russian: 6,800 words (7,284 cards)
-• British English → Russian: 7,230 words (10,763 cards)
-• American English → Russian: 110,203 words (144,321 cards)
+• German → Russian: 200 words (200 cards)
+• British English → Russian: 200 words (200 cards)
+• American English → Russian: 200 words (200 cards)
 • Part of speech on every card
-Use the dictionaries in any combination. Words come in packs of 500, the most frequent first.
+Use the dictionaries in any combination. This open version contains a demo of 200 cards per dictionary (data licence CC BY-SA 4.0). The graphics were created by the author with an AI image generator.
 
 LEVELS AND PROGRESS
 • 101 levels from "Tabula Rasa" to "Professor of Linguistics" (tongue in cheek), each with its own badge.

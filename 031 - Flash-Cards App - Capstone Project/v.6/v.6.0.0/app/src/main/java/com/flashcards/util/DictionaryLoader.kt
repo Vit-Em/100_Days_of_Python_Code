@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import com.flashcards.data.db.CardEntity
 import com.flashcards.data.db.DictionaryDao
+import android.database.Cursor
 import com.flashcards.data.db.DictionaryDb
 import com.flashcards.data.model.Expansion
 import com.flashcards.data.model.Flashcard
@@ -51,6 +52,28 @@ class DictionaryLoader(context: Context) {
             Metrics.log("db_info", total, "version=${userVersion(file)} bytes=${file.length()} demo=${total <= 1000} " +
                 map.values.sortedBy { it.id }.joinToString(" ") { "${it.name}=${it.cards}" })
         }
+    }
+
+    /**
+     * Checks the content hash and the signature of the installed dictionaries.db (About window, on request: the hash reads all
+     * rows, which takes seconds on a phone, so it is never done at the start). A missing or broken key counts as damaged.
+     */
+    suspend fun verify(): DictionaryIntegrity.Status = withContext(Dispatchers.IO) {
+        val sqlite = dao().let { db.openHelper.readableDatabase }
+        Metrics.time("verify_ms", "content hash and signature of dictionaries.db") {
+            try {
+                val key = DictionaryIntegrity.publicKey(appContext.assets.open(PUBLIC_KEY_ASSET).bufferedReader().use { it.readText() })
+                val digest = DictionaryIntegrity.digest { table, order -> sqlite.query("SELECT * FROM $table ORDER BY $order").rows() }
+                DictionaryIntegrity.check(db.dao().meta().associate { it.name to it.value }, digest, key)
+            } catch (e: java.io.IOException) {
+                DictionaryIntegrity.Status.DAMAGED
+            }
+        }
+    }
+
+    /** The rows of the cursor as lists of text (NULL = null); closes the cursor at the end. */
+    private fun Cursor.rows(): Sequence<List<String?>> = sequence {
+        use { while (moveToNext()) yield(List(columnCount) { if (isNull(it)) null else getString(it) }) }
     }
 
     private var countsCache: Map<Int, DictionaryCounts>? = null
@@ -241,7 +264,9 @@ class DictionaryLoader(context: Context) {
         const val ID_STEP = 1_000_000
 
         /** user_version of the database built by build_db.py; keep equal to @Database(version) in DictionaryDb.kt. */
-        const val DB_VERSION = 13
+        const val PUBLIC_KEY_ASSET = "dictionary_public_key.pem"
+
+        const val DB_VERSION = 14
     }
 }
 

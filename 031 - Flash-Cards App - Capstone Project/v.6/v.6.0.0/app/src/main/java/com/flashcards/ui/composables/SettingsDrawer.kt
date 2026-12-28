@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Abc
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.outlined.Autorenew
@@ -83,11 +84,13 @@ fun settingsDrawerContent(
     isHelpMode: Boolean,
     onClose: () -> Unit,
     onSwitchMode: (Boolean) -> Unit,
+    onOpenAbout: () -> Unit,
 ) {
     val userPreferences by viewModel.userPreferences.collectAsState()
     val loc = viewModel.localizationManager
     val sectionColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     var showVoices by rememberSaveable { mutableStateOf(false) }
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
 
     // Reset of the statistics needs two deliberate confirmations: 0 = closed, 1 = what will be deleted, 2 = the final question.
     var resetStep by rememberSaveable { mutableIntStateOf(0) }
@@ -143,7 +146,9 @@ fun settingsDrawerContent(
                 .fillMaxHeight()
                 .padding(16.dp),
         ) {
-            if (helpMode) {
+            if (helpMode && showLicenses) {
+                licensesScreen(loc) { showLicenses = false } // sources and licences: a screen of its own, same size as the Help
+            } else if (helpMode) {
                 LaunchedEffect(Unit) { Metrics.log("help_shown", 1) } // diagnostic: help bug, remove when fixed
                 val counts by produceState<Map<Int, DictionaryCounts>?>(null) { value = viewModel.dictionaryCounts() } // numbers of the installed database
                 Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
@@ -155,7 +160,7 @@ fun settingsDrawerContent(
                         Text(loc.getString("rules_" + game.nameKey), fontSize = 14.sp)
                     }
                     Text(loc.getString("rules_end"), fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
-                    Text(loc.getString("help_sources"), fontSize = 14.sp, modifier = Modifier.padding(top = 16.dp)) // sources and licences: always the last chapter
+                    TextButton(onClick = { showLicenses = true }) { Text(loc.getString("licenses_open"), fontSize = 14.sp) } // sources and licences: always the last chapter
                 }
                 okButton(loc.getString("btn_ok")) { onSwitchMode(false) }
             } else if (showVoices) {
@@ -307,14 +312,16 @@ fun settingsDrawerContent(
                         }
                     }
 
-                    // Voice, help and reset in ONE row (compact menu).
+                    // Voice, help, About and Reset (last, set apart) in ONE row (compact menu).
                     Row(modifier = Modifier.fillMaxWidth()) {
                         menuCell(Modifier.weight(1f), Icons.Outlined.RecordVoiceOver, loc.getString("voice_title"), MaterialTheme.colorScheme.primary) { showVoices = true }
                         menuCell(Modifier.weight(1f), Icons.AutoMirrored.Outlined.HelpOutline, loc.getString("about_title"), MaterialTheme.colorScheme.primary) {
                             Metrics.log("help_tap", 1, "isHelpMode=$isHelpMode") // diagnostic: help bug
                             onSwitchMode(true)
                         }
-                        menuCell(Modifier.weight(1f), Icons.Outlined.CleaningServices, loc.getString("reset_stats"), MaterialTheme.colorScheme.error) { resetStep = 1 }
+                        menuCell(Modifier.weight(1f), Icons.Outlined.Info, loc.getString("about_app_title"), MaterialTheme.colorScheme.primary) { onOpenAbout() }
+                        // The destructive action stands last and apart (gap), its label is split into two lines.
+                        menuCell(Modifier.weight(1f).padding(start = 16.dp), Icons.Outlined.CleaningServices, loc.getString("reset_stats").replace(' ', '\n'), MaterialTheme.colorScheme.error) { resetStep = 1 }
                     }
                 }
 

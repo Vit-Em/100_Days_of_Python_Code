@@ -1,12 +1,18 @@
 FlashCards (v.6, Android)
-Copyright (c) 2025-2026 Vitali Emelianov
+Copyright (c) 2025-2026 Vitaly Emeliyanov
 
 Licences
 - Source code: MIT licence (see LICENSE).
 - Dictionaries (dictionaries.db: the complete database and the open demo of De_Ru, British_en, American_en; words,
-  translations, parts of speech, levels, abbreviations): open data under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-  Attribution: "FlashCards dictionaries, Vitali Emelianov, CC BY 4.0".
-- Graphics (app icon, badges, direction icons): own work of the author.
+  translations, parts of speech, levels, abbreviations): open data under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Attribution: "FlashCards dictionaries, Vitaly Emeliyanov, CC BY-SA 4.0".
+  Scope: the core dictionaries of the releases 6.x (database version up to 14); details and the rules for contributions:
+  DATA_LICENSE.md, CONTRIBUTING.md. The licence, the credit and a SHA-256 of the content are stored in the table meta of
+  every dictionaries.db and signed with the release key of the author. Dictionary packs of other authors keep their own licences.
+- Graphics (app icon, badges, direction icons): own work of the author, CC BY-SA 4.0. The images were made by the author with a free AI image generator
+  (Nano Banana) from the author's own prompts and sketches, in more than 200 iterations over several sessions.
+  Attribution: "FlashCards graphics, Vitaly Emeliyanov, CC BY-SA 4.0".
+- Font Lato Black (res/font/lato_black.ttf): SIL Open Font License 1.1, see OFL_Lato.txt and LICENSES/OFL-1.1.txt.
 
 Data used to build the dictionaries (only word lists and counts were used; the data was changed)
 - Leipzig Corpora Collection (Wortschatz Leipzig, Leipzig University, https://wortschatz.uni-leipzig.de),

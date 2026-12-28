@@ -23,6 +23,9 @@ object Constants {
     /** The abbreviation decks take part in the draw like words (a card of a deck is drawn about as often as a word of the window), but never more than this share of all cards. */
     const val ABBR_MAX_SHARE = 0.15
 
+    /** Contact address of the About window (decision of the author, 27.12.2026). */
+    const val CONTACT_EMAIL = "vitaly.emeliyanov@gmail.com"
+
     /** Cards from outside the window (abbreviation decks and the extended pick of white list words and acronyms) together take at most this share (plan 18). */
     const val OUTSIDE_MAX_SHARE = 0.30
 
