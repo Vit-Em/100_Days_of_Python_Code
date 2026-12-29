@@ -10,7 +10,7 @@
 
 ![code](https://img.shields.io/badge/code-MIT-2ea44f) ![demo data](https://img.shields.io/badge/demo%20data-CC%20BY%204.0-1f6feb) ![languages](https://img.shields.io/badge/UI-EN%20·%20DE%20·%20RU-8250df) ![offline](https://img.shields.io/badge/Android-100%25%20offline-f59e0b)
 
-<a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41"></a>
+<a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me A Coffee" height="32"></a>
 
 <!-- HERO GIF (8-12 s, 640 px): the same word on v.0.0.0 → v.0.8.0 → v.6.0.0, side by side. docs/hero.gif -->
 
@@ -61,6 +61,6 @@
 
 <div align="center">
 
-Понравился путь? <a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41"></a>
+Понравился путь? <a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me A Coffee" height="32"></a>
 
 </div>
