@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flashcards.data.model.Flashcard
 import com.flashcards.util.CardBack
+import com.flashcards.util.CardGestures
 import kotlin.math.abs
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.BorderStroke
@@ -107,6 +108,8 @@ fun flashcardComponent(
     val reach = with(LocalDensity.current) { 160.dp.toPx() }
     // pointerInput(Unit) lives across recompositions; always call the latest callback.
     val currentOnSwipe by rememberUpdatedState(onSwipe)
+    // The rule lives in CardGestures (tested); read the latest side inside the long-lived pointerInput.
+    val swipeAnswers by rememberUpdatedState(CardGestures.swipeAnswers(isFlipped))
 
     // Read only in the draw phase (graphicsLayer) -> the flip animates without recomposing.
     val rotation = animateFloatAsState(
@@ -133,7 +136,7 @@ fun flashcardComponent(
                     onDragEnd = {
                         // A long drag OR a quick flick counts; slow short drags snap back.
                         val velocity = tracker.calculateVelocity().x
-                        when {
+                        if (swipeAnswers) when {
                             offsetX > distance || velocity > flingVelocity -> currentOnSwipe(true) // Known
                             offsetX < -distance || velocity < -flingVelocity -> currentOnSwipe(false) // Unknown
                         }
@@ -141,6 +144,7 @@ fun flashcardComponent(
                     },
                     onDragCancel = { offsetX = 0f },
                     onHorizontalDrag = { change, dragAmount ->
+                        if (!swipeAnswers) return@detectHorizontalDragGestures
                         change.consume()
                         tracker.addPosition(change.uptimeMillis, change.position)
                         offsetX += dragAmount
@@ -163,7 +167,7 @@ fun flashcardComponent(
                     cameraDistance = 12f * density
                 }
                 // Help text: tap flips, second tap skips without scoring.
-                .clickable { if (isFlipped) onSkip() else onFlip() },
+                .clickable { if (CardGestures.tap(isFlipped) == CardGestures.Tap.SKIP) onSkip() else onFlip() },
             colors = CardDefaults.cardColors(containerColor = if (showBack) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primaryContainer),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp), // the shadow comes from swipeShadows
             shape = RoundedCornerShape(16.dp),

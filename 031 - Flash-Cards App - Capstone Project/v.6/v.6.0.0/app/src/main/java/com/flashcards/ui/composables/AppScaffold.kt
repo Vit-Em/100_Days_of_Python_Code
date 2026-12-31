@@ -45,6 +45,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -247,15 +248,19 @@ private fun cardArea(viewModel: FlashcardViewModel, modifier: Modifier) {
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             )
         } else {
-            flashcardComponent(
-                card = current,
-                isFlipped = isFlipped,
-                showForeignFirst = foreignFirst,
-                onFlip = viewModel::toggleFlip,
-                onSkip = viewModel::nextCard,
-                onSwipe = viewModel::answer,
-                haptics = haptics,
-            )
+            // A new card starts unflipped at once: without the key the 180°→0° flip of the old card would show the new card's back first.
+            val serial by viewModel.cardSerial.collectAsState()
+            key(serial) {
+                flashcardComponent(
+                    card = current,
+                    isFlipped = isFlipped,
+                    showForeignFirst = foreignFirst,
+                    onFlip = viewModel::toggleFlip,
+                    onSkip = viewModel::nextCard,
+                    onSwipe = viewModel::answer,
+                    haptics = haptics,
+                )
+            }
         }
     }
 }

@@ -131,7 +131,7 @@ v.6.0.0/
 │       │   ├── ui/                        # theme, screens (composables: card, badge, drawer, statistics), ViewModel
 │       │   └── util/                      # draw of the cards, saving of progress, levels, localisation, speech …
 │       ├── main/assets/                   # locales.json (texts EN, DE, RU), achievements.json (levels)
-│       └── test/                          # 137 unit tests
+│       └── test/                          # 139 unit tests
 ├── docs/                                  # privacy policy (privacy.html) and the animations of this README
 ├── fastlane/metadata/                     # texts of the store listings
 ├── gradle/libs.versions.toml              # versions of all libraries
@@ -152,7 +152,7 @@ Every `dictionaries.db` carries its identity in the table `meta` (format, versio
 
 ## Tests
 
-137 unit tests in `app/src/test/`: the draw of the cards (window of parts, extended pick), saving of the progress, levels and knowledge checks, the four games, statistics. `GamesArchitectureTest` forbids the games to import the interface; `DictionaryVersionTest` checks the demo database; `DictionaryIntegrityTest` the hash and the signature of the database.
+139 unit tests in `app/src/test/`: the draw of the cards (window of parts, extended pick), saving of the progress, levels and knowledge checks, the four games, statistics. `GamesArchitectureTest` forbids the games to import the interface; `DictionaryVersionTest` checks the demo database; `DictionaryIntegrityTest` the hash and the signature of the database.
 
 ```bash
 ./gradlew :app:testDebugUnitTest
