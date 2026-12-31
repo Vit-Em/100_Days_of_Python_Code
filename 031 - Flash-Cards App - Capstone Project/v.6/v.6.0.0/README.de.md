@@ -16,6 +16,8 @@ FlashCards begann als Abschlussprojekt eines Python-Kurses („Tag 31“) und gi
 
 Und selbst nachdem ich in Kotlin angefangen hatte, geriet das Projekt dieser Version ausgerechnet wegen der Oberfläche ins Stocken. Meine kläglichen Versuche, die grafischen Elemente zu zeichnen, nahmen mir für 10 Monate die Lust. Als ich von der neuen Version von NanoBanana hörte, versuchte ich mit schwerem Herzen, die Flaggen und Abzeichen mit diesem Dienst neu zu zeichnen. Die Wirkung glich einer Explosion in der Buntfondant-Abteilung einer Süßwarenfabrik. Doch leuchtende, ausdrucksstarke Abzeichen mit richtig gezeichneten Zahlen weckten meinen leidenschaftlichen Wunsch wieder, FlashCards v.6 als in Google Play registrierte App fertigzustellen. In einer späten Phase des Projekts entschied ich mich nach langem Überlegen, meine Arbeit auch dem Dienst F-Droid anzubieten. Auf beiden Diensten ist meine App vorerst kostenlos. Deinen Dank kannst du frei mit der Schaltfläche „Buy Me Coffee“ ausdrücken.
 
+<p><a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me A Coffee" height="32"></a></p>
+
 ## So lernst du
 
 - **Auf die Karte tippen** dreht sie um und zeigt die Übersetzung. **Nochmal tippen** überspringt die Karte ohne Wertung.
@@ -97,7 +99,7 @@ speichern (aus: Die App vergisst die Wörter beim Schließen; deine Gesamtpunkte
 
 ## Zum Laufen bringen
 
-Suche **FlashCards** in Google Play und installiere die App auf deinem Handy. Starte sie und viel Freude beim Lernen!
+**FlashCards** ist auf dem Weg zu Google Play: Zuerst kommt ein geschlossener Test, danach die Veröffentlichung. Bis dahin kannst du die App selbst bauen (siehe unten).
 
 **Bildschirm:** Handys ab 360 × 640 dp funktionieren (die Spielfenster scrollen, wenn der Platz knapp ist oder die Tastatur offen ist); für bequemes Spielen aller Spiele empfehlen wir eine Höhe von etwa 800 dp oder mehr (zum Beispiel 411 × 914 dp). Schriftgröße bis 1,3 wird unterstützt.
 

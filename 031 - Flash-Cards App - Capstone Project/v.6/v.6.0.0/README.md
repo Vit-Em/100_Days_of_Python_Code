@@ -16,6 +16,8 @@ FlashCards began as the capstone of a Python course (Day 31) and went through Tk
 
 And even after the start in Kotlin, this version stalled precisely because of the interface. My pitiful attempts to draw the graphic elements put me off for 10 months. When I heard about the new version of NanoBanana, I reluctantly tried to redraw the flags and badges with that service. The effect was like an explosion in the coloured-fondant workshop of a confectionery factory. But bright, emotional badges with correctly drawn numbers brought back my passionate wish to finish FlashCards v.6 as an app registered in Google Play. At a late stage of the project, after long thought, I decided to offer my work on F-Droid as well. On both services my app will be free for now. You can express your thanks freely with the "Buy Me Coffee" button.
 
+<p><a href="https://buymeacoffee.com/vitem" target="_blank"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me A Coffee" height="32"></a></p>
+
 ## How you study
 
 - **Tap the card** to flip it and see the translation. **Tap again** to skip the card without scoring.
@@ -99,7 +101,7 @@ progress (turn it off and the app forgets the words when you close it; your tota
 
 ## Get it running
 
-Find **FlashCards** in Google Play and install it on your phone. Open it and enjoy learning!
+**FlashCards** is on its way to Google Play: a closed test comes first, then the public release. Until then you can build the app yourself (see below).
 
 **Screen:** phones from 360 × 640 dp work (game windows scroll when the room is short or the keyboard is open); for comfortable play of all games a height of about 800 dp or more is recommended (for example 411 × 914 dp). Font scale up to 1.3 is supported.
 
