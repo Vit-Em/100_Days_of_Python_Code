@@ -129,7 +129,7 @@ v.6.0.0/
 │       │   ├── ui/                        # Theme, Bildschirme (Composables: Karte, Abzeichen, Seitenleiste, Statistik), ViewModel
 │       │   └── util/                      # Kartenauswahl, Speichern des Fortschritts, Stufen, Lokalisierung, Sprachausgabe …
 │       ├── main/assets/                   # locales.json (Texte EN, DE, RU), achievements.json (Stufen)
-│       └── test/                          # 137 Unit-Tests
+│       └── test/                          # 139 Unit-Tests
 ├── docs/                                  # Datenschutzerklärung (privacy.html) und die Animationen dieser README
 ├── fastlane/metadata/                     # Texte der Store-Einträge
 ├── gradle/libs.versions.toml              # Versionen aller Bibliotheken
@@ -150,7 +150,7 @@ Jede `dictionaries.db` trägt ihre Identität in der Tabelle `meta` (Format, Ver
 
 ## Tests
 
-137 Unit-Tests in `app/src/test/`: die Kartenauswahl (Fenster der Pakete, erweiterte Auswahl), das Speichern des Fortschritts, Stufen und Wissenstests, die vier Spiele, Statistik. `GamesArchitectureTest` verbietet den Spielen, die Oberfläche zu importieren; `DictionaryVersionTest` prüft die Demo-Datenbank.
+139 Unit-Tests in `app/src/test/`: die Kartenauswahl (Fenster der Pakete, erweiterte Auswahl), das Speichern des Fortschritts, Stufen und Wissenstests, die vier Spiele, Statistik. `GamesArchitectureTest` verbietet den Spielen, die Oberfläche zu importieren; `DictionaryVersionTest` prüft die Demo-Datenbank.
 
 ```bash
 ./gradlew :app:testDebugUnitTest

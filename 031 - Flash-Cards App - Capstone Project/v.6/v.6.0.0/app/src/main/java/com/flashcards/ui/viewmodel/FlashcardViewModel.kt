@@ -21,6 +21,7 @@ import com.flashcards.games.PartOfSpeechModule
 import com.flashcards.util.AgeCheck
 import com.flashcards.util.AgeCheckResult
 import com.flashcards.util.AgeTexts
+import com.flashcards.util.CardGestures
 import com.flashcards.util.CardVisibility
 import com.flashcards.util.Constants
 import com.flashcards.util.DeckWindow
@@ -597,6 +598,7 @@ class FlashcardViewModel(
 
     /** Swipe result: scores the shown card itself (no search), records progress, shows the next card. */
     fun answer(isKnown: Boolean) {
+        if (!CardGestures.swipeAnswers(_isFlipped.value)) return // the translation was seen: no points (also guards a late gesture)
         val card = _currentCard.value ?: return
         val answerStart = System.nanoTime()
         // A level whose exam is not passed = practice: weights still learn, but no points, daily log or session counters.
